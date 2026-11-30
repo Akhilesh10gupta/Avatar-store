@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { signInWithEmailAndPassword, signInWithPopup, fetchSignInMethodsForEmail, linkWithCredential, OAuthProvider } from 'firebase/auth';
 import { auth, googleProvider } from '@/lib/firebase';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/Input';
 import { ShieldCheck, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import Link from 'next/link';
 
-export default function Login() {
+function LoginForm() {
     const [email, setEmail] = useState('');
     const [showPassword, setShowPassword] = useState(false);
 
@@ -442,5 +442,13 @@ export default function Login() {
                 </form>
             </div>
         </div>
+    );
+}
+
+export default function Login() {
+    return (
+        <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" /></div>}>
+            <LoginForm />
+        </Suspense>
     );
 }

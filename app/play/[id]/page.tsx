@@ -26,9 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     const game = await getGameByIdAdmin(id);
 
     if (!game) {
-        return {
-            title: "Game Not Found | Avatar Play",
-        };
+        notFound();
     }
 
     const title = `Play ${game.title} Online Free in Browser | Avatar Play`;

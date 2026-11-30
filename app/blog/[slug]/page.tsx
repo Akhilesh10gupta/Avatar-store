@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
     const { slug } = await params;
     const post = await getBlogPostBySlugAdmin(slug);
     if (!post) {
-        return {};
+        notFound();
     }
     return {
         title: `${post.title} | Avatar Play Blog`,

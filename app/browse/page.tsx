@@ -1,6 +1,7 @@
 import { getGamesAdmin } from "@/lib/firestore-admin";
 import BrowseClient from "@/components/BrowseClient";
 import { Metadata } from "next";
+import { Suspense } from "react";
 
 export const metadata: Metadata = {
     title: 'Browse Best Indian Meme Games, Funny Desi APKs & Viral Games | Avatar Play',
@@ -17,5 +18,9 @@ export default async function BrowsePage() {
     const catalogGames = games.filter(
         g => !g.hiddenFromHome && g.id !== 'crt-city-80s-open-world' && g.id !== 'midnight-neon-underground-3d' && g.id !== 'tactical-infiltrator-3d' && g.id !== 'apex-outlaw-3d'
     );
-    return <BrowseClient initialGames={catalogGames} />;
+    return (
+        <Suspense fallback={<div className="min-h-[50vh] flex items-center justify-center"><div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" /></div>}>
+            <BrowseClient initialGames={catalogGames} />
+        </Suspense>
+    );
 }

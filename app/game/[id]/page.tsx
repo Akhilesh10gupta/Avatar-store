@@ -36,9 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     const game = await getGameByIdAdmin(id);
 
     if (!game) {
-        return {
-            title: "Game Not Found | Avatar Play",
-        };
+        notFound();
     }
 
     const shortDesc = game.description
