@@ -1032,5 +1032,36 @@
     },
     "createdAt": "2026-11-28T11:20:30.548Z",
     "updatedAt": "2026-11-28T11:20:30.549Z"
+  },
+  {
+    "id": "urban-syndicate-3d",
+    "title": "Urban Syndicate 3D: Gangland Open World",
+    "genre": "Open World Multiplayer 3D",
+    "platform": "Web",
+    "releaseDate": "2026-11",
+    "developer": "Syndicate Interactive",
+    "webPlayUrl": "https://play.samp.directory/",
+    "webPlayUrlAlternate": "https://play.samp.directory/",
+    "cardImage": "/games/urban-syndicate-card.jpg",
+    "coverImage": "/games/urban-syndicate-cover.jpg",
+    "icon": "/games/urban-syndicate-card.jpg",
+    "screenshots": [
+      "/games/urban-syndicate-cover.jpg",
+      "/games/urban-syndicate-card.jpg"
+    ],
+    "hiddenFromHome": true,
+    "rating": 4.93,
+    "ratingCount": 85,
+    "downloadCount": 920,
+    "description": "Step into a massive 1990s West Coast open world in full 3D. Roam sprawling urban neighborhoods, drive classic lowriders, muscle cars, and motorcycles, engage in street gang turf wars, complete missions, and connect with live players online directly in your browser with zero installation.",
+    "systemRequirements": {
+      "os": "Web Browser (Chrome, Edge, Firefox, Safari on PC or Mobile)",
+      "processor": "WebGL 2.0 / WebAssembly Capable CPU",
+      "memory": "4 GB RAM",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Instant Play)"
+    },
+    "createdAt": "2026-11-30T04:49:12.202Z",
+    "updatedAt": "2026-11-30T04:49:12.203Z"
   }
 ]

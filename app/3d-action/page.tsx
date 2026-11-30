@@ -91,6 +91,19 @@ const ACTION_GAMES = [
         cardImage: '/games/apex-outlaw-card.jpg',
         description: 'Tear through open highways and industrial docklands in full 3D. Outrun aggressive police cruisers, smash through roadblocks, climb the blacklist hierarchy, and become the most elusive street racer in town.',
         features: ['Intense Police Pursuit System', 'Heat Levels & Roadblocks', 'Daylight Autumn Open World']
+    },
+    {
+        id: 'urban-syndicate-3d',
+        title: 'Urban Syndicate 3D: Gangland Open World',
+        tagline: 'Live Multiplayer 90s West Coast Open World & Gang Wars',
+        genre: 'Open World Multiplayer 3D',
+        rating: 4.9,
+        plays: '820+ Plays',
+        badge: 'Multiplayer 3D',
+        badgeColor: 'from-amber-500 to-yellow-600',
+        cardImage: '/games/urban-syndicate-card.jpg',
+        description: 'Step into a massive 1990s West Coast open world in full 3D. Roam sprawling urban neighborhoods, drive classic lowriders and muscle cars, engage in street gang turf wars, take on jobs, and connect with live players online directly in your browser with zero installation.',
+        features: ['Live Multiplayer World', 'Classic Cars, Lowriders & Bikes', 'Urban Gang Wars & Free Roam']
     }
 ];
 
