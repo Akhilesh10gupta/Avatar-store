@@ -160,7 +160,12 @@ export async function addGameAction(gameData: any) {
             downloadCount: 0
         });
         revalidatePath('/');
-        revalidatePath('/games');
+        revalidatePath('/browse');
+        revalidatePath('/top-rated');
+        revalidatePath('/new-arrivals');
+        revalidatePath('/3d-action');
+        revalidatePath(`/game/${docRef.id}`);
+        revalidatePath(`/play/${docRef.id}`);
         return docRef.id;
     } catch (error) {
         console.error("Error adding game:", error);
@@ -177,7 +182,10 @@ export async function updateGameAction(gameId: string, gameData: any) {
             updatedAt: new Date()
         });
         revalidatePath('/');
-        revalidatePath('/games');
+        revalidatePath('/browse');
+        revalidatePath('/top-rated');
+        revalidatePath('/new-arrivals');
+        revalidatePath('/3d-action');
         revalidatePath(`/game/${gameId}`);
         revalidatePath(`/play/${gameId}`);
     } catch (error) {
@@ -192,7 +200,10 @@ export async function deleteGameAction(gameId: string) {
         const { adminDb } = await import('@/lib/firebase-admin');
         await adminDb.collection('games').doc(gameId).delete();
         revalidatePath('/');
-        revalidatePath('/games');
+        revalidatePath('/browse');
+        revalidatePath('/top-rated');
+        revalidatePath('/new-arrivals');
+        revalidatePath('/3d-action');
         revalidatePath(`/game/${gameId}`);
         revalidatePath(`/play/${gameId}`);
     } catch (error) {
