@@ -11,9 +11,10 @@ interface PlayOnlineButtonProps {
     gameId: string;
     webPlayUrl: string;
     webPlayUrlAlternate?: string;
+    openInNewTab?: boolean;
 }
 
-export default function PlayOnlineButton({ gameId, webPlayUrl, webPlayUrlAlternate }: PlayOnlineButtonProps) {
+export default function PlayOnlineButton({ gameId, webPlayUrl, webPlayUrlAlternate, openInNewTab = false }: PlayOnlineButtonProps) {
     const { user } = useAuth();
     const [counted, setCounted] = useState(false);
 
@@ -46,6 +47,46 @@ export default function PlayOnlineButton({ gameId, webPlayUrl, webPlayUrlAlterna
             el.scrollIntoView({ behavior: 'smooth' });
         }
     };
+
+    if (openInNewTab) {
+        return (
+            <div className="flex flex-wrap gap-4">
+                <a
+                    href={webPlayUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={trackPlay}
+                >
+                    <Button
+                        size="lg"
+                        className="px-8 shadow-lg shadow-cyan-500/25 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold border-none flex items-center gap-2 group cursor-pointer"
+                    >
+                        <ExternalLink className="w-5 h-5" />
+                        Play in New Tab
+                    </Button>
+                </a>
+
+                {webPlayUrlAlternate && webPlayUrlAlternate !== webPlayUrl && (
+                    <a
+                        href={webPlayUrlAlternate}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={trackPlay}
+                    >
+                        <Button
+                            size="lg"
+                            variant="outline"
+                            className="px-6 border-cyan-500/40 hover:bg-cyan-500/10 text-cyan-400 font-semibold flex items-center gap-2 cursor-pointer"
+                            title="Open alternate link in a new window"
+                        >
+                            <ExternalLink className="w-4 h-4" />
+                            Alternate Play Link
+                        </Button>
+                    </a>
+                )}
+            </div>
+        );
+    }
 
     return (
         <div className="flex flex-wrap gap-4">

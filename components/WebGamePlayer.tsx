@@ -77,12 +77,7 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
         }
     };
 
-    // Award XP and increment play count when the player starts playing
-    const handleStartPlaying = () => {
-        setIsPlaying(true);
-        setIsLoading(true);
-        trackPlay();
-
+    const awardPlayXP = () => {
         if (user && !xpAwarded) {
             setXpAwarded(true);
             addUserXPAction(user.uid, 50).then((result: any) => {
@@ -98,6 +93,19 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
                 }
             }).catch(() => {});
         }
+    };
+
+    // Award XP and increment play count when the player starts playing
+    const handleStartPlaying = () => {
+        setIsPlaying(true);
+        setIsLoading(true);
+        trackPlay();
+        awardPlayXP();
+    };
+
+    const handleLaunchNewTab = () => {
+        trackPlay();
+        awardPlayXP();
     };
 
     // Toggle Fullscreen using HTML5 Fullscreen API
@@ -189,7 +197,7 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
                     )}
 
                     {/* Dedicated Theatre Mode Link */}
-                    {game.id && (
+                    {!game.openInNewTab && game.id && (
                         <Link
                             href={`/play/${game.id}`}
                             prefetch={false}
@@ -244,7 +252,7 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
                     isFullscreen ? 'fixed inset-0 z-[9999] rounded-none border-0 min-h-screen' : ''
                 }`}
             >
-                {!isPlaying ? (
+                {!isPlaying || game.openInNewTab ? (
                     /* Splash Screen before Play */
                     <div className="relative w-full h-full flex flex-col items-center justify-center p-6 text-center select-none overflow-hidden">
                         {(game.coverImage || game.cardImage) && (
@@ -267,18 +275,33 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
                                     {game.title}
                                 </h3>
                                 <p className="text-xs sm:text-sm text-white/70">
-                                    Instant browser gameplay. No download required.
+                                    {game.openInNewTab
+                                        ? `Launches directly on ${activeDomain} in a new browser tab for full performance & wheel support.`
+                                        : 'Instant browser gameplay. No download required.'}
                                 </p>
                             </div>
 
-                            <Button
-                                size="lg"
-                                onClick={handleStartPlaying}
-                                className="px-8 py-6 rounded-xl font-bold text-lg bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-xl shadow-cyan-500/30 border-none flex items-center gap-2 group transition-all transform hover:scale-105"
-                            >
-                                <Play className="w-6 h-6 fill-current group-hover:scale-110 transition-transform" />
-                                Play Game Now
-                            </Button>
+                            {game.openInNewTab ? (
+                                <a
+                                    href={activeUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={handleLaunchNewTab}
+                                    className="px-8 py-4 rounded-xl font-bold text-lg bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-xl shadow-cyan-500/30 flex items-center gap-2 group transition-all transform hover:scale-105"
+                                >
+                                    <ExternalLink className="w-5 h-5" />
+                                    Launch in New Tab
+                                </a>
+                            ) : (
+                                <Button
+                                    size="lg"
+                                    onClick={handleStartPlaying}
+                                    className="px-8 py-6 rounded-xl font-bold text-lg bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-xl shadow-cyan-500/30 border-none flex items-center gap-2 group transition-all transform hover:scale-105"
+                                >
+                                    <Play className="w-6 h-6 fill-current group-hover:scale-110 transition-transform" />
+                                    Play Game Now
+                                </Button>
+                            )}
 
                             <p className="text-[11px] text-white/50 flex items-center gap-1.5 pt-2">
                                 <Sparkles className="w-3 h-3 text-cyan-400" />
@@ -312,6 +335,7 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
             </div>
 
             {/* Smart Fallback & Alternate Options Box */}
+            {!game.openInNewTab && (
             <div className="rounded-xl bg-card border border-border/70 p-4 space-y-3 shadow-sm">
                 <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
                     <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
@@ -367,6 +391,7 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
                     )}
                 </div>
             </div>
+            )}
         </div>
     );
 }

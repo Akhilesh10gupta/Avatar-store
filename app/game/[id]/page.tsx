@@ -241,6 +241,7 @@ export default async function GameDetails({ params }: { params: Promise<{ id: st
                                 gameId={game.id!}
                                 webPlayUrl={game.webPlayUrl}
                                 webPlayUrlAlternate={game.webPlayUrlAlternate}
+                                openInNewTab={game.openInNewTab}
                             />
                         )}
 

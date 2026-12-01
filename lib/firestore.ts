@@ -115,6 +115,7 @@ export interface Game {
     downloadLinkAndroid?: string; // For Android/Both
     webPlayUrl?: string;          // Direct play link for Web/Browser games (e.g. https://fightkaro.com)
     webPlayUrlAlternate?: string; // Alternate / Mirror link for Web games (e.g. backup server or embed link)
+    openInNewTab?: boolean;       // When true, launches external site directly in a new tab instead of embedding in an iframe
 
     downloadLink?: string; // @deprecated - keeping for backward compatibility
 

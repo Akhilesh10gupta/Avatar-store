@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Play, Sparkles, Gamepad2, Zap, ShieldCheck, ArrowRight, Star } from 'lucide-react';
+import { Play, Sparkles, Gamepad2, Zap, ShieldCheck, ArrowRight, Star, ExternalLink } from 'lucide-react';
 import AdsterraBanner from '@/components/AdsterraBanner';
 
 export const metadata: Metadata = {
@@ -39,7 +39,22 @@ export const metadata: Metadata = {
 
 export const revalidate = 3600;
 
-const ACTION_GAMES = [
+interface ActionGameCard {
+    id: string;
+    title: string;
+    tagline: string;
+    genre: string;
+    rating: number;
+    plays: string;
+    badge: string;
+    badgeColor: string;
+    cardImage: string;
+    description: string;
+    features: string[];
+    externalPlayUrl?: string;
+}
+
+const ACTION_GAMES: ActionGameCard[] = [
     {
         id: 'crt-city-80s-open-world',
         title: 'CRT City: 80s Neon Open World 3D',
@@ -104,6 +119,20 @@ const ACTION_GAMES = [
         cardImage: '/games/urban-syndicate-card.jpg',
         description: 'Step into a massive 1990s West Coast open world in full 3D. Roam sprawling urban neighborhoods, drive classic lowriders and muscle cars, engage in street gang turf wars, take on jobs, and connect with live players online directly in your browser with zero installation.',
         features: ['Live Multiplayer World', 'Classic Cars, Lowriders & Bikes', 'Urban Gang Wars & Free Roam']
+    },
+    {
+        id: 'librecorsa-3d-sim',
+        title: 'LibreCorsa 3D: Open-Wheel & GT Sim Racing',
+        tagline: '500 Hz Browser Sim Racing with Open-Wheelers, GT3 & Wheel FFB',
+        genre: '3D Sim Racing',
+        rating: 4.9,
+        plays: '720+ Plays',
+        badge: 'Sim Racing 3D',
+        badgeColor: 'from-red-500 to-cyan-500',
+        cardImage: '/games/librecorsa-card.jpg',
+        externalPlayUrl: 'https://librecorsa.org/play',
+        description: 'Experience true 500 Hz 6-DOF browser sim racing in full 3D. Drive open-wheel formula prototypes and GT3 race cars on detailed circuits like RISE Motordrome, compete in AI races or multiplayer rooms, and use steering wheel force feedback. Opens directly in a new tab on the official simulator.',
+        features: ['500 Hz Sim Physics', 'Open-Wheel & GT3 Cars', 'Opens in New Tab']
     }
 ];
 
@@ -220,14 +249,26 @@ export default function ThreeDActionPage() {
 
                                     {/* Action Buttons */}
                                     <div className="flex items-center gap-3 pt-2">
-                                        <Link
-                                            href={`/play/${game.id}`}
-                                            prefetch={false}
-                                            className="flex-1 py-3 px-6 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-600 hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-purple-500/20 active:scale-[0.98] transition-all"
-                                        >
-                                            <Play className="w-4 h-4 fill-current" />
-                                            Play Online Free
-                                        </Link>
+                                        {game.externalPlayUrl ? (
+                                            <a
+                                                href={game.externalPlayUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="flex-1 py-3 px-6 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-600 hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-purple-500/20 active:scale-[0.98] transition-all"
+                                            >
+                                                <ExternalLink className="w-4 h-4" />
+                                                Play in New Tab
+                                            </a>
+                                        ) : (
+                                            <Link
+                                                href={`/play/${game.id}`}
+                                                prefetch={false}
+                                                className="flex-1 py-3 px-6 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-600 hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-purple-500/20 active:scale-[0.98] transition-all"
+                                            >
+                                                <Play className="w-4 h-4 fill-current" />
+                                                Play Online Free
+                                            </Link>
+                                        )}
 
                                         <Link
                                             href={`/game/${game.id}`}
