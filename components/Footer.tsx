@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Gamepad2, Twitter, Facebook, Instagram, Youtube, Mail, ArrowRight, Users } from 'lucide-react';
+import { Gamepad2, Instagram, Youtube, Mail, ArrowRight, Users } from 'lucide-react';
 import { useState } from 'react';
 import VisitorCounter from './VisitorCounter';
 import { useInstall } from './InstallProvider';
@@ -68,16 +68,15 @@ export default function Footer() {
                         </p>
                         <div className="flex items-center gap-4">
                             {[
-                                { Icon: Twitter, href: '#', label: 'Twitter', external: false },
-                                { Icon: Facebook, href: '#', label: 'Facebook', external: false },
-                                { Icon: Instagram, href: 'https://www.instagram.com/gamer__lens/', label: 'Instagram', external: true },
-                                { Icon: Youtube, href: '#', label: 'YouTube', external: false },
-                            ].map(({ Icon, href, label, external }, idx) => (
+                                { Icon: Instagram, href: 'https://www.instagram.com/gamer__lens/', label: 'Instagram' },
+                                { Icon: Youtube, href: 'https://www.youtube.com/@GAMERLENS', label: 'YouTube' },
+                            ].map(({ Icon, href, label }, idx) => (
                                 <a
                                     key={idx}
                                     href={href}
                                     aria-label={label}
-                                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-primary hover:bg-primary/10 hover:border-primary/20 transition-all duration-300"
                                 >
                                     <Icon className="w-5 h-5" />
