@@ -67,10 +67,17 @@ export default function Footer() {
                             Discover, download, and play the future of gaming today.
                         </p>
                         <div className="flex items-center gap-4">
-                            {[Twitter, Facebook, Instagram, Youtube].map((Icon, idx) => (
+                            {[
+                                { Icon: Twitter, href: '#', label: 'Twitter', external: false },
+                                { Icon: Facebook, href: '#', label: 'Facebook', external: false },
+                                { Icon: Instagram, href: 'https://www.instagram.com/gamer__lens/', label: 'Instagram', external: true },
+                                { Icon: Youtube, href: '#', label: 'YouTube', external: false },
+                            ].map(({ Icon, href, label, external }, idx) => (
                                 <a
                                     key={idx}
-                                    href="#"
+                                    href={href}
+                                    aria-label={label}
+                                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                                     className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-primary hover:bg-primary/10 hover:border-primary/20 transition-all duration-300"
                                 >
                                     <Icon className="w-5 h-5" />
