@@ -1,5 +1,5 @@
 import { defaultCache } from "@serwist/next/worker";
-import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
+import { CacheFirst, ExpirationPlugin, type PrecacheEntry, type SerwistGlobalConfig } from "serwist";
 import { Serwist } from "serwist";
 
 declare global {
@@ -15,7 +15,23 @@ const serwist = new Serwist({
     skipWaiting: true,
     clientsClaim: true,
     navigationPreload: true,
-    runtimeCaching: defaultCache,
+    runtimeCaching: [
+        {
+            // Serve local game images from client cache first to minimize repeat CDN requests
+            matcher: /\/(?:media|games|badges)\/.*\.(?:png|jpg|jpeg|webp|svg)$/i,
+            handler: new CacheFirst({
+                cacheName: "local-game-media",
+                plugins: [
+                    new ExpirationPlugin({
+                        maxEntries: 150,
+                        maxAgeSeconds: 30 * 24 * 60 * 60,
+                        maxAgeFrom: "last-used",
+                    }),
+                ],
+            }),
+        },
+        ...defaultCache,
+    ],
 });
 
 serwist.addEventListeners();

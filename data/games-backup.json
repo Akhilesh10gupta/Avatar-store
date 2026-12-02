@@ -30,9 +30,9 @@
     "description": "### Game OverviewEmbark on a hilarious and nostalgic journey with \"Dholakpur Hero's Mushroom Mayhem,\" a charmingly irreverent 2D platformer that lovingly parodies classic side-scrolling adventures. Step into the shoes of Dholakpur's beloved hero, Bheem, as he finds himself inexplicably transported to a whimsical, pipe-filled realm teeming with peculiar, mushroom-headed creatures and treacherous traps. Your mission: rescue Princess Indumati from the clutches of the nefarious Kichak King, who has seized control of this colorful new world. This game promises a delightful blend of familiar platforming mechanics, lighthearted humor, and a unique Indian cultural twist, making it a fresh and engaging experience for fans of both retro games and modern parodies.### Gameplay and Controls\"Dholakpur Hero's Mushroom Mayhem\" delivers classic 2D side-scrolling action where precise timing and quick reflexes are key. Players guide Bheem through a series of vibrant, obstacle-laden levels, jumping over gaps, dodging projectiles, and stomping on comical enemies. The controls are intuitive and easy to learn: use directional inputs to move, a dedicated jump button for acrobatic leaps, and a special action button to consume power-ups. Collect golden coins scattered throughout the levels and discover hidden \"laddoo\" power-ups that grant temporary invincibility or other surprising abilities, essential for overcoming the increasingly challenging environments and boss encounters. Each level culminates in a race to the flagpole, promising both satisfaction and a laugh.### FeaturesExperience a world brimming with parodic charm, from the instantly recognizable level designs to the quirky sound effects. The game features multiple distinct worlds, each with its own unique visual theme and set of challenges. Enjoy a lighthearted narrative punctuated by humorous character interactions and visual gags that playfully nod to its inspirations. With its vibrant, hand-drawn art style and catchy, retro-inspired soundtrack, \"Dholakpur Hero's Mushroom Mayhem\" offers a delightful escape for players of all ages. Uncover secret paths, master challenging platforming sequences, and prepare for laugh-out-loud moments as you help Bheem save the day in this unforgettable, parodic adventure!",
     "title": "Dholakpur Hero's Mushroom Mayhem",
     "updatedAt": "2026-07-16T05:23:38.353Z",
-    "cardImage": "/media/qjvdewwznfwgl4fn42yo.png",
-    "coverImage": "/media/v2zzn2nla9ffsvcvrv94.png",
-    "icon": "/media/gvwdkmex2yfmpss0ncyt.png",
+    "cardImage": "/media/qjvdewwznfwgl4fn42yo.webp",
+    "coverImage": "/media/v2zzn2nla9ffsvcvrv94.webp",
+    "icon": "/media/gvwdkmex2yfmpss0ncyt.webp",
     "downloadCount": 340
   },
   {
@@ -67,13 +67,13 @@
     "updatedAt": "2026-11-23T17:01:46.014Z",
     "rating": 5,
     "ratingCount": 2,
-    "cardImage": "/media/oiz6njnnaso78mffhijl.png",
-    "coverImage": "/media/f6jvr5liv1vt0xcsnniy.png",
-    "icon": "/media/es3bbtkc48fbda6duapj.png",
+    "cardImage": "/media/oiz6njnnaso78mffhijl.webp",
+    "coverImage": "/media/f6jvr5liv1vt0xcsnniy.webp",
+    "icon": "/media/es3bbtkc48fbda6duapj.webp",
     "screenshots": [
-      "/media/xmb0ql9p1xunwivqjrk7.png",
-      "/media/zzc2zdyiq28ryqocr9yl.png",
-      "/media/cuq8ktwlzc36kqw7qhun.png"
+      "/media/xmb0ql9p1xunwivqjrk7.webp",
+      "/media/zzc2zdyiq28ryqocr9yl.webp",
+      "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
     "downloadCount": 1474
   },
@@ -108,9 +108,9 @@
     "updatedAt": "2026-07-16T05:23:51.697Z",
     "rating": 4.5,
     "ratingCount": 2,
-    "cardImage": "/media/iwz7hsfd0zv7s7vssunv.png",
-    "coverImage": "/media/zra7ijufic8wwr4tygk8.png",
-    "icon": "/media/mnd94osicpzhy4gxnzot.png",
+    "cardImage": "/media/iwz7hsfd0zv7s7vssunv.webp",
+    "coverImage": "/media/zra7ijufic8wwr4tygk8.webp",
+    "icon": "/media/mnd94osicpzhy4gxnzot.webp",
     "downloadCount": 803
   },
   {
@@ -144,9 +144,9 @@
     "updatedAt": "2026-07-16T05:24:03.846Z",
     "rating": 4.2,
     "ratingCount": 5,
-    "cardImage": "/media/brvzrihgoref6tfv6mnj.png",
-    "coverImage": "/media/h8fhktovoej5lclowx3y.png",
-    "icon": "/media/zyjhoz4dlwquf3uwz8ip.png",
+    "cardImage": "/media/brvzrihgoref6tfv6mnj.webp",
+    "coverImage": "/media/h8fhktovoej5lclowx3y.webp",
+    "icon": "/media/zyjhoz4dlwquf3uwz8ip.webp",
     "downloadCount": 2707
   },
   {
@@ -179,11 +179,11 @@
     "updatedAt": "2026-07-16T05:24:15.219Z",
     "rating": 4,
     "ratingCount": 4,
-    "coverImage": "/media/p0appyicr1y2tsnmwwee.jpg",
-    "icon": "/media/cwfzyn57br8ubzdokdxx.png",
+    "coverImage": "/media/p0appyicr1y2tsnmwwee.webp",
+    "icon": "/media/cwfzyn57br8ubzdokdxx.webp",
     "screenshots": [
-      "/media/wvxjwtncdiywc1fxtje0.jpg",
-      "/media/g4guywww2nqcamq9pvcx.jpg"
+      "/media/wvxjwtncdiywc1fxtje0.webp",
+      "/media/g4guywww2nqcamq9pvcx.webp"
     ],
     "downloadCount": 1079
   },
@@ -217,11 +217,11 @@
     "updatedAt": "2026-07-16T05:24:29.207Z",
     "rating": 4.1,
     "ratingCount": 10,
-    "coverImage": "/media/qq5qife0gz3oc08heyxc.png",
-    "icon": "/media/rargfmfe9ctp61ettc27.jpg",
+    "coverImage": "/media/qq5qife0gz3oc08heyxc.webp",
+    "icon": "/media/rargfmfe9ctp61ettc27.webp",
     "screenshots": [
-      "/media/jpyi4wdjaapiegaavbf2.jpg",
-      "/media/p41eo7kmxzttaxofczkb.jpg"
+      "/media/jpyi4wdjaapiegaavbf2.webp",
+      "/media/p41eo7kmxzttaxofczkb.webp"
     ],
     "downloadCount": 18141
   },
@@ -256,8 +256,8 @@
     },
     "description": "### Game OverviewDive into the hilariously terrifying world of \"Daddi Ka Adda,\" a unique indie horror experience that masterfully blends jump scares with the quirky, relatable humor of popular Indian memes. Based on the original short description, this game aims to provide a fresh take on the horror genre, appealing especially to players familiar with Indian internet culture. Prepare for an unforgettable journey where every shadow might hide a familiar face from your meme feed, transforming dread into delightful, if unsettling, laughter. \"Daddi Ka Adda\" promises a narrative steeped in cultural references, making it both a homage and a parody of viral phenomena.### Gameplay and ControlsIn \"Daddi Ka Adda,\" players navigate a series of dimly lit, atmospheric environments, solving puzzles and evading bizarre entities inspired by iconic Indian memes. The core gameplay loop involves exploration, item collection, and stealth mechanics as you try to uncover the secrets of Daddi's mysterious den. Interaction with the environment is key; players will click, drag, and combine objects in classic point-and-click adventure fashion, all while managing a sense of growing unease. Controls are intuitive, designed to allow players to fully immerse themselves in the game's unsettling yet comedic atmosphere, whether on PC with keyboard/mouse or on Android with touch controls. Quick reflexes will be essential when meme-monsters suddenly appear!### Features\"Daddi Ka Adda\" boasts a compelling blend of features designed to keep players on the edge of their seats and in stitches. Experience a truly unique horror narrative driven by Indian meme culture, offering a fresh perspective on what can be scary and funny simultaneously. Enjoy meticulously crafted environments filled with Easter eggs and references. Encounter a rogue's gallery of meme-inspired antagonists, each with their own peculiar behaviors and jump-scare triggers. The game also features an adaptive difficulty system, ensuring both seasoned horror enthusiasts and casual players can enjoy the experience. Prepare for a game that's as genuinely unsettling as it is genuinely hilarious.",
     "updatedAt": "2026-07-16T05:24:41.277Z",
-    "coverImage": "/media/zt1upzjdlie4huz9a7gf.png",
-    "icon": "/media/fju1fohfpgwr3bb6tlgn.jpg",
+    "coverImage": "/media/zt1upzjdlie4huz9a7gf.webp",
+    "icon": "/media/fju1fohfpgwr3bb6tlgn.webp",
     "downloadCount": 2349
   },
   {
@@ -290,12 +290,12 @@
     "updatedAt": "2026-07-16T05:24:52.892Z",
     "rating": 3.5,
     "ratingCount": 2,
-    "cardImage": "/media/zbcbfvmu2cg4p0tcmemc.png",
-    "coverImage": "/media/ueqpdilnxabi2hhpoxze.png",
-    "icon": "/media/yjo139xxe0zk19gyd2ts.jpg",
+    "cardImage": "/media/zbcbfvmu2cg4p0tcmemc.webp",
+    "coverImage": "/media/ueqpdilnxabi2hhpoxze.webp",
+    "icon": "/media/yjo139xxe0zk19gyd2ts.webp",
     "screenshots": [
-      "/media/hiqxrjssvrvwyukdowhb.jpg",
-      "/media/re3wbxnnimksldbj99p3.jpg"
+      "/media/hiqxrjssvrvwyukdowhb.webp",
+      "/media/re3wbxnnimksldbj99p3.webp"
     ],
     "downloadCount": 2847
   },
@@ -338,7 +338,7 @@
       "storage": "1 GB"
     },
     "updatedAt": "2026-11-05T17:00:17.615Z",
-    "cardImage": "/media/vbczddccowjakorbywno.jpg",
+    "cardImage": "/media/vbczddccowjakorbywno.webp",
     "downloadCount": 143
   },
   {
@@ -373,8 +373,8 @@
     "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
     "createdAt": "2026-11-27T08:14:50.337Z",
     "rating": 5,
-    "cardImage": "/media/qkuk61oyzl1wcklrbjh4.png",
-    "coverImage": "/media/unhaeuoigefwnedd7kjw.png",
+    "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
+    "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
     "ratingCount": 2,
     "downloadCount": 1107
   },
@@ -411,9 +411,9 @@
     "updatedAt": "2026-11-26T04:08:30.924Z",
     "rating": 5,
     "ratingCount": 1,
-    "cardImage": "/media/fum8s7hfgaswayv5ezxr.png",
-    "coverImage": "/media/zlftgemokcxpceoe5zhp.png",
-    "icon": "/media/gjus6oicy42zmz0yrslh.jpg",
+    "cardImage": "/media/fum8s7hfgaswayv5ezxr.webp",
+    "coverImage": "/media/zlftgemokcxpceoe5zhp.webp",
+    "icon": "/media/gjus6oicy42zmz0yrslh.webp",
     "downloadCount": 45
   },
   {
@@ -447,9 +447,9 @@
     "updatedAt": "2026-07-16T05:25:05.916Z",
     "rating": 3.8,
     "ratingCount": 5,
-    "cardImage": "/media/swzxpmxebtc969kv2dcn.png",
-    "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.png",
-    "icon": "/media/rxvguegsymwe7toxnank.png",
+    "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
+    "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
+    "icon": "/media/rxvguegsymwe7toxnank.webp",
     "downloadCount": 10858
   },
   {
@@ -482,10 +482,10 @@
     "updatedAt": "2026-07-16T05:25:17.233Z",
     "rating": 4,
     "ratingCount": 4,
-    "coverImage": "/media/yd7es5fjwyz3ynvtz2l1.png",
-    "icon": "/media/tcidcacidmkddtjob5ib.jpg",
+    "coverImage": "/media/yd7es5fjwyz3ynvtz2l1.webp",
+    "icon": "/media/tcidcacidmkddtjob5ib.webp",
     "screenshots": [
-      "/media/rxf66jem143xqull2tyy.jpg"
+      "/media/rxf66jem143xqull2tyy.webp"
     ],
     "downloadCount": 1400
   },
@@ -520,9 +520,9 @@
     "description": "### Game OverviewPatel's Perilous Flight is a hilarious, retro-inspired arcade game that takes the universally addictive 'flappy' formula and injects it with a vibrant, sassy Indian flavor. Players guide a quirky bird character, a true desi hero, through a bustling, chaotic cityscape, reminiscent of popular Indian sitcoms and daily life. This game is a delightful test of reflexes and patience, wrapped in a blanket of nostalgic pixel art and laugh-out-loud humor that will resonate with anyone familiar with Indian pop culture.\n\n### Gameplay and ControlsThe core gameplay is deceptively simple yet profoundly challenging: tap the screen to make Patel's bird flap its wings, navigating a seemingly endless gauntlet of increasingly difficult obstacles. But these aren't just generic pipes; prepare to dodge flying rickshaws, mischievous street vendors, towering apartment complexes, and even the occasional rogue cricket bat. Every obstacle is designed to test your timing and precision. Timing is absolutely everything as you strive for the highest score, pushing through endless, procedurally generated levels that ensure no two flights are ever the same. The intuitive one-touch controls make 'Patel's Perilous Flight' incredibly easy to pick up, but its masterful difficulty curve ensures it's incredibly difficult to master, leading to countless attempts and endless, engaging fun.\n\n### FeaturesImmerse yourself in a uniquely Indian aesthetic, brought to life with charming pixel graphics that evoke the golden age of 8-bit and 16-bit gaming. Enjoy a distinctive chiptune soundtrack infused with traditional Indian melodies and rhythms, creating a truly unforgettable audio experience. Encounter quirky characters and visual gags that playfully reference beloved Indian series, cultural quirks, and everyday situations. Compete on global leaderboards to prove your flapping prowess and claim your spot as the ultimate 'Desi Flyer'. 'Patel's Perilous Flight' offers a fresh, humorous, and culturally rich take on a timeless arcade genre, promising hours of engaging, challenging, and utterly delightful gameplay for fans of retro games and Indian pop culture alike.",
     "title": "Patel's Perilous Flight",
     "updatedAt": "2026-07-16T05:25:36.131Z",
-    "cardImage": "/media/grpisduxymc8uh6v0du3.jpg",
-    "coverImage": "/media/ykwg236spu42u5dwcyyk.jpg",
-    "icon": "/media/ni6lexka3ne0mdma0fv4.png",
+    "cardImage": "/media/grpisduxymc8uh6v0du3.webp",
+    "coverImage": "/media/ykwg236spu42u5dwcyyk.webp",
+    "icon": "/media/ni6lexka3ne0mdma0fv4.webp",
     "downloadCount": 899
   },
   {
@@ -555,13 +555,13 @@
     "updatedAt": "2026-07-16T05:27:09.441Z",
     "rating": 4.181818181818182,
     "ratingCount": 11,
-    "cardImage": "/media/v9w1mfxnzhrtyygowgkj.png",
-    "coverImage": "/media/bpg91msv9ehnykh5hrso.jpg",
-    "icon": "/media/ohlqia8xhpoazjuwfp90.png",
+    "cardImage": "/media/v9w1mfxnzhrtyygowgkj.webp",
+    "coverImage": "/media/bpg91msv9ehnykh5hrso.webp",
+    "icon": "/media/ohlqia8xhpoazjuwfp90.webp",
     "screenshots": [
-      "/media/kurrv52hmhlfswiyyizf.jpg",
-      "/media/toszxg5ldkyqvsw0cjmp.jpg",
-      "/media/odduittm0fvvfbwua8uv.jpg"
+      "/media/kurrv52hmhlfswiyyizf.webp",
+      "/media/toszxg5ldkyqvsw0cjmp.webp",
+      "/media/odduittm0fvvfbwua8uv.webp"
     ],
     "downloadCount": 5298
   },
@@ -597,13 +597,13 @@
     "webPlayUrlAlternate": "https://fightkaro.com",
     "updatedAt": "2026-11-06T04:01:47.224Z",
     "ratingCount": 2,
-    "cardImage": "/media/xesrh5tlhuhta4ypcljy.png",
-    "coverImage": "/media/ueqosrgfkkyltjpqaqmo.png",
-    "icon": "/media/vzeid4nf7nnymgtsm8d5.png",
+    "cardImage": "/media/xesrh5tlhuhta4ypcljy.webp",
+    "coverImage": "/media/ueqosrgfkkyltjpqaqmo.webp",
+    "icon": "/media/vzeid4nf7nnymgtsm8d5.webp",
     "screenshots": [
-      "/media/rkpmmh7oqdvd1k3r32bf.jpg",
-      "/media/h56oumlwqfz1eirkflnq.jpg",
-      "/media/ao0wuqux4kbj1mdul3qp.jpg"
+      "/media/rkpmmh7oqdvd1k3r32bf.webp",
+      "/media/h56oumlwqfz1eirkflnq.webp",
+      "/media/ao0wuqux4kbj1mdul3qp.webp"
     ],
     "downloadCount": 5182
   },
@@ -700,10 +700,10 @@
     },
     "description": "### Game Overview\"Bam Over it\" plunges players into an absurdly challenging physics-based climbing adventure, a delightful and infuriating homage to the infamous genre of difficult games. You are tasked with an incredibly simple, yet profoundly complex, objective: ascend an impossibly tall and bizarre mountain using only your wits and an unconventional tool. Every ascent is a precarious dance with gravity, where one misstep can send you plummeting back to the very beginning, hours of progress vanishing in a cruel instant. This game isn't just about reaching the top; it's about the journey, the existential dread, and the profound self-reflection that comes with repeatedly falling into the abyss. Prepare for a test of patience, precision, and your very sanity, all wrapped in a darkly comedic package that will have you laughing, screaming, and perhaps even crying.### Gameplay and ControlsThe core gameplay loop of \"Bam Over it\" revolves around meticulously manipulating your character and their chosen implement – a trusty, oversized hammer – to hook onto ledges, propel yourself upwards, and navigate an increasingly outlandish landscape. The controls are deceptively simple: primarily mouse-driven, allowing for precise (or precisely imprecise) movements to swing, push, and pull your way up. Success hinges on mastering the game's finicky yet consistent physics engine. Each swing of your hammer requires careful consideration of momentum, angle, and trajectory. The environment itself is a character, filled with unpredictable objects, slippery surfaces, and gravity-defying contraptions designed to challenge your every move and exploit your slightest error. Prepare for moments of pure genius followed by soul-crushing falls, creating an addictive cycle of triumph and despair.### Features\"Bam Over it\" offers a minimalist yet deeply engaging experience. Its distinct, somewhat surreal art style complements the game's quirky humor and often frustrating nature. Players will discover a unique sense of accomplishment with every small gain in altitude, transforming minor progress into monumental victories. The game features an understated, often philosophical, narrative voice that adds another layer of parody and introspection to the arduous climb. With no checkpoints, the high stakes ensure every session is an intense, nail-biting affair. \"Bam Over it\" is designed for those who revel in extreme challenges, offering endless replayability for players determined to conquer its formidable peak and uncover the mysterious secret that lies beyond.",
     "updatedAt": "2026-07-16T05:27:22.483Z",
-    "coverImage": "/media/bvjvbnedg1vcebqmwo4b.jpg",
-    "icon": "/media/ctg3ncqzfpfgntesyuzq.png",
+    "coverImage": "/media/bvjvbnedg1vcebqmwo4b.webp",
+    "icon": "/media/ctg3ncqzfpfgntesyuzq.webp",
     "screenshots": [
-      "/media/rp4cybim1k095bdabxx8.jpg"
+      "/media/rp4cybim1k095bdabxx8.webp"
     ],
     "downloadCount": 267
   },
@@ -738,11 +738,11 @@
     "updatedAt": "2026-10-23T11:41:38.567Z",
     "rating": 5,
     "ratingCount": 1,
-    "coverImage": "/media/kuqpgjmqno3mlynnkg01.png",
-    "icon": "/media/zy3tgl9tquky6qcbqzfd.png",
+    "coverImage": "/media/kuqpgjmqno3mlynnkg01.webp",
+    "icon": "/media/zy3tgl9tquky6qcbqzfd.webp",
     "screenshots": [
-      "/media/kmeoa7ddnd6i2slttedl.jpg",
-      "/media/gql2mmhlu4lgdsnkkpr4.jpg"
+      "/media/kmeoa7ddnd6i2slttedl.webp",
+      "/media/gql2mmhlu4lgdsnkkpr4.webp"
     ],
     "downloadCount": 94
   },
@@ -856,8 +856,8 @@
     "updatedAt": "2026-11-26T19:06:48.699Z",
     "rating": 5,
     "ratingCount": 1,
-    "cardImage": "/media/gvy5akqdbuabz0egi6h6.jpg",
-    "coverImage": "/media/tkl8tsnzqj4reccvppjm.jpg",
+    "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
+    "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
     "downloadCount": 62
   },
   {
@@ -954,10 +954,10 @@
     "description": "### Game Overview\nFlappy Tiger is an addictive, casual reflex-based arcade game designed for both PC and mobile platforms. Step into the paws of a cute, pixelated tiger trying to navigate through a dangerous jungle of green bamboo pillars. With simple one-touch mechanics, the goal is to survive as long as possible while collecting meat pieces to boost your high score.\n\n### Gameplay and Controls\nThe gameplay is inspired by classic retro tap-to-fly games. Tap the screen (or press spacebar on PC) to make the tiger flap its tiny wings and gain altitude. Letting go will cause gravity to pull the tiger down. The movement physics are fine-tuned to be responsive yet challenging. Accuracy is key as you glide through tight gaps between obstacles.\n\n### Features\n- **Simple Controls:** Easy-to-learn, hard-to-master one-button controls.\n- **Retro Pixel Art:** Nostalgic 8-bit visual style with detailed sprite animations.\n- **Leaderboards & XP:** Compete against other players to climb the leaderboard.\n- **Smooth Physics:** Optimized frame rates for seamless performance on all devices.",
     "updatedAt": "2026-07-16T05:30:20.870Z",
     "downloadCount": 154,
-    "coverImage": "/media/z0ahr0cixov6qkq7awzk.png",
-    "icon": "/media/mngvqu9ryfthbxytrh4q.jpg",
+    "coverImage": "/media/z0ahr0cixov6qkq7awzk.webp",
+    "icon": "/media/mngvqu9ryfthbxytrh4q.webp",
     "screenshots": [
-      "/media/zlstpsxhjtwou9mkocai.jpg"
+      "/media/zlstpsxhjtwou9mkocai.webp"
     ]
   },
   {
@@ -1029,14 +1029,14 @@
     "title": "Piraland",
     "updatedAt": "2026-07-16T05:26:08.171Z",
     "downloadCount": 230,
-    "cardImage": "/media/vvybqsbtqpslgwkfg17d.png",
-    "coverImage": "/media/ifnytothhh1pqxghphal.png",
-    "icon": "/media/kttycpg573itzechlrc9.png",
+    "cardImage": "/media/vvybqsbtqpslgwkfg17d.webp",
+    "coverImage": "/media/ifnytothhh1pqxghphal.webp",
+    "icon": "/media/kttycpg573itzechlrc9.webp",
     "screenshots": [
-      "/media/jpxnsji0vjhydxhzefwd.png",
-      "/media/ycfrkifalum38wdkqpec.png",
-      "/media/mz7dt1fyddsbn9pwrdsh.png",
-      "/media/ymvek0amcwwx8ro3yyqr.png"
+      "/media/jpxnsji0vjhydxhzefwd.webp",
+      "/media/ycfrkifalum38wdkqpec.webp",
+      "/media/mz7dt1fyddsbn9pwrdsh.webp",
+      "/media/ymvek0amcwwx8ro3yyqr.webp"
     ]
   },
   {
@@ -1100,12 +1100,12 @@
     },
     "description": "### Game Overview\n\"Tatya Bichhu Cought in 4K\" is a one-of-a-kind horror-comedy adventure that masterfully blends internet meme culture with classic horror tropes, offering a truly distinctive and unforgettable gaming experience. Players are plunged into a bizarre and hilariously unsettling world where the infamous 'Tatya Bichhu' character has been caught red-handed, but the truth behind this viral sensation is far stranger and more absurd than it initially appears. Expect a thrilling narrative filled with unexpected twists, laugh-out-loud moments, and a persistent sense of impending absurdity. This game serves as a loving parody of both traditional horror games and viral internet phenomena, meticulously designed to keep you on the edge of your seat and giggling nervously throughout.\n\n### Gameplay and Controls\nPlayers will navigate a series of outlandish and meticulously crafted environments, each brimming with secrets, puzzles, and quirky adversaries. The core gameplay loop involves a mix of stealth mechanics, clever puzzle-solving, and frantic quick-time events, all while striving to avoid detection and uncover the mystery behind Tatya Bichhu's predicament. You'll need to use your wits to outsmart peculiar foes, collect bizarre items, and piece together clues that reveal the game's deeper, often hilarious, lore. Controls are intuitive and optimized for both PC and mobile platforms, allowing for seamless exploration and frantic escapes. Whether you're sneaking through a haunted grocery store or deciphering ancient memes in a forgotten temple, precision and timing will be key to your survival and success.\n\n### Features\nDive into a world where every corner holds a visual gag, a pop culture reference, or an unexpected jump scare. Enjoy a distinct art style that combines low-poly aesthetics with surprisingly detailed character models and environments, enhancing the game's unique parodic charm. Experience a dynamic soundtrack that shifts seamlessly from suspenseful ambient tunes to upbeat meme anthems, perfectly complementing the on-screen action and narrative. With multiple endings based on player choices and a plethora of hidden collectibles that unlock bonus content, \"Tatya Bichhu Cought in 4K\" offers significant replay value. Prepare for a truly unforgettable and hilariously horrifying adventure!",
     "updatedAt": "2026-07-16T05:26:18.602Z",
-    "coverImage": "/media/lqdzqjpt9thosidy9fnx.png",
-    "icon": "/media/pwk9mb9cfaiofv34yzvg.jpg",
+    "coverImage": "/media/lqdzqjpt9thosidy9fnx.webp",
+    "icon": "/media/pwk9mb9cfaiofv34yzvg.webp",
     "screenshots": [
-      "/media/nhx8elumfwtesyowdnbk.jpg",
-      "/media/fe57u31rneq3dejla0lj.jpg",
-      "/media/sjhws6cnxwothjqh7jvn.jpg"
+      "/media/nhx8elumfwtesyowdnbk.webp",
+      "/media/fe57u31rneq3dejla0lj.webp",
+      "/media/sjhws6cnxwothjqh7jvn.webp"
     ],
     "downloadCount": 455
   },
@@ -1140,8 +1140,8 @@
     "updatedAt": "2026-07-16T05:26:30.813Z",
     "rating": 4.2,
     "ratingCount": 5,
-    "coverImage": "/media/hdf3fvkbz9qm99tqfxtw.png",
-    "icon": "/media/gvp5qbqqzbknoav425yb.jpg",
+    "coverImage": "/media/hdf3fvkbz9qm99tqfxtw.webp",
+    "icon": "/media/gvp5qbqqzbknoav425yb.webp",
     "downloadCount": 903
   },
   {
@@ -1206,8 +1206,8 @@
     "description": "### Game OverviewEmbark on a hilariously satirical adventure in \"The Great Indian Pixel Adventure,\" a side-splitting parody game inspired by popular Indian series and political figures. Step into the pixelated shoes of a charismatic leader on a mission to navigate a vibrant, often absurd, world filled with challenges and quirky characters. This frictional game cleverly blends classic platforming mechanics with a unique brand of humor, inviting players to laugh, strategize, and conquer obstacles in a journey unlike any other. Prepare for a lighthearted romp through a world where every jump, every power-up, and every encounter is designed to bring a smile to your face.### Gameplay and Controls\"The Great Indian Pixel Adventure\" offers intuitive and engaging gameplay reminiscent of beloved 2D platformers. Players will guide their character through a series of imaginative levels, jumping across treacherous gaps, climbing precarious platforms, and outsmarting eccentric adversaries. Controls are straightforward: use directional inputs to move, a dedicated jump button for acrobatic feats, and a special action button to activate unique abilities or interact with the environment. Discover hidden pathways, collect power-ups that grant temporary boosts or comical transformations, and engage in light puzzle-solving to progress. The game balances challenging platforming with accessible controls, ensuring fun for all skill levels.### FeaturesDive into a world brimming with satirical humor and vibrant pixel art. \"The Great Indian Pixel Adventure\" boasts a diverse array of uniquely themed levels, each packed with visual gags and clever references. Encounter a cast of memorable, exaggerated characters that add to the game's comedic charm. Unlock special abilities and comical costumes for your protagonist, enhancing both gameplay and visual appeal. With its engaging level design, witty dialogue, and a soundtrack that perfectly complements its parodic tone, this game promises hours of entertaining gameplay and laugh-out-loud moments. It's a truly unique blend of platforming fun and cultural satire.",
     "title": "The Great Indian Pixel Adventure",
     "updatedAt": "2026-07-16T05:26:43.112Z",
-    "coverImage": "/media/blhzt5amoekqbcsjjane.png",
-    "icon": "/media/jwtxxiiuclbrbcq8kmk7.png",
+    "coverImage": "/media/blhzt5amoekqbcsjjane.webp",
+    "icon": "/media/jwtxxiiuclbrbcq8kmk7.webp",
     "downloadCount": 643
   }
 ]
