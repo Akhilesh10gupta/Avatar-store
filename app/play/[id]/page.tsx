@@ -35,9 +35,6 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     return {
         title,
         description,
-        alternates: {
-            canonical: `https://avatarplay.in/game/${id}`,
-        },
         robots: {
             index: false,
             follow: true,

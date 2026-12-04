@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { createBlogPostAdmin, seedInitialBlogPosts, getBlogPostsAdmin } from "@/lib/firestore-blog";
 
 // Enforce dynamic rendering and disable caching for this cron endpoint
@@ -47,17 +48,48 @@ export async function GET(request: NextRequest) {
             );
         }
 
-        // Get existing posts to tell Gemini what we already wrote (prevent duplicate topics)
-        const existingPosts = await getBlogPostsAdmin();
-        const existingTitles = existingPosts.slice(0, 10).map(p => p.title).join(", ");
-
-        // Check for custom topic override parameter
+        // Get ALL existing posts (including redirected ones) to strictly prevent topic/slug repetition
+        const allExistingPosts = await getBlogPostsAdmin(true);
         const customTopic = request.nextUrl.searchParams.get("topic");
-        
+        const forceRun = request.nextUrl.searchParams.get("force") === "true";
+
+        // 3-day cooldown guard (70h) so month boundaries or accidental hits don't over-publish
+        if (!customTopic && !forceRun && allExistingPosts.length > 0) {
+            const newestCreatedAt = allExistingPosts[0]?.createdAt ? new Date(allExistingPosts[0].createdAt).getTime() : 0;
+            const hoursSinceLast = (Date.now() - newestCreatedAt) / (1000 * 60 * 60);
+            if (newestCreatedAt > 0 && hoursSinceLast < 70) {
+                return NextResponse.json({
+                    success: true,
+                    skipped: true,
+                    reason: `Cooldown active: last post was ${hoursSinceLast.toFixed(1)}h ago (minimum 70h between automated posts).`
+                });
+            }
+        }
+
+        const existingTitlesList = allExistingPosts
+            .slice(0, 120)
+            .map(p => `- ${p.title}`)
+            .join("\n");
+
+        const existingSlugs = new Set(allExistingPosts.map(p => p.slug));
+
+        const trendingAngles = [
+            "Indian esports boom (BGMI, Valorant Mobile, Free Fire Max tournaments, and Tier-2 city pro players)",
+            "Zero-install WebGPU and WebAssembly 3D browser games running natively in Chrome and mobile",
+            "Best budget gaming hardware, phones, and controllers in India under ₹15,000–₹30,000 in 2026",
+            "How indie Indian game developers are blending desi memes, local culture, and arcade mechanics",
+            "Cross-platform multiplayer & netcode: how low-latency browser and mobile lobbies work",
+            "Safe Android APK & browser gaming security: avoiding malware, fake mods, and phishing",
+            "Upcoming 2026–2027 AAA & AA releases NOT yet covered on this blog (e.g. Mafia: The Old Country, Death Stranding 2, Ghost of Yotei, Fable, Doom: The Dark Ages, Borderlands 4, Hollow Knight: Silksong)"
+        ];
+        const angleIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24)) % trendingAngles.length;
+        const suggestedFocus = trendingAngles[angleIndex];
+
         const topicInstruction = customTopic
             ? `1. You MUST write the article specifically about this topic: "${customTopic}". Focus all headings, paragraphs, and lists on this theme.`
-            : `1. Brainstorm a major, highly trending topic in the gaming industry. Actively prioritize highly anticipated blockbuster game releases (such as GTA 6, upcoming sequels to major franchises), breakthrough industry announcements, next-gen hardware updates (like PS5 Pro, Switch 2), or major news surrounding massive popular games (like Fortnite, Cyberpunk, Minecraft).
-2. The topic MUST NOT duplicate or be too similar to these recent articles: [${existingTitles}].`;
+            : `1. Pick ONE fresh, currently trending gaming topic aligned with this rotation theme: "${suggestedFocus}". Make sure it is genuinely interesting to Indian & global gamers today.
+2. STRICTLY FORBIDDEN REPEATS: You MUST NOT write about Nintendo Switch 2, GTA 6 / Grand Theft Auto VI, PlayStation 5 Pro, Unreal Engine 5, Elden Ring Shadow of the Erdtree, Helldivers 2, or generic "Cloud Gaming / AI Revolution" overviews — we already covered those thoroughly.
+3. The topic and angle MUST NOT duplicate or closely resemble ANY of our existing articles below:\n${existingTitlesList}`;
 
         // 4. Brainstorm and Generate Article via Google Gemini REST API
         console.log("Generating gaming article using Gemini...");
@@ -221,9 +253,18 @@ You MUST respond with a single, valid JSON object in the following format. Do no
             year: "numeric"
         });
 
+        // Ensure slug uniqueness so it never collides with an existing or redirected post
+        let uniqueSlug = String(article.slug)
+            .toLowerCase()
+            .replace(/[^a-z0-9-]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+        if (existingSlugs.has(uniqueSlug)) {
+            uniqueSlug = `${uniqueSlug}-${Date.now().toString(36).slice(-4)}`;
+        }
+
         const newBlogPost = {
             title: article.title,
-            slug: article.slug,
+            slug: uniqueSlug,
             description: article.description,
             category: article.category || "Technology",
             date: formattedDate,
@@ -238,6 +279,10 @@ You MUST respond with a single, valid JSON object in the following format. Do no
         if (!saveResult.success) {
             throw new Error("Failed to save blog post to Firestore.");
         }
+
+        revalidatePath("/blog");
+        revalidatePath(`/blog/${uniqueSlug}`);
+        revalidatePath("/sitemap.xml");
 
         console.log(`Successfully generated and saved automated blog post: "${article.title}"`);
 

@@ -4,6 +4,16 @@ import { BlogPost, blogPosts } from "./blogData";
 
 const BLOG_COLLECTION = "blog_posts";
 
+// In-Memory Cache store (keeps Firestore reads minimal, just like firestore-admin.ts)
+let cachedBlogPosts: BlogPost[] | null = null;
+let lastBlogCacheTime = 0;
+const BLOG_CACHE_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours
+
+export const clearBlogCache = () => {
+    cachedBlogPosts = null;
+    lastBlogCacheTime = 0;
+};
+
 // Helper to convert Firestore timestamp to ISO string
 const convertTimestamps = (data: any) => {
     if (!data) return data;
@@ -17,73 +27,71 @@ const convertTimestamps = (data: any) => {
     return result;
 };
 
-// Fetch only N recent blog posts (for related posts or widgets, preventing full collection scans)
-export const getRecentBlogPostsAdmin = async (limitCount: number = 4): Promise<BlogPost[]> => {
-    try {
-        const snapshot = await adminDb.collection(BLOG_COLLECTION)
-            .orderBy("createdAt", "desc")
-            .limit(limitCount)
-            .get();
-
-        return snapshot.docs.map(doc => ({
-            id: doc.id,
-            ...convertTimestamps(doc.data())
-        } as unknown as BlogPost));
-    } catch (error) {
-        console.error("Error fetching recent blog posts (admin):", error);
-        return [];
+/**
+ * Fetches all blog posts with a 2-hour server-side memory cache to save Firestore quota.
+ */
+const getAllBlogPostsCached = async (forceRefresh = false): Promise<BlogPost[]> => {
+    const now = Date.now();
+    if (!forceRefresh && cachedBlogPosts && cachedBlogPosts.length > 0 && (now - lastBlogCacheTime < BLOG_CACHE_TTL_MS)) {
+        return cachedBlogPosts;
     }
-};
 
-// Fetch all blog posts (server-side, bypass rules)
-export const getBlogPostsAdmin = async (): Promise<BlogPost[]> => {
     try {
         const snapshot = await adminDb.collection(BLOG_COLLECTION)
             .orderBy("createdAt", "desc")
             .get();
 
-        return snapshot.docs.map(doc => ({
-            id: doc.id,
-            ...convertTimestamps(doc.data())
-        } as unknown as BlogPost));
+        if (snapshot && !snapshot.empty) {
+            const posts = snapshot.docs.map(doc => ({
+                id: doc.id,
+                ...convertTimestamps(doc.data())
+            } as unknown as BlogPost));
+
+            cachedBlogPosts = posts;
+            lastBlogCacheTime = now;
+            return posts;
+        }
     } catch (error) {
         console.error("Error fetching blog posts (admin):", error);
-        return [];
     }
+
+    if (cachedBlogPosts && cachedBlogPosts.length > 0) {
+        return cachedBlogPosts;
+    }
+
+    return [];
 };
 
-// Fetch paginated blog posts (high performance offset-based)
+// Fetch only N active recent blog posts from memory cache (0 extra Firestore reads)
+export const getRecentBlogPostsAdmin = async (limitCount: number = 4): Promise<BlogPost[]> => {
+    const posts = await getAllBlogPostsCached();
+    return posts.filter(p => !p.redirectTo).slice(0, limitCount);
+};
+
+// Fetch blog posts (active-only by default, or all including redirects when requested)
+export const getBlogPostsAdmin = async (includeRedirected: boolean = false): Promise<BlogPost[]> => {
+    const posts = await getAllBlogPostsCached();
+    return includeRedirected ? posts : posts.filter(p => !p.redirectTo);
+};
+
+// Fetch paginated active blog posts from memory cache (0 extra Firestore offset reads)
 export const getBlogPostsPaginatedAdmin = async (limit: number, offset: number): Promise<BlogPost[]> => {
-    try {
-        const snapshot = await adminDb.collection(BLOG_COLLECTION)
-            .orderBy("createdAt", "desc")
-            .offset(offset)
-            .limit(limit)
-            .get();
-
-        return snapshot.docs.map(doc => ({
-            id: doc.id,
-            ...convertTimestamps(doc.data())
-        } as unknown as BlogPost));
-    } catch (error) {
-        console.error(`Error fetching paginated blog posts (limit: ${limit}, offset: ${offset}):`, error);
-        return [];
-    }
+    const active = await getBlogPostsAdmin(false);
+    return active.slice(offset, offset + limit);
 };
 
-// Get the total count of blog posts using ultra-cheap count aggregation
+// Get total count of active blog posts from memory cache (0 extra Firestore count reads)
 export const getBlogPostsCountAdmin = async (): Promise<number> => {
-    try {
-        const snapshot = await adminDb.collection(BLOG_COLLECTION).count().get();
-        return snapshot.data().count;
-    } catch (error) {
-        console.error("Error getting blog posts count:", error);
-        return 0;
-    }
+    const active = await getBlogPostsAdmin(false);
+    return active.length;
 };
 
-// Fetch a single blog post by its slug (server-side, cached per request)
+// Fetch a single blog post by slug (checks memory cache first; includes redirected posts so 308 redirects work)
 export const getBlogPostBySlugAdmin = cache(async (slug: string): Promise<BlogPost | null> => {
+    const allPosts = await getAllBlogPostsCached();
+    const cachedMatch = allPosts.find(p => p.slug === slug);
+    if (cachedMatch) return cachedMatch;
+
     try {
         const snapshot = await adminDb.collection(BLOG_COLLECTION)
             .where("slug", "==", slug)
@@ -113,6 +121,7 @@ export const createBlogPostAdmin = async (postData: Omit<BlogPost, 'id'>) => {
             ...postData,
             createdAt: createdAt
         });
+        clearBlogCache();
         return { success: true, id: docRef.id };
     } catch (error) {
         console.error("Error creating blog post (admin):", error);

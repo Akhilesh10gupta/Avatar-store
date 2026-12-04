@@ -15,6 +15,7 @@ export interface BlogPost {
   coverImage: string;
   content: BlogSection[];
   createdAt?: string;
+  redirectTo?: string; // When set, 308 permanent-redirects duplicate article slug to primary slug and excludes from sitemap/feeds
 }
 
 export const blogPosts: BlogPost[] = [

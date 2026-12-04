@@ -63,6 +63,23 @@ const nextConfig = {
                     key: 'CDN-Cache-Control',
                     value: 'public, max-age=3600',
                 },
+                {
+                    key: 'Cloudflare-CDN-Cache-Control',
+                    value: 'public, max-age=3600',
+                },
+            ],
+        },
+        {
+            source: '/sitemap.xml',
+            headers: [
+                {
+                    key: 'Cache-Control',
+                    value: 'public, max-age=14400, must-revalidate',
+                },
+                {
+                    key: 'Cloudflare-CDN-Cache-Control',
+                    value: 'public, max-age=14400',
+                },
             ],
         },
     ],
