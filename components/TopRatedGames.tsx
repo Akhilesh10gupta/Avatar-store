@@ -11,8 +11,9 @@ interface TopRatedGamesProps {
     games: Game[];
 }
 
+const INITIAL_SLIDER_CARDS = 8;
+
 export default function TopRatedGames({ games }: TopRatedGamesProps) {
-    // Sort games by downloadCount (descending), then by rating
     const sortedGames = [...games].sort((a, b) => {
         const downloadsA = a.downloadCount || 0;
         const downloadsB = b.downloadCount || 0;
@@ -24,13 +25,16 @@ export default function TopRatedGames({ games }: TopRatedGamesProps) {
 
     const scrollContainerRef = useRef<HTMLDivElement>(null);
     const [canScrollLeft, setCanScrollLeft] = useState(false);
-    const [canScrollRight, setCanScrollRight] = useState(true);
+    const [canScrollRight, setCanScrollRight] = useState(sortedGames.length > 2);
+    const [showAll, setShowAll] = useState(false);
+
+    const visibleGames = showAll ? sortedGames : sortedGames.slice(0, INITIAL_SLIDER_CARDS);
 
     const checkScroll = () => {
         if (scrollContainerRef.current) {
             const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
             setCanScrollLeft(scrollLeft > 0);
-            setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10); // buffer
+            setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10 || (!showAll && sortedGames.length > INITIAL_SLIDER_CARDS));
         }
     };
 
@@ -38,9 +42,16 @@ export default function TopRatedGames({ games }: TopRatedGamesProps) {
         checkScroll();
         window.addEventListener('resize', checkScroll);
         return () => window.removeEventListener('resize', checkScroll);
-    }, [games]);
+    }, [games, showAll]);
+
+    const expandAll = () => {
+        if (!showAll && sortedGames.length > INITIAL_SLIDER_CARDS) {
+            setShowAll(true);
+        }
+    };
 
     const scroll = (direction: 'left' | 'right') => {
+        if (direction === 'right') expandAll();
         if (scrollContainerRef.current) {
             const { clientWidth } = scrollContainerRef.current;
             const scrollAmount = clientWidth * 0.8;
@@ -90,15 +101,18 @@ export default function TopRatedGames({ games }: TopRatedGamesProps) {
             </div>
 
             {/* Slider */}
-            <div className="relative">
+            <div className="relative" onMouseEnter={expandAll} onTouchStart={expandAll}>
                 <div
                     ref={scrollContainerRef}
-                    onScroll={checkScroll}
+                    onScroll={() => {
+                        expandAll();
+                        checkScroll();
+                    }}
                     className="flex gap-4 overflow-x-auto pb-4 pt-6 md:mx-0 md:px-0 scrollbar-hide snap-x snap-mandatory scroll-smooth"
                 >
-                    {sortedGames.map((game, index) => (
+                    {visibleGames.map((game, index) => (
                         <div key={game.id} className="min-w-[calc(50%-8px)] md:min-w-[calc(25%-12px)] snap-start relative">
-                            <GameCard game={game} rank={index + 1} />
+                            <GameCard game={game} variant="clean" rank={index + 1} />
                         </div>
                     ))}
                 </div>

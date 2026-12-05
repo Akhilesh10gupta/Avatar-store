@@ -1,11 +1,9 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState } from 'react';
-import { onAuthStateChanged, User } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
-import { syncUserAction } from '@/app/actions/userActions'; // Import syncUserAction
+import type { User } from 'firebase/auth';
+import { syncUserAction } from '@/app/actions/userActions';
 import { claimActionCooldown } from '@/lib/play-cooldown';
-import GameLoader from './GameLoader';
 
 interface AuthContextType {
     user: User | null;
@@ -24,22 +22,53 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, async (user) => {
-            setUser(user);
-            if (user) {
-                if (claimActionCooldown(`user_synced_${user.uid}`, 24 * 60 * 60 * 1000)) {
-                    await syncUserAction({
-                        uid: user.uid,
-                        email: user.email,
-                        displayName: user.displayName,
-                        photoURL: user.photoURL
-                    });
-                }
-            }
-            setLoading(false);
-        });
+        let unsubscribe: (() => void) | undefined;
+        let cancelled = false;
 
-        return () => unsubscribe();
+        // Defer Firebase Auth SDK loading until after initial paint to keep FCP/TBT fast
+        const initAuth = async () => {
+            try {
+                const [{ onAuthStateChanged }, { auth }] = await Promise.all([
+                    import('firebase/auth'),
+                    import('@/lib/firebase'),
+                ]);
+                if (cancelled) return;
+
+                unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+                    setUser(currentUser);
+                    if (currentUser) {
+                        if (claimActionCooldown(`user_synced_${currentUser.uid}`, 24 * 60 * 60 * 1000)) {
+                            await syncUserAction({
+                                uid: currentUser.uid,
+                                email: currentUser.email,
+                                displayName: currentUser.displayName,
+                                photoURL: currentUser.photoURL,
+                            });
+                        }
+                    }
+                    setLoading(false);
+                });
+            } catch {
+                if (!cancelled) setLoading(false);
+            }
+        };
+
+        const win = window as any;
+        if (typeof win.requestIdleCallback === 'function') {
+            const idleId = win.requestIdleCallback(() => initAuth(), { timeout: 1200 });
+            return () => {
+                cancelled = true;
+                win.cancelIdleCallback?.(idleId);
+                unsubscribe?.();
+            };
+        }
+
+        const timer = setTimeout(initAuth, 150);
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+            unsubscribe?.();
+        };
     }, []);
 
     return (

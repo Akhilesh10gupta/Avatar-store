@@ -2,8 +2,7 @@
 
 import { useRef, useState, useEffect } from 'react';
 import Link from "next/link";
-import { ArrowRight, Gamepad2, ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import GameCard from "@/components/GameCard";
 import { Game } from "@/lib/firestore";
 import { cn } from "@/lib/utils";
@@ -12,16 +11,21 @@ interface FeaturedGamesProps {
     games: Game[];
 }
 
+const INITIAL_SLIDER_CARDS = 8;
+
 export default function FeaturedGames({ games }: FeaturedGamesProps) {
     const scrollContainerRef = useRef<HTMLDivElement>(null);
     const [canScrollLeft, setCanScrollLeft] = useState(false);
-    const [canScrollRight, setCanScrollRight] = useState(true);
+    const [canScrollRight, setCanScrollRight] = useState(games.length > 2);
+    const [showAll, setShowAll] = useState(false);
+
+    const visibleGames = showAll ? games : games.slice(0, INITIAL_SLIDER_CARDS);
 
     const checkScroll = () => {
         if (scrollContainerRef.current) {
             const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
             setCanScrollLeft(scrollLeft > 0);
-            setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10); // buffer
+            setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10 || (!showAll && games.length > INITIAL_SLIDER_CARDS));
         }
     };
 
@@ -29,9 +33,16 @@ export default function FeaturedGames({ games }: FeaturedGamesProps) {
         checkScroll();
         window.addEventListener('resize', checkScroll);
         return () => window.removeEventListener('resize', checkScroll);
-    }, [games]);
+    }, [games, showAll]);
+
+    const expandAll = () => {
+        if (!showAll && games.length > INITIAL_SLIDER_CARDS) {
+            setShowAll(true);
+        }
+    };
 
     const scroll = (direction: 'left' | 'right') => {
+        if (direction === 'right') expandAll();
         if (scrollContainerRef.current) {
             const { clientWidth } = scrollContainerRef.current;
             const scrollAmount = clientWidth * 0.8;
@@ -80,13 +91,16 @@ export default function FeaturedGames({ games }: FeaturedGamesProps) {
             </div>
 
             {/* Slider */}
-            <div className="relative">
+            <div className="relative" onMouseEnter={expandAll} onTouchStart={expandAll}>
                 <div
                     ref={scrollContainerRef}
-                    onScroll={checkScroll}
+                    onScroll={() => {
+                        expandAll();
+                        checkScroll();
+                    }}
                     className="flex gap-4 overflow-x-auto pb-6 md:mx-0 md:px-2 md:pb-6 scrollbar-hide snap-x snap-mandatory scroll-smooth"
                 >
-                    {games.map((game) => (
+                    {visibleGames.map((game) => (
                         <div key={game.id} className="min-w-[calc(50%-8px)] md:min-w-[calc(25%-12px)] snap-start relative">
                             <GameCard game={game} variant="clean" />
                         </div>

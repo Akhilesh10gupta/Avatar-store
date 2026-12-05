@@ -1,4 +1,4 @@
-import { db } from "./firebase";
+import { db } from "./firebase-db";
 import {
     collection,
     getDocs,

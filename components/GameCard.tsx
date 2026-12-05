@@ -112,10 +112,10 @@ const GameCard = ({ game, className, variant = 'default', rank }: GameCardProps)
     // 3. Fallback placeholder
 
     const imageUrlRaw = game.cardImage
-        ? getOptimizedImage(game.cardImage, 360, 480) // Direct 3:4 crop/resize sized cleanly for card grids
+        ? getOptimizedImage(game.cardImage, 300, 400, 'eco') // Direct 3:4 crop/resize sized cleanly for mobile & desktop card grids
         : game.coverImage
-            ? getAICardImage(game.coverImage, 360, 480, game.title)
-            : 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=720&auto=format&fit=crop';
+            ? getAICardImage(game.coverImage, 300, 400, game.title, 'eco')
+            : 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=600&auto=format&fit=crop';
 
     const imageUrl = imageUrlRaw + (game.updatedAt ? `?v=${new Date(game.updatedAt).getTime()}` : '');
 
