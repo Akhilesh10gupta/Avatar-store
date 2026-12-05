@@ -86,7 +86,14 @@ export async function getAllBlogPostsAdminAction() {
 export async function updateBlogPostAdminAction(id: string, postData: any) {
     try {
         const { updateBlogPostAdmin } = await import("@/lib/firestore-blog");
-        return await updateBlogPostAdmin(id, postData);
+        const { revalidatePath, updateTag } = await import("next/cache");
+        const res = await updateBlogPostAdmin(id, postData);
+        if (res.success) {
+            updateTag("blogs");
+            updateTag("blog-index");
+            revalidatePath("/blog");
+        }
+        return res;
     } catch (error) {
         console.error(`Error in updateBlogPostAdminAction for ${id}:`, error);
         return { success: false, error: String(error) };
@@ -96,7 +103,14 @@ export async function updateBlogPostAdminAction(id: string, postData: any) {
 export async function deleteBlogPostAdminAction(id: string) {
     try {
         const { deleteBlogPostAdmin } = await import("@/lib/firestore-blog");
-        return await deleteBlogPostAdmin(id);
+        const { revalidatePath, updateTag } = await import("next/cache");
+        const res = await deleteBlogPostAdmin(id);
+        if (res.success) {
+            updateTag("blogs");
+            updateTag("blog-index");
+            revalidatePath("/blog");
+        }
+        return res;
     } catch (error) {
         console.error(`Error in deleteBlogPostAdminAction for ${id}:`, error);
         return { success: false, error: String(error) };

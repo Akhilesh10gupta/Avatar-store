@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { incrementDownloadAction } from "@/app/actions/gameActions";
 import { addUserXPAction, incrementUserDownloadAction } from "@/app/actions/userActions";
+import { claimActionCooldown } from "@/lib/play-cooldown";
 import { Monitor, Smartphone, X, Download } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 import AdBanner from "./AdBanner";
@@ -25,23 +26,25 @@ export default function DownloadButton({ gameId, href, platform }: DownloadButto
 
     const handleFinalDownload = async () => {
         setShowAdModal(false);
-        await incrementDownloadAction(gameId);
-        
-        if (user) {
-            // Run in background to avoid blocking download
-            incrementUserDownloadAction(user.uid);
-            addUserXPAction(user.uid, 50).then((result: any) => {
-                if (result && typeof window !== 'undefined') {
-                    window.dispatchEvent(new CustomEvent('xp-gained', {
-                        detail: {
-                            amount: result.amount,
-                            source: 'Game Download',
-                            newLevel: result.newLevel,
-                            newTitle: result.newTitle
-                        }
-                    }));
-                }
-            });
+        if (claimActionCooldown(`play_${gameId}`, 60 * 60 * 1000)) {
+            await incrementDownloadAction(gameId);
+
+            if (user && claimActionCooldown(`xp_play_${gameId}`, 60 * 60 * 1000)) {
+                // Run in background to avoid blocking download
+                incrementUserDownloadAction(user.uid);
+                addUserXPAction(user.uid, 50).then((result: any) => {
+                    if (result && typeof window !== 'undefined') {
+                        window.dispatchEvent(new CustomEvent('xp-gained', {
+                            detail: {
+                                amount: result.amount,
+                                source: 'Game Download',
+                                newLevel: result.newLevel,
+                                newTitle: result.newTitle
+                            }
+                        }));
+                    }
+                });
+            }
         }
 
         // Trigger the actual download in a new tab

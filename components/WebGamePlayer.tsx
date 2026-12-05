@@ -22,6 +22,7 @@ import {
 import { useAuth } from '@/components/AuthProvider';
 import { addUserXPAction, incrementUserDownloadAction } from '@/app/actions/userActions';
 import { incrementDownloadAction } from '@/app/actions/gameActions';
+import { claimActionCooldown } from '@/lib/play-cooldown';
 
 interface WebGamePlayerProps {
     game: Game;
@@ -66,20 +67,25 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
         setReloadKey(prev => prev + 1);
     };
 
-    // Track game play in download/play count
+    // Track game play in download/play count (max 1 Firestore write per game per hour per browser)
     const trackPlay = () => {
         if (game.id && !countIncremented) {
             setCountIncremented(true);
-            incrementDownloadAction(game.id);
-            if (user) {
-                incrementUserDownloadAction(user.uid);
+            if (claimActionCooldown(`play_${game.id}`, 60 * 60 * 1000)) {
+                incrementDownloadAction(game.id);
+                if (user) {
+                    incrementUserDownloadAction(user.uid);
+                }
             }
         }
     };
 
     const awardPlayXP = () => {
-        if (user && !xpAwarded) {
+        if (user && !xpAwarded && game.id) {
             setXpAwarded(true);
+            if (!claimActionCooldown(`xp_play_${game.id}`, 60 * 60 * 1000)) {
+                return;
+            }
             addUserXPAction(user.uid, 50).then((result: any) => {
                 if (result && typeof window !== 'undefined') {
                     window.dispatchEvent(new CustomEvent('xp-gained', {

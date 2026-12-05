@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath, unstable_cache, updateTag } from "next/cache";
 import { adminDb } from "@/lib/firebase-admin";
 import { FieldValue } from "firebase-admin/firestore";
 import { Post, Comment } from "@/lib/firestore"; // Import types
@@ -17,15 +18,22 @@ const sanitizeDoc = (doc: any) => {
 
 // --- Posts ---
 
-export async function getPostsAction(page: number = 1, limit: number = 10) {
-    try {
+const fetchAllPostsCached = unstable_cache(
+    async (): Promise<Post[]> => {
         const snapshot = await adminDb.collection("posts").get();
         const posts = snapshot.docs.map(doc => sanitizeDoc(doc) as Post);
-
-        // Sort in-memory: Newest first
         posts.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        return posts;
+    },
+    ["community-posts-all"],
+    { revalidate: 1800, tags: ["community-posts"] }
+);
 
-        // Pagination (slice)
+export async function getPostsAction(page: number = 1, limit: number = 10) {
+    try {
+        const posts = await fetchAllPostsCached();
+
+        // Pagination (slice in memory)
         const startIndex = (page - 1) * limit;
         const endIndex = startIndex + limit;
         return posts.slice(startIndex, endIndex);
@@ -43,6 +51,8 @@ export async function addPostAction(post: any) {
             commentCount: 0,
             createdAt: new Date()
         });
+        updateTag("community-posts");
+        revalidatePath("/community");
         return docRef.id;
     } catch (error) {
         console.error("Error adding post:", error);
@@ -53,6 +63,8 @@ export async function addPostAction(post: any) {
 export async function deletePostAction(postId: string) {
     try {
         await adminDb.collection("posts").doc(postId).delete();
+        updateTag("community-posts");
+        revalidatePath("/community");
     } catch (error) {
         console.error("Error deleting post:", error);
         throw new Error("Failed to delete post");
@@ -65,6 +77,8 @@ export async function updatePostAction(postId: string, content: string) {
             content,
             updatedAt: new Date()
         });
+        updateTag("community-posts");
+        revalidatePath("/community");
     } catch (error) {
         console.error("Error updating post:", error);
         throw new Error("Failed to update post");
@@ -84,26 +98,28 @@ export async function toggleLikePostAction(postId: string, userId: string) {
 
         t.update(postRef, { likes: newLikes });
     });
+    updateTag("community-posts");
 }
 
 // --- Comments ---
 
 export async function getPostCommentsAction(postId: string, lastDocId?: string) {
     try {
-        // Fetch ALL comments for this post (avoid compound index issues)
-        const snapshot = await adminDb.collection("comments")
-            .where("postId", "==", postId)
-            .get();
+        const fetchCommentsCached = unstable_cache(
+            async () => {
+                const snapshot = await adminDb.collection("comments")
+                    .where("postId", "==", postId)
+                    .get();
 
-        const allComments = snapshot.docs.map(doc => sanitizeDoc(doc) as Comment);
+                const allComments = snapshot.docs.map(doc => sanitizeDoc(doc) as Comment);
+                allComments.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+                return allComments.slice(0, 50);
+            },
+            ["community-post-comments", postId],
+            { revalidate: 600, tags: ["community-comments", `post-comments-${postId}`] }
+        );
 
-        // Sort in-memory: Newest first
-        allComments.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-
-        // Simple Pagination Simulation (in-memory)
-        // If we really need pagination, we'd slice the array based on lastDocId
-        // For now, let's just return the top 50 recent comments to be safe and fast
-        const comments = allComments.slice(0, 50);
+        const comments = await fetchCommentsCached();
 
         return {
             comments,
@@ -137,6 +153,11 @@ export async function addCommentAction(comment: any) {
             return commentRef.id;
         });
 
+        updateTag("community-posts");
+        updateTag("community-comments");
+        if (comment?.postId) {
+            updateTag(`post-comments-${comment.postId}`);
+        }
         return newCommentId;
     } catch (error) {
         console.error("Error adding comment:", error);
@@ -155,6 +176,11 @@ export async function deleteCommentAction(commentId: string, postId: string) {
                 commentCount: FieldValue.increment(-1)
             });
         });
+        updateTag("community-posts");
+        updateTag("community-comments");
+        if (postId) {
+            updateTag(`post-comments-${postId}`);
+        }
     } catch (error) {
         console.error("Error deleting comment:", error);
         throw new Error("Failed to delete comment");
@@ -167,6 +193,7 @@ export async function updateCommentAction(commentId: string, content: string) {
             content,
             updatedAt: new Date()
         });
+        updateTag("community-comments");
     } catch (error) {
         console.error("Error updating comment:", error);
         throw new Error("Failed to update comment");
@@ -186,6 +213,7 @@ export async function toggleLikeCommentAction(commentId: string, userId: string)
 
         t.update(commentRef, { likes: newLikes });
     });
+    updateTag("community-comments");
 }
 
 export async function getUserPostsAction(userId: string) {

@@ -1,7 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-import { getGamesAdmin, getTopRatedGamesAdmin, getMostDownloadedGamesAdmin, updateCachedGameDownload, clearGamesCache } from "@/lib/firestore-admin";
+import { revalidatePath, updateTag } from "next/cache";
+import { getGamesAdmin, getTopRatedGamesAdmin, getMostDownloadedGamesAdmin, getGameReviewsCached, updateCachedGameDownload, clearGamesCache } from "@/lib/firestore-admin";
 import { Review } from "@/lib/firestore";
 
 // In-memory reviews cache to avoid thousands of repetitive Firestore reads
@@ -35,23 +35,7 @@ export async function getGameReviewsAction(gameId: string) {
     }
 
     try {
-        const { adminDb } = await import('@/lib/firebase-admin');
-        const snapshot = await adminDb.collection('reviews')
-            .where("gameId", "==", gameId)
-            .get();
-
-        const reviews = snapshot.docs.map(doc => ({
-            id: doc.id,
-            ...doc.data(),
-            // Convert timestamps to string to pass to client
-            createdAt: (doc.data().createdAt?.toDate ? doc.data().createdAt.toDate().toISOString() : doc.data().createdAt) || new Date().toISOString(),
-            updatedAt: (doc.data().updatedAt?.toDate ? doc.data().updatedAt.toDate().toISOString() : doc.data().updatedAt)
-        } as Review));
-
-        const sorted = reviews.sort((a, b) =>
-            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-        );
-
+        const sorted = await getGameReviewsCached(gameId);
         reviewsCache.set(gameId, { reviews: sorted, timestamp: now });
         return sorted;
     } catch (error) {
@@ -70,6 +54,11 @@ export async function addReviewAction(review: any) {
             ...review,
             createdAt: new Date() // Admin SDK uses native timestamp or Date
         });
+        updateTag('reviews');
+        if (review?.gameId) {
+            updateTag(`game-reviews-${review.gameId}`);
+            revalidatePath(`/game/${review.gameId}`);
+        }
         return docRef.id;
     } catch (error) {
         console.error("Error adding review:", error);
@@ -79,11 +68,13 @@ export async function addReviewAction(review: any) {
 
 export async function updateReviewAction(reviewId: string, content: string) {
     try {
+        reviewsCache.clear();
         const { adminDb } = await import('@/lib/firebase-admin');
         await adminDb.collection('reviews').doc(reviewId).update({
             content,
             updatedAt: new Date()
         });
+        updateTag('reviews');
     } catch (error) {
         console.error("Error updating review:", error);
         throw new Error("Failed to update review");
@@ -159,6 +150,7 @@ export async function addGameAction(gameData: any) {
             ratingCount: 0,
             downloadCount: 0
         });
+        updateTag('games');
         revalidatePath('/');
         revalidatePath('/browse');
         revalidatePath('/top-rated');
@@ -181,6 +173,7 @@ export async function updateGameAction(gameId: string, gameData: any) {
             ...gameData,
             updatedAt: new Date()
         });
+        updateTag('games');
         revalidatePath('/');
         revalidatePath('/browse');
         revalidatePath('/top-rated');
@@ -199,6 +192,7 @@ export async function deleteGameAction(gameId: string) {
         clearGamesCache();
         const { adminDb } = await import('@/lib/firebase-admin');
         await adminDb.collection('games').doc(gameId).delete();
+        updateTag('games');
         revalidatePath('/');
         revalidatePath('/browse');
         revalidatePath('/top-rated');

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { createBlogPostAdmin, seedInitialBlogPosts, getBlogPostsAdmin } from "@/lib/firestore-blog";
 
 // Enforce dynamic rendering and disable caching for this cron endpoint
@@ -280,6 +280,8 @@ You MUST respond with a single, valid JSON object in the following format. Do no
             throw new Error("Failed to save blog post to Firestore.");
         }
 
+        revalidateTag("blogs", "max");
+        revalidateTag("blog-index", "max");
         revalidatePath("/blog");
         revalidatePath(`/blog/${uniqueSlug}`);
         revalidatePath("/sitemap.xml");

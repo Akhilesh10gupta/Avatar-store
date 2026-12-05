@@ -1,6 +1,7 @@
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { adminDb } from "./firebase-admin";
-import { Game } from "./firestore";
+import { Game, Review } from "./firestore";
 import fallbackGamesRaw from "@/data/games-backup.json";
 
 const GAMES_COLLECTION = "games";
@@ -21,52 +22,105 @@ const convertTimestamps = (data: any) => {
     return result;
 };
 
-// In-Memory Cache store
+// Lambda-local In-Memory Cache store (5 min) backed by cross-lambda Next.js Data Cache (2 hours)
 let cachedGames: Game[] | null = null;
 let lastCacheTime = 0;
-// Cache TTL: 2 hours (in ms). Keeps Firestore reads below 500/day even with 50K visits
-const CACHE_TTL_MS = 2 * 60 * 60 * 1000;
+const MEMORY_CACHE_TTL_MS = 5 * 60 * 1000;
 
-/**
- * Core smart-cached games fetcher with automatic offline fallback:
- * 1. Checks server in-memory cache (instant response, 0 DB reads)
- * 2. Fetches from Firestore only when cache expires
- * 3. Automatically falls back to offline games-backup.json if quota is exhausted or DB is down
- */
-export const getAllGamesCached = async (forceRefresh = false): Promise<Game[]> => {
-    const now = Date.now();
-    if (!forceRefresh && cachedGames && cachedGames.length > 0 && (now - lastCacheTime < CACHE_TTL_MS)) {
-        return cachedGames;
-    }
-
+const fetchGamesFromFirestore = async (): Promise<Game[]> => {
     try {
         const snapshot = await adminDb.collection(GAMES_COLLECTION)
             .orderBy("createdAt", "desc")
             .get();
 
         if (snapshot && !snapshot.empty) {
-            const games = snapshot.docs.map(doc => ({
+            return snapshot.docs.map(doc => ({
                 id: doc.id,
                 ...convertTimestamps(doc.data())
             } as Game));
-
-            cachedGames = games;
-            lastCacheTime = now;
-            return games;
         }
     } catch (error) {
         console.warn("Firestore fetch failed, activating fallback / existing cache:", error);
     }
 
-    // If fetch failed, return existing memory cache if available
     if (cachedGames && cachedGames.length > 0) {
         return cachedGames;
     }
 
-    // Safety Net: Serve from offline backup JSON to guarantee 0 downtime
-    cachedGames = fallbackGames;
-    lastCacheTime = now;
     return fallbackGames;
+};
+
+const fetchGamesSharedCache = unstable_cache(
+    fetchGamesFromFirestore,
+    ["firestore-games-all"],
+    { revalidate: 7200, tags: ["games"] }
+);
+
+/**
+ * Core smart-cached games fetcher with automatic offline fallback:
+ * 1. Checks lambda in-memory cache (0ms, 0 Data Cache reads, 0 DB reads)
+ * 2. Checks Next.js Data Cache shared across all Vercel lambdas (0 DB reads for 2 hours)
+ * 3. Fetches from Firestore only when shared cache expires or is invalidated
+ * 4. Automatically falls back to offline games-backup.json if quota is exhausted or DB is down
+ */
+export const getAllGamesCached = async (forceRefresh = false): Promise<Game[]> => {
+    const now = Date.now();
+    if (!forceRefresh && cachedGames && cachedGames.length > 0 && (now - lastCacheTime < MEMORY_CACHE_TTL_MS)) {
+        return cachedGames;
+    }
+
+    let games: Game[];
+    if (forceRefresh) {
+        games = await fetchGamesFromFirestore();
+    } else {
+        try {
+            games = await fetchGamesSharedCache();
+        } catch {
+            // Fallback for standalone scripts running outside Next.js incrementalCache
+            games = await fetchGamesFromFirestore();
+        }
+    }
+
+    cachedGames = games;
+    lastCacheTime = now;
+    return games;
+};
+
+// Shared cached reviews per game (reduces client-side server action calls on every /game/[id] visit)
+const fetchGameReviewsFromFirestore = async (gameId: string): Promise<Review[]> => {
+    if (!gameId) return [];
+    try {
+        const snapshot = await adminDb.collection("reviews")
+            .where("gameId", "==", gameId)
+            .get();
+
+        const reviews = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...convertTimestamps(doc.data()),
+            createdAt: (doc.data().createdAt?.toDate ? doc.data().createdAt.toDate().toISOString() : doc.data().createdAt) || new Date().toISOString(),
+        } as Review));
+
+        return reviews.sort((a, b) =>
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
+    } catch (error) {
+        console.warn(`Firestore reviews fetch failed for ${gameId}:`, error);
+        return [];
+    }
+};
+
+export const getGameReviewsCached = async (gameId: string): Promise<Review[]> => {
+    if (!gameId) return [];
+    try {
+        const cachedFn = unstable_cache(
+            async () => fetchGameReviewsFromFirestore(gameId),
+            ["firestore-game-reviews", gameId],
+            { revalidate: 3600, tags: ["reviews", `game-reviews-${gameId}`] }
+        );
+        return await cachedFn();
+    } catch {
+        return await fetchGameReviewsFromFirestore(gameId);
+    }
 };
 
 // Fetch all games (served from smart cache / fallback)

@@ -1,4 +1,4 @@
-import { getGameByIdAdmin } from "@/lib/firestore-admin";
+import { getGameByIdAdmin, getGameReviewsCached } from "@/lib/firestore-admin";
 import StarRating from "@/components/StarRating";
 import ReviewSection from "@/components/ReviewSection";
 import DownloadButton from "@/components/DownloadButton";
@@ -113,7 +113,10 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function GameDetails({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
-    const game = await getGameByIdAdmin(id);
+    const [game, initialReviews] = await Promise.all([
+        getGameByIdAdmin(id),
+        getGameReviewsCached(id),
+    ]);
 
     if (!game) {
         return notFound();
@@ -550,7 +553,7 @@ export default async function GameDetails({ params }: { params: Promise<{ id: st
 
             {/* User Reviews */}
             <section id="reviews" className="bg-card rounded-2xl p-8 border border-border/50">
-                <ReviewSection gameId={game.id!} />
+                <ReviewSection gameId={game.id!} initialReviews={initialReviews} />
             </section>
 
             {/* JSON-LD Schema Markup for Google AI Search */}

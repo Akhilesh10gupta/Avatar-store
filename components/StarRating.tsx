@@ -34,11 +34,26 @@ export default function StarRating({ gameId, initialRating = 0, initialRatingCou
         const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
             setUser(currentUser);
             if (currentUser) {
+                const ratingCacheKey = `avp_rating_${gameId}_${currentUser.uid}`;
                 try {
+                    const cached = sessionStorage.getItem(ratingCacheKey);
+                    if (cached !== null) {
+                        if (cached !== 'none') {
+                            const parsed = Number(cached);
+                            if (Number.isFinite(parsed) && parsed > 0) {
+                                setUserRating(parsed);
+                                setHasRated(true);
+                            }
+                        }
+                        return;
+                    }
                     const existingRating = await getUserRatingAction(gameId, currentUser.uid);
                     if (existingRating !== null) {
                         setUserRating(existingRating);
                         setHasRated(true);
+                        sessionStorage.setItem(ratingCacheKey, String(existingRating));
+                    } else {
+                        sessionStorage.setItem(ratingCacheKey, 'none');
                     }
                 } catch (err) {
                     console.error("Error checking rating:", err);
@@ -70,6 +85,9 @@ export default function StarRating({ gameId, initialRating = 0, initialRatingCou
             setHasRated(true);
 
             await submitRatingAction(gameId, user.uid, value);
+            try {
+                sessionStorage.setItem(`avp_rating_${gameId}_${user.uid}`, String(value));
+            } catch { /* ignore storage errors */ }
 
             if (onRate) onRate(newAverage);
         } catch (error) {

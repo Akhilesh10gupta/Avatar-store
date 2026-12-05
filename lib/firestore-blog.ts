@@ -1,17 +1,21 @@
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { adminDb } from "./firebase-admin";
 import { BlogPost, blogPosts } from "./blogData";
 
 const BLOG_COLLECTION = "blog_posts";
 
-// In-Memory Cache store (keeps Firestore reads minimal, just like firestore-admin.ts)
-let cachedBlogPosts: BlogPost[] | null = null;
+// Lambda-local in-memory caches (5 min TTL) backed by cross-lambda Next.js Data Cache (4h index / 24h post)
+let cachedBlogIndex: BlogPost[] | null = null;
 let lastBlogCacheTime = 0;
-const BLOG_CACHE_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours
+const MEMORY_CACHE_TTL_MS = 5 * 60 * 1000;
+
+const blogPostMemoryCache = new Map<string, { post: BlogPost | null; ts: number }>();
 
 export const clearBlogCache = () => {
-    cachedBlogPosts = null;
+    cachedBlogIndex = null;
     lastBlogCacheTime = 0;
+    blogPostMemoryCache.clear();
 };
 
 // Helper to convert Firestore timestamp to ISO string
@@ -28,70 +32,100 @@ const convertTimestamps = (data: any) => {
 };
 
 /**
- * Fetches all blog posts with a 2-hour server-side memory cache to save Firestore quota.
+ * Fetches lightweight blog index metadata (omitting heavy HTML `content`) so it fits well under
+ * Vercel's 2MB Data Cache limit and avoids transferring megabytes when listing or generating sitemaps.
  */
-const getAllBlogPostsCached = async (forceRefresh = false): Promise<BlogPost[]> => {
-    const now = Date.now();
-    if (!forceRefresh && cachedBlogPosts && cachedBlogPosts.length > 0 && (now - lastBlogCacheTime < BLOG_CACHE_TTL_MS)) {
-        return cachedBlogPosts;
-    }
-
+const fetchBlogIndexFromFirestore = async (): Promise<BlogPost[]> => {
     try {
         const snapshot = await adminDb.collection(BLOG_COLLECTION)
+            .select(
+                "slug",
+                "title",
+                "description",
+                "author",
+                "date",
+                "readTime",
+                "category",
+                "coverImage",
+                "keywords",
+                "createdAt",
+                "updatedAt",
+                "redirectTo"
+            )
             .orderBy("createdAt", "desc")
             .get();
 
         if (snapshot && !snapshot.empty) {
-            const posts = snapshot.docs.map(doc => ({
+            return snapshot.docs.map(doc => ({
                 id: doc.id,
+                content: "",
                 ...convertTimestamps(doc.data())
             } as unknown as BlogPost));
-
-            cachedBlogPosts = posts;
-            lastBlogCacheTime = now;
-            return posts;
         }
     } catch (error) {
-        console.error("Error fetching blog posts (admin):", error);
+        console.error("Error fetching blog index (admin):", error);
     }
 
-    if (cachedBlogPosts && cachedBlogPosts.length > 0) {
-        return cachedBlogPosts;
+    if (cachedBlogIndex && cachedBlogIndex.length > 0) {
+        return cachedBlogIndex;
     }
 
     return [];
 };
 
-// Fetch only N active recent blog posts from memory cache (0 extra Firestore reads)
+const fetchBlogIndexSharedCache = unstable_cache(
+    fetchBlogIndexFromFirestore,
+    ["firestore-blog-index"],
+    { revalidate: 14400, tags: ["blogs", "blog-index"] }
+);
+
+const getAllBlogPostsCached = async (forceRefresh = false): Promise<BlogPost[]> => {
+    const now = Date.now();
+    if (!forceRefresh && cachedBlogIndex && cachedBlogIndex.length > 0 && (now - lastBlogCacheTime < MEMORY_CACHE_TTL_MS)) {
+        return cachedBlogIndex;
+    }
+
+    let posts: BlogPost[];
+    if (forceRefresh) {
+        posts = await fetchBlogIndexFromFirestore();
+    } else {
+        try {
+            posts = await fetchBlogIndexSharedCache();
+        } catch {
+            posts = await fetchBlogIndexFromFirestore();
+        }
+    }
+
+    cachedBlogIndex = posts;
+    lastBlogCacheTime = now;
+    return posts;
+};
+
+// Fetch only N active recent blog posts from memory/Data cache (0 extra Firestore reads)
 export const getRecentBlogPostsAdmin = async (limitCount: number = 4): Promise<BlogPost[]> => {
     const posts = await getAllBlogPostsCached();
     return posts.filter(p => !p.redirectTo).slice(0, limitCount);
 };
 
-// Fetch blog posts (active-only by default, or all including redirects when requested)
+// Fetch blog posts index (active-only by default, or all including redirects when requested)
 export const getBlogPostsAdmin = async (includeRedirected: boolean = false): Promise<BlogPost[]> => {
     const posts = await getAllBlogPostsCached();
     return includeRedirected ? posts : posts.filter(p => !p.redirectTo);
 };
 
-// Fetch paginated active blog posts from memory cache (0 extra Firestore offset reads)
+// Fetch paginated active blog posts from cache (0 extra Firestore offset reads)
 export const getBlogPostsPaginatedAdmin = async (limit: number, offset: number): Promise<BlogPost[]> => {
     const active = await getBlogPostsAdmin(false);
     return active.slice(offset, offset + limit);
 };
 
-// Get total count of active blog posts from memory cache (0 extra Firestore count reads)
+// Get total count of active blog posts from cache (0 extra Firestore count reads)
 export const getBlogPostsCountAdmin = async (): Promise<number> => {
     const active = await getBlogPostsAdmin(false);
     return active.length;
 };
 
-// Fetch a single blog post by slug (checks memory cache first; includes redirected posts so 308 redirects work)
-export const getBlogPostBySlugAdmin = cache(async (slug: string): Promise<BlogPost | null> => {
-    const allPosts = await getAllBlogPostsCached();
-    const cachedMatch = allPosts.find(p => p.slug === slug);
-    if (cachedMatch) return cachedMatch;
-
+const fetchSingleBlogBySlugFromFirestore = async (slug: string): Promise<BlogPost | null> => {
     try {
         const snapshot = await adminDb.collection(BLOG_COLLECTION)
             .where("slug", "==", slug)
@@ -111,6 +145,31 @@ export const getBlogPostBySlugAdmin = cache(async (slug: string): Promise<BlogPo
         console.error(`Error fetching blog post by slug ${slug} (admin):`, error);
         return null;
     }
+};
+
+// Fetch a single blog post by slug (1 read max on cache miss; shared across all lambdas via unstable_cache)
+export const getBlogPostBySlugAdmin = cache(async (slug: string): Promise<BlogPost | null> => {
+    if (!slug) return null;
+    const now = Date.now();
+    const mem = blogPostMemoryCache.get(slug);
+    if (mem && (now - mem.ts < MEMORY_CACHE_TTL_MS)) {
+        return mem.post;
+    }
+
+    let post: BlogPost | null;
+    try {
+        const cachedFn = unstable_cache(
+            async () => fetchSingleBlogBySlugFromFirestore(slug),
+            ["firestore-blog-post", slug],
+            { revalidate: 86400, tags: ["blogs", `blog-${slug}`] }
+        );
+        post = await cachedFn();
+    } catch {
+        post = await fetchSingleBlogBySlugFromFirestore(slug);
+    }
+
+    blogPostMemoryCache.set(slug, { post, ts: now });
+    return post;
 });
 
 // Create a new blog post (server-side)
@@ -132,6 +191,11 @@ export const createBlogPostAdmin = async (postData: Omit<BlogPost, 'id'>) => {
 // Seeder to populate initial blog posts if Firestore collection is empty
 export const seedInitialBlogPosts = async () => {
     try {
+        const cached = await getAllBlogPostsCached();
+        if (cached.length > 0) {
+            return { success: true, seeded: false };
+        }
+
         const snapshot = await adminDb.collection(BLOG_COLLECTION).limit(1).get();
         
         // If collection already has posts, do not seed
@@ -165,7 +229,8 @@ export const seedInitialBlogPosts = async () => {
             });
         }
 
-        console.log("Successfully seeded 5 initial blog posts.");
+        clearBlogCache();
+        console.log("Successfully seeded initial blog posts.");
         return { success: true, seeded: true };
     } catch (error) {
         console.error("Error seeding initial blog posts:", error);
@@ -183,6 +248,7 @@ export const updateBlogPostAdmin = async (id: string, postData: Partial<BlogPost
             ...updateData,
             updatedAt: new Date()
         });
+        clearBlogCache();
         return { success: true };
     } catch (error) {
         console.error(`Error updating blog post ${id} (admin):`, error);
@@ -194,6 +260,7 @@ export const updateBlogPostAdmin = async (id: string, postData: Partial<BlogPost
 export const deleteBlogPostAdmin = async (id: string) => {
     try {
         await adminDb.collection(BLOG_COLLECTION).doc(id).delete();
+        clearBlogCache();
         return { success: true };
     } catch (error) {
         console.error(`Error deleting blog post ${id} (admin):`, error);

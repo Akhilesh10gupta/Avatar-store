@@ -11,6 +11,17 @@ const withSerwist = withSerwistInit({
 });
 
 /** @type {import('next').NextConfig} */
+const nonRscMissing = [
+    { type: 'header', key: 'rsc' },
+    { type: 'header', key: 'next-router-state-tree' },
+    { type: 'header', key: 'next-action' },
+];
+
+const buildCdnHeaders = (maxAge, swr) => [
+    { key: 'CDN-Cache-Control', value: `public, max-age=${maxAge}, stale-while-revalidate=${swr}` },
+    { key: 'Cloudflare-CDN-Cache-Control', value: `public, max-age=${maxAge}, stale-while-revalidate=${swr}` },
+];
+
 const nextConfig = {
     images: {
         unoptimized: true, // Serve pre-optimized static WebP/JPG assets directly via Cloudflare CDN
@@ -77,10 +88,48 @@ const nextConfig = {
                     value: 'public, max-age=14400, must-revalidate',
                 },
                 {
+                    key: 'CDN-Cache-Control',
+                    value: 'public, max-age=14400',
+                },
+                {
                     key: 'Cloudflare-CDN-Cache-Control',
                     value: 'public, max-age=14400',
                 },
             ],
+        },
+        {
+            source: '/robots.txt',
+            headers: [
+                {
+                    key: 'Cache-Control',
+                    value: 'public, max-age=86400',
+                },
+                {
+                    key: 'CDN-Cache-Control',
+                    value: 'public, max-age=86400',
+                },
+                {
+                    key: 'Cloudflare-CDN-Cache-Control',
+                    value: 'public, max-age=86400',
+                },
+            ],
+        },
+        // Offload public HTML catalog & blog listing pages to Cloudflare Edge (skip RSC / Server Action requests)
+        {
+            source: '/',
+            missing: nonRscMissing,
+            headers: buildCdnHeaders(1800, 3600),
+        },
+        {
+            source: '/:page(browse|top-rated|new-arrivals|3d-action|blog)',
+            missing: nonRscMissing,
+            headers: buildCdnHeaders(1800, 3600),
+        },
+        // Long-lived Cloudflare Edge caching for game detail, play, blog article, and legal pages
+        {
+            source: '/:section(game|play|blog|legal)/:slug*',
+            missing: nonRscMissing,
+            headers: buildCdnHeaders(14400, 86400),
         },
     ],
 };

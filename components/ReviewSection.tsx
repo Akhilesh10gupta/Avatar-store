@@ -12,10 +12,10 @@ import { MessageSquare, UserCircle, Pencil, X, Check } from 'lucide-react';
 import Link from 'next/link';
 import GameLoader from './GameLoader';
 
-export default function ReviewSection({ gameId }: { gameId: string }) {
+export default function ReviewSection({ gameId, initialReviews }: { gameId: string; initialReviews?: Review[] }) {
     const [user, setUser] = useState<User | null>(null);
-    const [reviews, setReviews] = useState<Review[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [reviews, setReviews] = useState<Review[]>(initialReviews ?? []);
+    const [loading, setLoading] = useState(initialReviews === undefined);
     const [submitting, setSubmitting] = useState(false);
     const [newReview, setNewReview] = useState('');
     const router = useRouter();
@@ -26,14 +26,16 @@ export default function ReviewSection({ gameId }: { gameId: string }) {
             setUser(currentUser);
         });
 
-        // Fetch reviews
-        getGameReviewsAction(gameId).then(fetchedReviews => {
-            setReviews(fetchedReviews);
-            setLoading(false);
-        });
+        // Only fetch reviews on the client if not preloaded via server ISR
+        if (initialReviews === undefined) {
+            getGameReviewsAction(gameId).then(fetchedReviews => {
+                setReviews(fetchedReviews);
+                setLoading(false);
+            });
+        }
 
         return () => unsubscribe();
-    }, [gameId]);
+    }, [gameId, initialReviews]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
