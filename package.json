@@ -5,9 +5,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
+    "prebuild": "node scripts/export_games_backup.js",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync:backup": "node scripts/export_games_backup.js"
   },
   "dependencies": {
     "@serwist/next": "^9.5.5",

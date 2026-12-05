@@ -1,8 +1,26 @@
 "use server";
 
 import { revalidatePath, updateTag } from "next/cache";
-import { getGamesAdmin, getTopRatedGamesAdmin, getMostDownloadedGamesAdmin, getGameReviewsCached, updateCachedGameDownload, clearGamesCache } from "@/lib/firestore-admin";
+import { getGamesAdmin, getTopRatedGamesAdmin, getMostDownloadedGamesAdmin, getGameReviewsCached, getAllGamesCached, updateCachedGameDownload, clearGamesCache } from "@/lib/firestore-admin";
+import { syncGamesBackup } from "@/lib/games-backup-sync";
 import { Review } from "@/lib/firestore";
+
+async function afterGameCatalogChanged(gameId: string) {
+    updateTag('games');
+    revalidatePath('/');
+    revalidatePath('/browse');
+    revalidatePath('/top-rated');
+    revalidatePath('/new-arrivals');
+    revalidatePath('/3d-action');
+    revalidatePath(`/game/${gameId}`);
+    revalidatePath(`/play/${gameId}`);
+    try {
+        const latestGames = await getAllGamesCached(true);
+        await syncGamesBackup(latestGames);
+    } catch (err) {
+        console.warn("Non-fatal games backup sync error:", err);
+    }
+}
 
 // In-memory reviews cache to avoid thousands of repetitive Firestore reads
 interface CachedReviews {
@@ -150,14 +168,7 @@ export async function addGameAction(gameData: any) {
             ratingCount: 0,
             downloadCount: 0
         });
-        updateTag('games');
-        revalidatePath('/');
-        revalidatePath('/browse');
-        revalidatePath('/top-rated');
-        revalidatePath('/new-arrivals');
-        revalidatePath('/3d-action');
-        revalidatePath(`/game/${docRef.id}`);
-        revalidatePath(`/play/${docRef.id}`);
+        await afterGameCatalogChanged(docRef.id);
         return docRef.id;
     } catch (error) {
         console.error("Error adding game:", error);
@@ -173,14 +184,7 @@ export async function updateGameAction(gameId: string, gameData: any) {
             ...gameData,
             updatedAt: new Date()
         });
-        updateTag('games');
-        revalidatePath('/');
-        revalidatePath('/browse');
-        revalidatePath('/top-rated');
-        revalidatePath('/new-arrivals');
-        revalidatePath('/3d-action');
-        revalidatePath(`/game/${gameId}`);
-        revalidatePath(`/play/${gameId}`);
+        await afterGameCatalogChanged(gameId);
     } catch (error) {
         console.error("Error updating game:", error);
         throw new Error("Failed to update game");
@@ -192,14 +196,7 @@ export async function deleteGameAction(gameId: string) {
         clearGamesCache();
         const { adminDb } = await import('@/lib/firebase-admin');
         await adminDb.collection('games').doc(gameId).delete();
-        updateTag('games');
-        revalidatePath('/');
-        revalidatePath('/browse');
-        revalidatePath('/top-rated');
-        revalidatePath('/new-arrivals');
-        revalidatePath('/3d-action');
-        revalidatePath(`/game/${gameId}`);
-        revalidatePath(`/play/${gameId}`);
+        await afterGameCatalogChanged(gameId);
     } catch (error) {
         console.error("Error deleting game:", error);
         throw new Error("Failed to delete game");

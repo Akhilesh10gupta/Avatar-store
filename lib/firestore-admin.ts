@@ -2,6 +2,7 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { adminDb } from "./firebase-admin";
 import { Game, Review } from "./firestore";
+import { readRuntimeBackupGames } from "./games-backup-sync";
 import fallbackGamesRaw from "@/data/games-backup.json";
 
 const GAMES_COLLECTION = "games";
@@ -45,6 +46,11 @@ const fetchGamesFromFirestore = async (): Promise<Game[]> => {
 
     if (cachedGames && cachedGames.length > 0) {
         return cachedGames;
+    }
+
+    const runtimeBackup = readRuntimeBackupGames();
+    if (runtimeBackup && runtimeBackup.length > 0) {
+        return runtimeBackup;
     }
 
     return fallbackGames;
@@ -173,7 +179,11 @@ export const getGameByIdAdmin = cache(async (id: string): Promise<Game | null> =
         console.warn(`Firestore getGameByIdAdmin(${id}) failed, checking fallback:`, error);
     }
 
-    // 3. Fallback: Search in local JSON backup
+    // 3. Fallback: Search in /tmp runtime backup or bundled JSON backup
+    const runtimeBackup = readRuntimeBackupGames();
+    const runtimeMatch = runtimeBackup?.find(g => g.id === id);
+    if (runtimeMatch) return runtimeMatch;
+
     const backupGame = fallbackGames.find(g => g.id === id);
     return backupGame || null;
 });
