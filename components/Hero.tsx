@@ -77,7 +77,10 @@ const Hero = ({ latestGames = [], popularGames = [] }: HeroProps) => {
                     style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
                     onScroll={handleMobileScroll}
                 >
-                    {heroGames.map((game, index) => (
+                    {heroGames.map((game, index) => {
+                        const heroWidth = index === 0 ? 540 : 420;
+                        const heroHeight = index === 0 ? 720 : 560;
+                        return (
                         <div
                             key={game.id}
                             className="relative min-w-[75vw] h-[55vh] snap-center rounded-[32px] overflow-hidden shrink-0 shadow-xl border border-white/5 bg-neutral-900"
@@ -86,8 +89,8 @@ const Hero = ({ latestGames = [], popularGames = [] }: HeroProps) => {
                                 <Image
                                     src={
                                         game.cardImage
-                                            ? getOptimizedImage(game.cardImage, 360, 480, 'good') + (game.updatedAt ? `?v=${new Date(game.updatedAt).getTime()}` : '')
-                                            : getAICardImage(game.coverImage, 360, 480, game.title, 'good')
+                                            ? getOptimizedImage(game.cardImage, heroWidth, heroHeight, 'good') + (game.updatedAt ? `?v=${new Date(game.updatedAt).getTime()}` : '')
+                                            : getAICardImage(game.coverImage, heroWidth, heroHeight, game.title, 'good')
                                     }
                                     alt={game.title}
                                     fill
@@ -124,7 +127,8 @@ const Hero = ({ latestGames = [], popularGames = [] }: HeroProps) => {
                                 </div>
                             </Link>
                         </div>
-                    ))}
+                        );
+                    })}
                 </div>
 
                 {/* Pagination Dots */}
