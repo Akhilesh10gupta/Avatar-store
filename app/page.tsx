@@ -1,6 +1,6 @@
 import Hero from "@/components/Hero";
 import { getGames, getTopRatedGames, getMostDownloadedGames, Game } from "@/lib/firestore";
-import { getGamesAdmin, getMostDownloadedGamesAdmin } from "@/lib/firestore-admin";
+import { getGamesAdmin, getMostDownloadedGamesAdmin, toCatalogCardGames } from "@/lib/firestore-admin";
 import FeaturedGames from "@/components/FeaturedGames";
 import TopRatedGames from "@/components/TopRatedGames";
 import AdsterraBanner from "@/components/AdsterraBanner";
@@ -48,16 +48,15 @@ export default async function Home() {
     console.error("Error loading games from DB on homepage:", e);
   }
 
-  // Exclude standalone / dedicated 3D games from the public homepage
-  const isHomeVisible = (g: Game) => !g.hiddenFromHome && g.id !== 'crt-city-80s-open-world' && g.id !== 'midnight-neon-underground-3d' && g.id !== 'tactical-infiltrator-3d' && g.id !== 'apex-outlaw-3d';
-  const displayGames = games.filter(isHomeVisible);
-  const displayPopular = (popularGames.length > 0 ? popularGames : games).filter(isHomeVisible);
+  // Exclude standalone / dedicated 3D games and strip detail-only fields from homepage RSC payload
+  const displayGames = toCatalogCardGames(games);
+  const displayPopular = toCatalogCardGames(popularGames.length > 0 ? popularGames : games);
 
   return (
     <div className="flex flex-col gap-12 pb-16">
       {/* Semantic SEO Heading for search engines */}
       <h1 className="sr-only">Avatar Play - India's #1 Hub for Viral Meme Games & Desi APKs</h1>
-      <Hero latestGames={displayGames} popularGames={displayPopular} />
+      <Hero latestGames={displayGames.slice(0, 3)} popularGames={displayPopular.slice(0, 6)} />
 
       {/* Top Banner Ad */}
       <div className="container mx-auto px-4 max-w-5xl">

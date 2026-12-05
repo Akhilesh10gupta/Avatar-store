@@ -103,13 +103,15 @@ const Hero = ({ latestGames = [], popularGames = [] }: HeroProps) => {
                                 <Image
                                     src={
                                         game.cardImage
-                                            ? getOptimizedImage(game.cardImage, 600, 800) + (game.updatedAt ? `?v=${new Date(game.updatedAt).getTime()}` : '')
-                                            : getAICardImage(game.coverImage, 600, 800, game.title)
+                                            ? getOptimizedImage(game.cardImage, 480, 640) + (game.updatedAt ? `?v=${new Date(game.updatedAt).getTime()}` : '')
+                                            : getAICardImage(game.coverImage, 480, 640, game.title)
                                     }
                                     alt={game.title}
                                     fill
                                     className="object-cover object-top"
                                     priority={index === 0}
+                                    loading={index === 0 ? "eager" : "lazy"}
+                                    fetchPriority={index === 0 ? "high" : "low"}
                                 />
                                 {/* Gradient Overlay */}
                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
@@ -172,13 +174,12 @@ const Hero = ({ latestGames = [], popularGames = [] }: HeroProps) => {
                             transition={{ duration: 0.7 }}
                             className="absolute inset-0"
                         >
-                            {/* Background Image - Anchored at the top so 16:9 banner titles are never cropped */}
-                            <Image
+                            {/* Background Image - Native <img> inside hidden md:grid prevents React/Next from preloading 1200x800 cover on mobile */}
+                            <img
                                 src={getAICardImage(activeGame.coverImage, 1200, 800)}
                                 alt={activeGame.title}
-                                fill
-                                className="object-cover object-top"
-                                priority
+                                className="w-full h-full object-cover object-top"
+                                decoding="async"
                             />
                             {/* Gradients */}
                             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
@@ -252,11 +253,12 @@ const Hero = ({ latestGames = [], popularGames = [] }: HeroProps) => {
                                 <Image
                                     src={
                                         game.cardImage
-                                            ? getOptimizedImage(game.cardImage, 200, 300)
-                                            : getAICardImage(game.coverImage, 200, 300)
+                                            ? getOptimizedImage(game.cardImage, 120, 160)
+                                            : getAICardImage(game.coverImage, 120, 160)
                                     }
                                     alt={game.title}
                                     fill
+                                    loading="lazy"
                                     className="object-cover"
                                 />
                             </div>

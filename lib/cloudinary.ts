@@ -8,8 +8,8 @@ export const getOptimizedImage = (url: string, width: number, height: number) =>
         if (parts.length !== 2) return url;
 
         const [baseUrl, rest] = parts;
-        // Standard c_fill with automatic format and quality (0 extra AI credits consumed)
-        const transformation = `c_fill,g_auto,w_${width},h_${height},q_auto,f_auto`;
+        // Standard c_fill with balanced quality and automatic format (0 extra AI credits consumed)
+        const transformation = `c_fill,g_auto,w_${width},h_${height},q_auto:good,f_auto`;
 
         return `${baseUrl}/upload/${transformation}/${rest}`;
     } catch (e) {

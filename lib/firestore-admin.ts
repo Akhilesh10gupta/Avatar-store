@@ -202,3 +202,49 @@ export const updateCachedGameDownload = (gameId: string) => {
         }
     }
 };
+
+const STANDALONE_3D_ACTION_IDS = new Set([
+    "crt-city-80s-open-world",
+    "midnight-neon-underground-3d",
+    "tactical-infiltrator-3d",
+    "apex-outlaw-3d",
+    "urban-syndicate-3d",
+    "librecorsa-3d-sim",
+]);
+
+const EMPTY_SYS_REQ = {
+    os: "",
+    processor: "",
+    memory: "",
+    graphics: "",
+    storage: "",
+};
+
+export const isCatalogVisibleGame = (game: Game): boolean =>
+    !game.hiddenFromHome && (!game.id || !STANDALONE_3D_ACTION_IDS.has(game.id));
+
+/**
+ * Strips heavy detail-only fields (screenshots, long descriptions, system specs, download links)
+ * from catalog/listing pages so homepage/browse HTML & RSC payloads stay small for mobile & Vercel quota.
+ */
+export const toCatalogCardGames = (games: Game[]): Game[] =>
+    games.filter(isCatalogVisibleGame).map((g) => ({
+        id: g.id,
+        title: g.title,
+        description: g.description ? g.description.slice(0, 180) : "",
+        coverImage: g.coverImage,
+        ...(g.cardImage ? { cardImage: g.cardImage } : {}),
+        screenshots: [],
+        genre: g.genre,
+        releaseDate: g.releaseDate || "",
+        developer: "",
+        ...(g.price !== undefined ? { price: g.price } : {}),
+        platform: g.platform,
+        ...(g.webPlayUrl ? { webPlayUrl: g.webPlayUrl } : {}),
+        icon: "",
+        systemRequirements: EMPTY_SYS_REQ,
+        ...(g.updatedAt ? { updatedAt: g.updatedAt } : {}),
+        ...(g.downloadCount !== undefined ? { downloadCount: g.downloadCount } : {}),
+        ...(g.rating !== undefined ? { rating: g.rating } : {}),
+        ...(g.ratingCount !== undefined ? { ratingCount: g.ratingCount } : {}),
+    }));

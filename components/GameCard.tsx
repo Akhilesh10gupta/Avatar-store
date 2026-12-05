@@ -112,10 +112,10 @@ const GameCard = ({ game, className, variant = 'default', rank }: GameCardProps)
     // 3. Fallback placeholder
 
     const imageUrlRaw = game.cardImage
-        ? getOptimizedImage(game.cardImage, 600, 800) // Direct 3:4 crop/resize if user provided specific asset
+        ? getOptimizedImage(game.cardImage, 360, 480) // Direct 3:4 crop/resize sized cleanly for card grids
         : game.coverImage
-            ? getAICardImage(game.coverImage, 600, 800, game.title) // Magic AI generation if only cover exists
-            : 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=2070&auto=format&fit=crop';
+            ? getAICardImage(game.coverImage, 360, 480, game.title)
+            : 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=720&auto=format&fit=crop';
 
     const imageUrl = imageUrlRaw + (game.updatedAt ? `?v=${new Date(game.updatedAt).getTime()}` : '');
 
@@ -130,6 +130,7 @@ const GameCard = ({ game, className, variant = 'default', rank }: GameCardProps)
                                 src={imageUrl}
                                 alt={game.title}
                                 fill
+                                loading="lazy"
                                 className="object-cover transition-transform duration-300 group-hover:scale-105"
                             />
                             {/* Gradient Overlay */}
@@ -158,7 +159,7 @@ const GameCard = ({ game, className, variant = 'default', rank }: GameCardProps)
             <div className="relative rounded-xl bg-card border border-border/50 hover:border-primary/50 hover:shadow-[0_0_25px_-5px_rgba(139,92,246,0.3)] transition-all duration-300 h-full flex flex-col cursor-pointer">
                 {rank && <CyberBadge rank={rank} />}
                 {/* Image Container */}
-                <div title={`Source: ${game.cardImage ? 'Uploaded Card' : 'AI Generated (Cover)'}\nURL: ${imageUrl}`} className="aspect-[3/4] relative overflow-hidden rounded-t-xl">
+                <div className="aspect-[3/4] relative overflow-hidden rounded-t-xl">
                     {game.platform === 'Web' && game.webPlayUrl && (
                         <div className="absolute top-2 right-2 z-10 bg-cyan-500/90 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-md shadow-cyan-500/30">
                             <Play className="w-2.5 h-2.5 fill-current" />
@@ -169,6 +170,7 @@ const GameCard = ({ game, className, variant = 'default', rank }: GameCardProps)
                         src={imageUrl}
                         alt={game.title}
                         fill
+                        loading="lazy"
                         className="object-cover object-top transition-transform duration-500 group-hover:scale-110"
                     />
                     {/* Hover Overlay - Soft brightness boost instead of shadow */}
