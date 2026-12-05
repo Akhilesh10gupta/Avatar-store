@@ -1,6 +1,5 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { Download, Monitor, Smartphone, Layers, Crown, Medal, Trophy, Globe, Play } from 'lucide-react';
+import { Monitor, Smartphone, Layers, Crown, Medal, Trophy, Globe, Play } from 'lucide-react';
 import { Game } from '@/lib/firestore'; // Assuming types are exported from here or a types file
 
 import { getOptimizedImage, getAICardImage } from '@/lib/cloudinary';
@@ -111,13 +110,22 @@ const GameCard = ({ game, className, variant = 'default', rank }: GameCardProps)
     // 2. AI Generated Card from Cover Image (Use AI Generative Fill)
     // 3. Fallback placeholder
 
-    const imageUrlRaw = game.cardImage
-        ? getOptimizedImage(game.cardImage, 300, 400, 'eco') // Direct 3:4 crop/resize sized cleanly for mobile & desktop card grids
-        : game.coverImage
-            ? getAICardImage(game.coverImage, 300, 400, game.title, 'eco')
-            : 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=600&auto=format&fit=crop';
+    const sourceUrl = game.cardImage || game.coverImage || 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=600&auto=format&fit=crop';
+    const versionSuffix = game.updatedAt ? `?v=${new Date(game.updatedAt).getTime()}` : '';
+    const isCloudinary = sourceUrl.includes('cloudinary.com');
 
-    const imageUrl = imageUrlRaw + (game.updatedAt ? `?v=${new Date(game.updatedAt).getTime()}` : '');
+    const buildCardUrl = (w: number, h: number) => {
+        const raw = game.cardImage
+            ? getOptimizedImage(sourceUrl, w, h, 'good')
+            : getAICardImage(sourceUrl, w, h, game.title, 'good');
+        return raw + versionSuffix;
+    };
+
+    const imageUrl = buildCardUrl(360, 480);
+    const imageSrcSet = isCloudinary
+        ? `${buildCardUrl(360, 480)} 360w, ${buildCardUrl(540, 720)} 540w`
+        : undefined;
+    const imageSizes = isCloudinary ? '(max-width: 767px) 46vw, 30vw' : undefined;
 
     if (variant === 'clean') {
         return (
@@ -126,12 +134,14 @@ const GameCard = ({ game, className, variant = 'default', rank }: GameCardProps)
                     {/* Image Wrapper with Badge */}
                     <div className="relative">
                         <div className="aspect-[3/4] relative overflow-hidden rounded-lg">
-                            <Image
+                            <img
                                 src={imageUrl}
+                                srcSet={imageSrcSet}
+                                sizes={imageSizes}
                                 alt={game.title}
-                                fill
                                 loading="lazy"
-                                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                decoding="async"
+                                className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                             />
                             {/* Gradient Overlay */}
                             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
@@ -166,12 +176,14 @@ const GameCard = ({ game, className, variant = 'default', rank }: GameCardProps)
                             <span>Online</span>
                         </div>
                     )}
-                    <Image
+                    <img
                         src={imageUrl}
+                        srcSet={imageSrcSet}
+                        sizes={imageSizes}
                         alt={game.title}
-                        fill
                         loading="lazy"
-                        className="object-cover object-top transition-transform duration-500 group-hover:scale-110"
+                        decoding="async"
+                        className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
                     />
                     {/* Hover Overlay - Soft brightness boost instead of shadow */}
                     <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
