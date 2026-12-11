@@ -1,296 +1,410 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
-import { Play, Sparkles, Gamepad2, Zap, ShieldCheck, ArrowRight, Star, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Flame, Gamepad2, Globe, ShieldCheck, Sparkles, Zap } from 'lucide-react';
 import AdsterraBanner from '@/components/AdsterraBanner';
+import ThreeDActionArcade, { type ActionGameCard } from '@/components/ThreeDActionArcade';
 
 export const metadata: Metadata = {
-    title: '3D Action & Open World Games – Play Online Free in Browser | Avatar Play',
-    description: 'Play high-octane 3D open world action and street drift racing games online in your browser. Zero installation, instant play on Avatar Play.',
-    keywords: [
-        '3D action games',
-        '3D browser games',
-        'open world online',
-        '3D car racing game',
-        'street drift 3D',
-        'free 3D games',
-        'Avatar Play'
-    ],
-    alternates: {
-        canonical: 'https://avatarplay.in/3d-action',
-    },
-    openGraph: {
-        title: '3D Action & Open World Games – Play Online Free | Avatar Play',
-        description: 'Play high-octane 3D open world action and street racing games online in your browser on Avatar Play.',
-        url: 'https://avatarplay.in/3d-action',
-        siteName: 'Avatar Play',
-        locale: 'en_IN',
-        type: 'website',
-        images: [
-            {
-                url: 'https://avatarplay.in/games/crt-city-cover.jpg',
-                width: 1200,
-                height: 675,
-                alt: '3D Action Games on Avatar Play',
-            }
-        ],
-    },
+  title: '3D Action & Racing Arcade — Free Browser Games | AvatarPlay',
+  description:
+    'Play 19 free 3D racing, drift, open-world, skate, and street soccer games directly in your browser. Zero downloads, instant WebGL play on AvatarPlay.',
+  alternates: {
+    canonical: 'https://avatarplay.in/3d-action',
+  },
+  openGraph: {
+    title: '3D Action & Racing Arcade — 19 Free Browser Games | AvatarPlay',
+    description:
+      'Race, drift, explore open worlds, and play classic 3D browser games instantly with zero downloads.',
+    url: 'https://avatarplay.in/3d-action',
+    type: 'website',
+  },
 };
 
+// Revalidate every hour & cache via Cloudflare CDN — zero runtime Firestore reads
 export const revalidate = 3600;
 
-interface ActionGameCard {
-    id: string;
-    title: string;
-    tagline: string;
-    genre: string;
-    rating: number;
-    plays: string;
-    badge: string;
-    badgeColor: string;
-    cardImage: string;
-    description: string;
-    features: string[];
-    externalPlayUrl?: string;
-}
-
 const ACTION_GAMES: ActionGameCard[] = [
-    {
-        id: 'crt-city-80s-open-world',
-        title: 'CRT City: 80s Neon Open World 3D',
-        tagline: 'Retro Miami 80s Open World Crime & Action',
-        genre: 'Open World 3D',
-        rating: 4.9,
-        plays: '650+ Plays',
-        badge: 'Open World',
-        badgeColor: 'from-pink-500 to-purple-600',
-        cardImage: '/games/crt-city-card.jpg',
-        description: 'Step into a neon-soaked 1980s retro city. Drive vintage muscle cars, free-roam across oceanfront boulevards, complete street missions, and dominate the criminal underworld in full 3D.',
-        features: ['Full 3D Open World', 'Vintage Cars & Radio', 'Drive & Roam Freely']
-    },
-    {
-        id: 'midnight-neon-underground-3d',
-        title: 'Midnight Neon Underground 3D: Street Racing',
-        tagline: 'High-Octane Midnight Street Drift & Tuning',
-        genre: '3D Racing',
-        rating: 4.8,
-        plays: '580+ Plays',
-        badge: 'Street Racing',
-        badgeColor: 'from-cyan-500 to-blue-600',
-        cardImage: '/games/midnight-underground-card.jpg',
-        description: 'Experience high-octane 3D midnight street racing, drifting, and city cruising in your browser. Tune your ride with custom underglow, drift rain-slicked highways, and conquer the underground scene.',
-        features: ['Realistic Drift Physics', 'Neon Night City', 'Controller & Keyboard Support']
-    },
-    {
-        id: 'tactical-infiltrator-3d',
-        title: 'Tactical Infiltrator 3D: Covert Ops',
-        tagline: 'High-Stakes Stealth Military Base Infiltration',
-        genre: 'Tactical FPS 3D',
-        rating: 4.9,
-        plays: '490+ Plays',
-        badge: 'Covert Ops',
-        badgeColor: 'from-emerald-500 to-teal-600',
-        cardImage: '/games/tactical-infiltrator-card.jpg',
-        description: 'Infiltrate high-security enemy military compounds undetected. Use silenced tactical weaponry, binoculars, surveillance cameras, and stealth combat tactics to complete covert ops in full 3D.',
-        features: ['Stealth & Silenced Combat', 'Enemy Base Infiltration', 'Tactical Surveillance & Sniper']
-    },
-    {
-        id: 'apex-outlaw-3d',
-        title: 'Apex Outlaw 3D: High-Speed Police Pursuit',
-        tagline: 'High-Speed Open World Police Chases & Outlaw Racing',
-        genre: '3D Pursuit Racing',
-        rating: 4.9,
-        plays: '740+ Plays',
-        badge: 'Police Pursuit',
-        badgeColor: 'from-amber-500 to-orange-600',
-        cardImage: '/games/apex-outlaw-card.jpg',
-        description: 'Tear through open highways and industrial docklands in full 3D. Outrun aggressive police cruisers, smash through roadblocks, climb the blacklist hierarchy, and become the most elusive street racer in town.',
-        features: ['Intense Police Pursuit System', 'Heat Levels & Roadblocks', 'Daylight Autumn Open World']
-    },
-    {
-        id: 'urban-syndicate-3d',
-        title: 'Urban Syndicate 3D: Gangland Open World',
-        tagline: 'Live Multiplayer 90s West Coast Open World & Gang Wars',
-        genre: 'Open World Multiplayer 3D',
-        rating: 4.9,
-        plays: '820+ Plays',
-        badge: 'Multiplayer 3D',
-        badgeColor: 'from-amber-500 to-yellow-600',
-        cardImage: '/games/urban-syndicate-card.jpg',
-        description: 'Step into a massive 1990s West Coast open world in full 3D. Roam sprawling urban neighborhoods, drive classic lowriders and muscle cars, engage in street gang turf wars, take on jobs, and connect with live players online directly in your browser with zero installation.',
-        features: ['Live Multiplayer World', 'Classic Cars, Lowriders & Bikes', 'Urban Gang Wars & Free Roam']
-    },
-    {
-        id: 'librecorsa-3d-sim',
-        title: 'LibreCorsa 3D: Open-Wheel & GT Sim Racing',
-        tagline: '500 Hz Browser Sim Racing with Open-Wheelers, GT3 & Wheel FFB',
-        genre: '3D Sim Racing',
-        rating: 4.9,
-        plays: '720+ Plays',
-        badge: 'Sim Racing 3D',
-        badgeColor: 'from-red-500 to-cyan-500',
-        cardImage: '/games/librecorsa-card.jpg',
-        externalPlayUrl: 'https://librecorsa.org/play',
-        description: 'Experience true 500 Hz 6-DOF browser sim racing in full 3D. Drive open-wheel formula prototypes and GT3 race cars on detailed circuits like RISE Motordrome, compete in AI races or multiplayer rooms, and use steering wheel force feedback. Opens directly in a new tab on the official simulator.',
-        features: ['500 Hz Sim Physics', 'Open-Wheel & GT3 Cars', 'Opens in New Tab']
-    }
+  {
+    id: 'grandprem-io',
+    title: 'GrandPrem.io',
+    tagline: 'Vintage 3D GP racing & weekly ghost leaderboard',
+    genre: '3D Grand Prix Racing',
+    category: 'Racing & Drift',
+    rating: 4.9,
+    plays: '68K',
+    badge: 'VIRAL',
+    badgeColor: 'bg-rose-600',
+    cardImage: '/games/grandprem-card.webp',
+    description:
+      'Tear through vintage Italian-style circuits in a stylized open-wheel racer with slipstream corners and tight lap-time leaderboards.',
+    features: ['3D WebGL', 'Time Trials', 'Instant Play'],
+  },
+  {
+    id: 'rallyrun-io',
+    title: 'RallyRun.io',
+    tagline: 'Low-poly 3D rally drifting across scenic tracks',
+    genre: '3D Rally Racing',
+    category: 'Racing & Drift',
+    rating: 4.8,
+    plays: '54K',
+    badge: 'TRENDING',
+    badgeColor: 'bg-orange-600',
+    cardImage: '/games/rallyrun-card.webp',
+    description:
+      'Master handbrake slides across snow passes and mountain switchbacks right in your browser with arcade rally physics.',
+    features: ['Drift Physics', 'Snow & Mountain', 'Instant Play'],
+  },
+  {
+    id: 'tokyo-drift-3d',
+    title: 'Tokyo Drift 3D',
+    tagline: 'Midnight neon Shinjuku street drift challenge',
+    genre: '3D Street Drift',
+    category: 'Racing & Drift',
+    rating: 4.8,
+    plays: '72K',
+    badge: 'HOT',
+    badgeColor: 'bg-orange-500',
+    cardImage: '/games/tokyo-drift-card.webp',
+    description:
+      'Slide through rain-slicked neon Tokyo alleys, chain drift combos between glowing storefronts, and chase the midnight high score.',
+    features: ['Neon City', 'Combo Scoring', 'WebGL'],
+  },
+  {
+    id: 'teleoperator-nyc-3d',
+    title: 'Teleoperator NYC',
+    tagline: 'Drive voxel cars & roam block-by-block New York City',
+    genre: '3D Open World Sandbox',
+    category: 'Open World',
+    rating: 4.8,
+    plays: '49K',
+    badge: 'NEW',
+    badgeColor: 'bg-cyan-600',
+    cardImage: '/games/teleoperator-nyc-card.webp',
+    description:
+      'Remote-pilot yellow cabs, supercars, and delivery trucks across a sunny Manhattan sandbox filled with ramps and traffic.',
+    features: ['Open NYC', 'Vehicle Swap', 'Voxel 3D'],
+  },
+  {
+    id: 'outpost-horizon-3d',
+    title: 'Outpost Horizon',
+    tagline: 'Cozy 3D off-road overland & island exploration',
+    genre: '3D Off-Road Adventure',
+    category: 'Open World',
+    rating: 4.9,
+    plays: '44K',
+    badge: 'EXPLORE',
+    badgeColor: 'bg-emerald-600',
+    cardImage: '/games/outpost-horizon-card.webp',
+    description:
+      'Climb rocky trails, cross desert canyons, and discover scenic outposts in a relaxing 4x4 physics exploration world.',
+    features: ['4x4 Physics', 'Biomes', 'Zero Pressure'],
+  },
+  {
+    id: 'slow-roads-io',
+    title: 'Slow Roads',
+    tagline: 'Endless procedural 3D zen scenic driving simulator',
+    genre: 'Endless Scenic Drive',
+    category: 'Open World',
+    rating: 4.9,
+    plays: '95K',
+    badge: 'CLASSIC',
+    badgeColor: 'bg-teal-600',
+    cardImage: '/games/slowroads-card.webp',
+    description:
+      'Unwind on infinite procedurally generated highways with dynamic weather, sunset skies, and smooth cruiser controls.',
+    features: ['Infinite Roads', 'Day/Night', 'Zen Mode'],
+  },
+  {
+    id: 'dailylap-io',
+    title: 'DailyLap.io',
+    tagline: 'One fresh F1-style track every day — beat the global ghost',
+    genre: 'Daily Time Attack',
+    category: 'Racing & Drift',
+    rating: 4.7,
+    plays: '39K',
+    badge: 'DAILY',
+    badgeColor: 'bg-indigo-600',
+    cardImage: '/games/dailylap-card.webp',
+    description:
+      'Compete on a brand-new circuit every 24 hours, nail every apex, and climb the worldwide daily lap leaderboard.',
+    features: ['Daily Track', 'Ghost Racers', 'WebGL'],
+  },
+  {
+    id: 'storm-race-3d',
+    title: 'Storm Race 3D',
+    tagline: 'Build & tune Mini-4WD pocket racers at Tsuchiya Workshop',
+    genre: 'Mini-4WD Sim & Race',
+    category: 'Racing & Drift',
+    rating: 4.7,
+    plays: '31K',
+    badge: 'BUILDER',
+    badgeColor: 'bg-red-600',
+    cardImage: '/games/storm-race-card.webp',
+    description:
+      'Customize chassis, high-RPM motors, and rollers in 3D before unleashing your Mini-4WD car on high-banked loops.',
+    features: ['Car Tuning', '3D Inspect', 'Mini-4WD'],
+  },
+  {
+    id: 'shopify-skate-3d',
+    title: 'BFCM Skate 3D',
+    tagline: 'Vibrant cel-shaded coastal island skateboarding',
+    genre: '3D Skateboarding',
+    category: 'Action & Sports',
+    rating: 4.7,
+    plays: '41K',
+    badge: 'SKATE',
+    badgeColor: 'bg-sky-600',
+    cardImage: '/games/shopify-skate-card.webp',
+    description:
+      'Carve boardwalks, pull flip tricks off oceanfront ramps, and cruise a bright cel-shaded island with multiplayer skaters.',
+    features: ['Cel-Shaded', 'Trick Combos', 'Multiplayer'],
+  },
+  {
+    id: 'dirtbound-3d',
+    title: 'DirtBound Rally',
+    tagline: 'Multiplayer rally stage racing with garage tuning',
+    genre: 'Multiplayer Rally 3D',
+    category: 'Racing & Drift',
+    rating: 4.8,
+    plays: '62K',
+    badge: 'MULTIPLAYER',
+    badgeColor: 'bg-purple-600',
+    cardImage: '/games/dirtbound-card.webp',
+    description:
+      'Race solo time-trials or live multiplayer dirt stages with custom paint jobs, daily challenges, and crisp gravel handling.',
+    features: ['Online Rooms', 'Daily Challenge', 'Rally 3D'],
+    externalPlayUrl: 'https://dirtbound.fr/',
+  },
+  {
+    id: 'revolt-1999-3d',
+    title: 'Re-Volt (1999)',
+    tagline: 'Iconic 1999 RC car arcade racer ported to WebAssembly',
+    genre: 'Retro RC 3D Racer',
+    category: 'Racing & Drift',
+    rating: 4.9,
+    plays: '84K',
+    badge: '1999 CLASSIC',
+    badgeColor: 'bg-amber-600',
+    cardImage: '/games/revolt-card.webp',
+    description:
+      'Relive the legendary 1999 radio-controlled car championship right in your browser with rockets, pickups, and neighborhood tracks.',
+    features: ['Full Classic', 'Power-Ups', 'WebAssembly'],
+    externalPlayUrl: 'https://bottleship.pages.dev/?game=revolt',
+  },
+  {
+    id: 'fifa-street-2-3d',
+    title: 'FIFA Street 2',
+    tagline: 'Freestyle cage football, panna skills & Gamebreaker shots',
+    genre: '3D Street Football',
+    category: 'Action & Sports',
+    rating: 4.8,
+    plays: '79K',
+    badge: 'FAN FAVORITE',
+    badgeColor: 'bg-red-600',
+    cardImage: '/games/fifa-street-2-card.webp',
+    description:
+      'Pull off nutmegs, wall rebounds, and acrobatic 4v4 street football tricks across neon cages directly in your browser.',
+    features: ['Skill Stick', '4v4 Street', 'Retro Console'],
+    externalPlayUrl: 'https://fifastreet2.fun/',
+  },
+  {
+    id: 'spiderman-2-3d',
+    title: 'Spider-Man 2 (PS2)',
+    tagline: 'Classic web-swinging across 3D Manhattan in your browser',
+    genre: 'Open World Action',
+    category: 'Open World',
+    rating: 4.9,
+    plays: '91K',
+    badge: 'PS2 LEGEND',
+    badgeColor: 'bg-rose-700',
+    cardImage: '/games/spiderman-2-card.webp',
+    description:
+      'Swing between Manhattan skyscrapers using physics-based web lines, stop street crimes, and explore New York free-roam.',
+    features: ['Web-Swinging', 'Manhattan 3D', 'PS2 Browser'],
+    externalPlayUrl: 'https://wix3.com/ps2/R_SM2/',
+  },
+  {
+    id: 'crt-city-80s-open-world',
+    title: 'CRT City: 80s Open World',
+    tagline: 'Explore a retro 1980s neon city with CRT scanlines',
+    genre: '3D Open World Action',
+    category: 'Open World',
+    rating: 4.9,
+    plays: '84K',
+    badge: 'TOP PICK',
+    badgeColor: 'bg-fuchsia-600',
+    cardImage: '/games/crt-city-card.jpg',
+    description:
+      'Steal classic 80s rides, outrun police patrols, and roam neon synthwave streets inside a crisp browser sandbox.',
+    features: ['Free Roam', 'Synthwave', 'Open World'],
+  },
+  {
+    id: 'midnight-neon-underground-3d',
+    title: 'Midnight Neon: Underground',
+    tagline: 'High-speed highway street racing & custom nitro builds',
+    genre: '3D Street Racing',
+    category: 'Racing & Drift',
+    rating: 4.8,
+    plays: '63K',
+    badge: 'RACING',
+    badgeColor: 'bg-cyan-600',
+    cardImage: '/games/midnight-underground-card.jpg',
+    description:
+      'Blast down midnight expressways with turbo boost, weave through traffic, and unlock custom widebody tuners.',
+    features: ['Nitro Boost', 'Traffic Dodge', 'Tuner Cars'],
+  },
+  {
+    id: 'tactical-infiltrator-3d',
+    title: 'Tactical Infiltrator 3D',
+    tagline: 'Cinematic stealth espionage & covert base infiltration',
+    genre: '3D Stealth Action',
+    category: 'Action & Sports',
+    rating: 4.7,
+    plays: '48K',
+    badge: 'STEALTH',
+    badgeColor: 'bg-emerald-700',
+    cardImage: '/games/tactical-infiltrator-card.jpg',
+    description:
+      'Slip past searchlights, disable security terminals, and neutralize hostile guards using suppressed tactical gear.',
+    features: ['Stealth Ops', 'AI Guards', 'Tactical 3D'],
+  },
+  {
+    id: 'apex-outlaw-3d',
+    title: 'Apex Outlaw: Desert Run',
+    tagline: 'Dusty canyon chase missions & outlaw getaway driving',
+    genre: '3D Action Adventure',
+    category: 'Action & Sports',
+    rating: 4.8,
+    plays: '55K',
+    badge: 'CHASE',
+    badgeColor: 'bg-amber-700',
+    cardImage: '/games/apex-outlaw-card.jpg',
+    description:
+      'Tear across red-rock canyons, smash through roadblocks, and survive high-intensity desert bounty chases.',
+    features: ['Desert Chase', 'Stunt Jumps', 'Action 3D'],
+  },
+  {
+    id: 'urban-syndicate-3d',
+    title: 'Urban Syndicate 3D',
+    tagline: 'Tactical city heist & neon district takeover shooter',
+    genre: '3D Crime Action',
+    category: 'Action & Sports',
+    rating: 4.7,
+    plays: '51K',
+    badge: 'CRIME 3D',
+    badgeColor: 'bg-rose-600',
+    cardImage: '/games/urban-syndicate-card.jpg',
+    description:
+      'Command the streets in high-stakes district raids, armored getaway runs, and intense cover firefights.',
+    features: ['City Missions', 'Vehicle Combat', 'Action 3D'],
+  },
+  {
+    id: 'librecorsa-3d-sim',
+    title: 'LibreCorsa 3D Sim',
+    tagline: 'Open-source 3D track telemetry & GT simulation racer',
+    genre: '3D Track Simulation',
+    category: 'Racing & Drift',
+    rating: 4.8,
+    plays: '36K',
+    badge: 'SIM RACER',
+    badgeColor: 'bg-indigo-600',
+    cardImage: '/games/librecorsa-card.jpg',
+    description:
+      'Experience realistic tire grip, braking zones, and clean open-source 3D circuit racing right in your browser.',
+    features: ['Sim Physics', 'GT Tracks', 'WebGL 3D'],
+    externalPlayUrl: 'https://librecorsa.org/play',
+  },
 ];
 
 export default function ThreeDActionPage() {
-    return (
-        <div className="space-y-12 pb-20 max-w-7xl mx-auto px-4 sm:px-6">
-            {/* Hero Header */}
-            <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-b from-purple-950/40 via-background to-background p-8 md:p-12 text-center">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-purple-500/10 via-transparent to-transparent pointer-events-none" />
+  const totalInstant = ACTION_GAMES.filter((g) => !g.externalPlayUrl).length;
 
-                <div className="relative z-10 max-w-3xl mx-auto space-y-4">
-                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold tracking-wide text-purple-300">
-                        <span className="text-base">🕹️</span>
-                        <span>AVATAR PLAY ARCADE</span>
-                    </div>
+  return (
+    <main className="min-h-screen bg-[#07090f] text-slate-100 pb-14">
+      {/* Slim Arcade Header — Compact so games show immediately above the fold */}
+      <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-b from-slate-900/90 via-[#07090f] to-[#07090f]">
+        <div className="pointer-events-none absolute -top-24 left-1/4 h-56 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
+        <div className="pointer-events-none absolute -top-24 right-1/4 h-56 w-96 rounded-full bg-purple-600/10 blur-3xl" />
 
-                    <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-tight">
-                        3D Action & <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">Open World</span> Games
-                    </h1>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 relative">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <Link
+                  href="/"
+                  prefetch={false}
+                  className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 px-2.5 py-1 text-slate-300 hover:text-white transition-colors"
+                >
+                  <ArrowLeft className="w-3 h-3" />
+                  <span>Home</span>
+                </Link>
+                <span className="inline-flex items-center gap-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 px-2.5 py-1 font-bold text-cyan-300">
+                  <Flame className="w-3 h-3 text-orange-400" />
+                  3D Action &amp; Racing Hub
+                </span>
+              </div>
 
-                    <p className="text-sm sm:text-base text-white/70 max-w-2xl mx-auto leading-relaxed">
-                        Console-grade 3D open world action and midnight street drift racing directly in your browser. Zero installation, 100% free, and optimized for PC & mobile.
-                    </p>
-
-                    {/* Features Strip */}
-                    <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 pt-4 text-xs font-medium text-white/60">
-                        <div className="flex items-center gap-1.5">
-                            <Zap className="w-4 h-4 text-cyan-400" />
-                            <span>Instant In-Browser Play</span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                            <Gamepad2 className="w-4 h-4 text-purple-400" />
-                            <span>Gamepad & Keyboard Ready</span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                            <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                            <span>100% Free & Safe</span>
-                        </div>
-                    </div>
-                </div>
+              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                3D Browser Games Arcade
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-400 max-w-2xl">
+                {ACTION_GAMES.length} curated 3D racing, open-world, drift &amp; street classics —
+                instant WebGL play with zero installs.
+              </p>
             </div>
 
-            {/* Top Ad */}
-            <div className="max-w-5xl mx-auto">
-                <AdsterraBanner />
+            {/* Compact Arcade Stat Pills */}
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <div className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900/90 border border-white/10 px-3 py-1.5">
+                <Gamepad2 className="w-3.5 h-3.5 text-cyan-400" />
+                <span className="font-bold text-white">{ACTION_GAMES.length}</span>
+                <span className="text-slate-400">3D Games</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900/90 border border-white/10 px-3 py-1.5">
+                <Zap className="w-3.5 h-3.5 text-amber-400" />
+                <span className="font-bold text-white">{totalInstant}</span>
+                <span className="text-slate-400">Instant Embed</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900/90 border border-white/10 px-3 py-1.5">
+                <Globe className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-slate-300 font-semibold">100% Free</span>
+              </div>
             </div>
-
-            {/* 3D Games Grid */}
-            <div className="space-y-6">
-                <div className="flex items-center justify-between">
-                    <div>
-                        <h2 className="text-2xl sm:text-3xl font-bold text-white flex items-center gap-2">
-                            <span>Featured 3D Games</span>
-                            <Sparkles className="w-5 h-5 text-purple-400" />
-                        </h2>
-                        <p className="text-xs sm:text-sm text-white/60">Choose your game and jump straight into action</p>
-                    </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {ACTION_GAMES.map((game) => (
-                        <div
-                            key={game.id}
-                            className="group relative rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent hover:border-purple-500/50 transition-all duration-300 flex flex-col justify-between"
-                        >
-                            {/* Card Media Container */}
-                            <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
-                                <Image
-                                    src={game.cardImage}
-                                    alt={game.title}
-                                    fill
-                                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-
-                                {/* Top Badges */}
-                                <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                                    <span className={`px-3 py-1 rounded-full text-xs font-bold text-white bg-gradient-to-r ${game.badgeColor} shadow-lg`}>
-                                        {game.badge}
-                                    </span>
-                                    <span className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-xs font-bold text-amber-300">
-                                        <Star className="w-3.5 h-3.5 fill-current" />
-                                        {game.rating}
-                                    </span>
-                                </div>
-
-                                {/* Bottom Overlay Title */}
-                                <div className="absolute bottom-4 left-4 right-4">
-                                    <span className="text-xs font-semibold text-cyan-300 uppercase tracking-wider">{game.genre}</span>
-                                    <h3 className="text-xl sm:text-2xl font-bold text-white drop-shadow-md leading-tight">
-                                        {game.title}
-                                    </h3>
-                                </div>
-                            </div>
-
-                            {/* Card Content & Features */}
-                            <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
-                                <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
-                                    {game.description}
-                                </p>
-
-                                <div className="space-y-4">
-                                    {/* Features Pill List */}
-                                    <div className="flex flex-wrap gap-2">
-                                        {game.features.map((feat, idx) => (
-                                            <span
-                                                key={idx}
-                                                className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] font-medium text-white/80"
-                                            >
-                                                ✓ {feat}
-                                            </span>
-                                        ))}
-                                    </div>
-
-                                    {/* Action Buttons */}
-                                    <div className="flex items-center gap-3 pt-2">
-                                        {game.externalPlayUrl ? (
-                                            <a
-                                                href={game.externalPlayUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="flex-1 py-3 px-6 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-600 hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-purple-500/20 active:scale-[0.98] transition-all"
-                                            >
-                                                <ExternalLink className="w-4 h-4" />
-                                                Play in New Tab
-                                            </a>
-                                        ) : (
-                                            <Link
-                                                href={`/play/${game.id}`}
-                                                prefetch={false}
-                                                className="flex-1 py-3 px-6 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-600 hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-purple-500/20 active:scale-[0.98] transition-all"
-                                            >
-                                                <Play className="w-4 h-4 fill-current" />
-                                                Play Online Free
-                                            </Link>
-                                        )}
-
-                                        <Link
-                                            href={`/game/${game.id}`}
-                                            prefetch={false}
-                                            className="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 text-white/80 hover:text-white border border-white/10 text-xs font-semibold flex items-center gap-1 transition-all"
-                                            title="View Game Details"
-                                        >
-                                            <span>Details</span>
-                                            <ArrowRight className="w-3.5 h-3.5" />
-                                        </Link>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-
-            {/* Bottom Ad */}
-            <div className="max-w-5xl mx-auto pt-6">
-                <AdsterraBanner />
-            </div>
+          </div>
         </div>
-    );
+      </section>
+
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 space-y-6">
+        {/* Top Adsterra Placement */}
+        <AdsterraBanner className="mx-auto" />
+
+        {/* Interactive Compact Arcade Grid */}
+        <ThreeDActionArcade games={ACTION_GAMES} />
+
+        {/* Bottom Adsterra Placement */}
+        <AdsterraBanner className="mx-auto pt-2" />
+
+        {/* Compact Info Strip */}
+        <div className="rounded-xl border border-white/10 bg-slate-900/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
+            <span>
+              <strong className="text-slate-200">Pro Tip:</strong> &ldquo;Instant&rdquo; games run
+              directly inside AvatarPlay. &ldquo;Play Tab&rdquo; games open in full-screen browser
+              mode for WebAssembly/PS2 compatibility.
+            </span>
+          </div>
+          <Link
+            href="/browse"
+            prefetch={false}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1.5 text-white font-semibold shrink-0 transition-colors"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+            <span>Explore Viral Desi Games</span>
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
 }

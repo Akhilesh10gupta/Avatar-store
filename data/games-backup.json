@@ -28,7 +28,7 @@
     "genre": "3D Pursuit Racing",
     "developer": "Apex Velocity Studios",
     "updatedAt": "2026-11-28T11:20:30.549Z",
-    "downloadCount": 765
+    "downloadCount": 771
   },
   {
     "id": "tactical-infiltrator-3d",
@@ -59,7 +59,7 @@
     "genre": "Tactical FPS 3D",
     "developer": "Covert Stealth Studios",
     "updatedAt": "2026-11-28T11:11:57.374Z",
-    "downloadCount": 514
+    "downloadCount": 520
   },
   {
     "id": "midnight-neon-underground-3d",
@@ -90,7 +90,410 @@
     "updatedAt": "2026-11-27T17:59:47.763Z",
     "rating": 4.804651162790697,
     "ratingCount": 43,
-    "downloadCount": 615
+    "downloadCount": 626
+  },
+  {
+    "id": "tokyo-drift-3d",
+    "cardImage": "/games/tokyo-drift-card.webp",
+    "webPlayUrl": "https://mindblown.ai/games/tokyo-drift",
+    "releaseDate": "2026-12",
+    "icon": "/games/tokyo-drift-card.webp",
+    "rating": 4.8,
+    "description": "Drift through rain-slicked Shinjuku alleys lined with glowing Japanese neon signs in Tokyo Drift 3D! Chain high-speed corners, keep your combo alive, and set midnight drift records on PC or mobile.",
+    "hiddenFromHome": true,
+    "ratingCount": 156,
+    "title": "Tokyo Drift 3D – Neon Night Run",
+    "platform": "Web",
+    "screenshots": [
+      "/games/tokyo-drift-card.webp"
+    ],
+    "createdAt": "2026-12-11T10:50:46.779Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Cloud Play)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/tokyo-drift-card.webp",
+    "genre": "3D Street Drift",
+    "developer": "Mindblown AI",
+    "downloadCount": 72100,
+    "openInNewTab": false,
+    "updatedAt": "2026-12-11T10:50:46.779Z"
+  },
+  {
+    "id": "teleoperator-nyc-3d",
+    "cardImage": "/games/teleoperator-nyc-card.webp",
+    "webPlayUrl": "https://mindblown.ai/games/teleoperator-new-york-city",
+    "releaseDate": "2026-12",
+    "icon": "/games/teleoperator-nyc-card.webp",
+    "rating": 4.8,
+    "description": "Take control of yellow cabs, supercars, and delivery trucks across a stylized voxel New York City! Free-roam city avenues, hit stunt ramps, and switch vehicles anytime right inside your browser.",
+    "hiddenFromHome": true,
+    "ratingCount": 98,
+    "title": "Teleoperator NYC – Voxel Open World",
+    "platform": "Web",
+    "screenshots": [
+      "/games/teleoperator-nyc-card.webp"
+    ],
+    "createdAt": "2026-12-11T10:50:46.779Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Cloud Play)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/teleoperator-nyc-card.webp",
+    "genre": "3D Open World",
+    "developer": "Mindblown AI",
+    "downloadCount": 49300,
+    "openInNewTab": false,
+    "updatedAt": "2026-12-11T10:50:46.779Z"
+  },
+  {
+    "id": "storm-race-3d",
+    "cardImage": "/games/storm-race-card.webp",
+    "webPlayUrl": "https://storm-race.vercel.app/",
+    "releaseDate": "2026-12",
+    "icon": "/games/storm-race-card.webp",
+    "rating": 4.7,
+    "description": "Build, rotate, and tune your pocket Mini-4WD racer inside the Tsuchiya Workshop! Swap chassis shells, high-speed motors, and rollers before launching your car down 3D loops.",
+    "hiddenFromHome": true,
+    "ratingCount": 65,
+    "title": "Storm Race 3D – Tsuchiya Mini-4WD",
+    "platform": "Web",
+    "screenshots": [
+      "/games/storm-race-card.webp"
+    ],
+    "createdAt": "2026-12-11T10:50:46.779Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Cloud Play)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/storm-race-card.webp",
+    "genre": "3D Car Builder",
+    "developer": "Tsuchiya Workshop",
+    "downloadCount": 31500,
+    "openInNewTab": false,
+    "updatedAt": "2026-12-11T10:50:46.779Z"
+  },
+  {
+    "id": "spiderman-2-3d",
+    "cardImage": "/games/spiderman-2-card.webp",
+    "webPlayUrl": "https://wix3.com/ps2/R_SM2/",
+    "releaseDate": "2026-12",
+    "icon": "/games/spiderman-2-card.webp",
+    "rating": 4.9,
+    "description": "Swing between New York City skyscrapers using physics-based web lines and explore classic 3D Manhattan directly in your browser! Opens in a dedicated WebAssembly tab for optimal PS2 performance.",
+    "hiddenFromHome": true,
+    "ratingCount": 215,
+    "title": "Spider-Man 2 (PS2) – Manhattan Web-Swing",
+    "platform": "Web",
+    "screenshots": [
+      "/games/spiderman-2-card.webp"
+    ],
+    "createdAt": "2026-12-11T10:50:46.779Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Opens in New Tab)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/spiderman-2-card.webp",
+    "genre": "3D Open World Action",
+    "developer": "Wix3 PS2 Web Port",
+    "downloadCount": 91200,
+    "openInNewTab": true,
+    "updatedAt": "2026-12-11T10:50:46.779Z"
+  },
+  {
+    "id": "slow-roads-io",
+    "cardImage": "/games/slowroads-card.webp",
+    "webPlayUrl": "https://slowroads.io/",
+    "releaseDate": "2026-12",
+    "icon": "/games/slowroads-card.webp",
+    "rating": 4.9,
+    "description": "Unwind with infinite procedurally generated 3D scenic highways in Slow Roads. Customize weather, time of day, hills or desert biomes, and cruise endlessly right inside your browser.",
+    "hiddenFromHome": true,
+    "ratingCount": 230,
+    "title": "Slow Roads – Endless 3D Zen Drive",
+    "platform": "Web",
+    "screenshots": [
+      "/games/slowroads-card.webp"
+    ],
+    "createdAt": "2026-12-11T10:50:46.779Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Cloud Play)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/slowroads-card.webp",
+    "genre": "3D Driving Sim",
+    "developer": "Slow Roads",
+    "downloadCount": 95400,
+    "openInNewTab": false,
+    "updatedAt": "2026-12-11T10:50:46.779Z"
+  },
+  {
+    "id": "shopify-skate-3d",
+    "cardImage": "/games/shopify-skate-card.webp",
+    "webPlayUrl": "https://bfcm.shopify.com/skate",
+    "releaseDate": "2026-12",
+    "icon": "/games/shopify-skate-card.webp",
+    "rating": 4.7,
+    "description": "Skate across a vibrant cel-shaded coastal island packed with ramps, wind turbines, and multiplayer skaters! Chain kickflips and grinds with instant WebGL browser performance.",
+    "hiddenFromHome": true,
+    "ratingCount": 83,
+    "title": "BFCM Skate 3D – Coastal Island",
+    "platform": "Web",
+    "screenshots": [
+      "/games/shopify-skate-card.webp"
+    ],
+    "createdAt": "2026-12-11T10:50:46.779Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Cloud Play)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/shopify-skate-card.webp",
+    "genre": "3D Skateboarding",
+    "developer": "Shopify Interactive",
+    "downloadCount": 41600,
+    "openInNewTab": false,
+    "updatedAt": "2026-12-11T10:50:46.779Z"
+  },
+  {
+    "id": "revolt-1999-3d",
+    "cardImage": "/games/revolt-card.webp",
+    "webPlayUrl": "https://bottleship.pages.dev/?game=revolt",
+    "releaseDate": "2026-12",
+    "icon": "/games/revolt-card.webp",
+    "rating": 4.9,
+    "description": "Play the legendary 1999 radio-controlled car arcade classic directly in your browser via WebAssembly! Collect wild rockets, shockwaves, and oil slicks across suburban tracks. Launches in a dedicated tab for full WASM speed.",
+    "hiddenFromHome": true,
+    "ratingCount": 194,
+    "title": "Re-Volt (1999) – Classic RC Car 3D",
+    "platform": "Web",
+    "screenshots": [
+      "/games/revolt-card.webp"
+    ],
+    "createdAt": "2026-12-11T10:50:46.779Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Opens in New Tab)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/revolt-card.webp",
+    "genre": "Retro RC 3D",
+    "developer": "Bottleship / Acclaim Classic",
+    "downloadCount": 84500,
+    "openInNewTab": true,
+    "updatedAt": "2026-12-11T10:50:46.779Z"
+  },
+  {
+    "id": "rallyrun-io",
+    "cardImage": "/games/rallyrun-card.webp",
+    "webPlayUrl": "https://rallyrun.io/",
+    "releaseDate": "2026-12",
+    "icon": "/games/rallyrun-card.webp",
+    "rating": 4.8,
+    "description": "Power-slide through stylized mountain passes and snowy switchbacks in RallyRun.io. Enjoy snappy low-poly 3D arcade drift physics directly inside your desktop or mobile browser with instant play.",
+    "hiddenFromHome": true,
+    "ratingCount": 118,
+    "title": "RallyRun.io – 3D Drift & Rally Racing",
+    "platform": "Web",
+    "screenshots": [
+      "/games/rallyrun-card.webp"
+    ],
+    "createdAt": "2026-12-11T10:50:46.779Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Cloud Play)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/rallyrun-card.webp",
+    "genre": "3D Rally Racing",
+    "developer": "RallyRun.io",
+    "downloadCount": 54200,
+    "openInNewTab": false,
+    "updatedAt": "2026-12-11T10:50:46.779Z"
+  },
+  {
+    "id": "outpost-horizon-3d",
+    "cardImage": "/games/outpost-horizon-card.webp",
+    "webPlayUrl": "https://outposthorizon.online/",
+    "releaseDate": "2026-12",
+    "icon": "/games/outpost-horizon-card.webp",
+    "rating": 4.9,
+    "description": "Explore sunlit tropical islands, rocky canyons, and mountain trails in Outpost Horizon. A relaxing 3D off-road overland adventure you can play instantly in your browser with zero installs.",
+    "hiddenFromHome": true,
+    "ratingCount": 89,
+    "title": "Outpost Horizon – Cozy 4x4 Exploration",
+    "platform": "Web",
+    "screenshots": [
+      "/games/outpost-horizon-card.webp"
+    ],
+    "createdAt": "2026-12-11T10:50:46.779Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Cloud Play)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/outpost-horizon-card.webp",
+    "genre": "3D Adventure",
+    "developer": "Outpost Horizon",
+    "downloadCount": 44100,
+    "openInNewTab": false,
+    "updatedAt": "2026-12-11T10:50:46.779Z"
+  },
+  {
+    "id": "grandprem-io",
+    "cardImage": "/games/grandprem-card.webp",
+    "webPlayUrl": "https://grandprem.io/",
+    "releaseDate": "2026-12",
+    "icon": "/games/grandprem-card.webp",
+    "rating": 4.9,
+    "description": "Tear through vintage Italian-style racing circuits in GrandPrem.io! Nail tight corners, chase ghost lap records, and compete for top spots on the weekly Grand Prix leaderboard directly in your browser with zero downloads.",
+    "hiddenFromHome": true,
+    "ratingCount": 142,
+    "title": "GrandPrem.io – 3D Vintage GP Racing",
+    "platform": "Web",
+    "screenshots": [
+      "/games/grandprem-card.webp"
+    ],
+    "createdAt": "2026-12-11T10:50:46.779Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Cloud Play)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/grandprem-card.webp",
+    "genre": "3D Racing",
+    "developer": "GrandPrem.io",
+    "downloadCount": 68400,
+    "openInNewTab": false,
+    "updatedAt": "2026-12-11T10:50:46.779Z"
+  },
+  {
+    "id": "fifa-street-2-3d",
+    "cardImage": "/games/fifa-street-2-card.webp",
+    "webPlayUrl": "https://fifastreet2.fun/",
+    "releaseDate": "2026-12",
+    "icon": "/games/fifa-street-2-card.webp",
+    "rating": 4.8,
+    "description": "Pull off nutmegs, wall passes, and over-the-top Gamebreaker strikes in classic 4v4 street football! Launches in a full-screen browser tab for smooth WebGL/controller support.",
+    "hiddenFromHome": true,
+    "ratingCount": 168,
+    "title": "FIFA Street 2 – Urban Street Football",
+    "platform": "Web",
+    "screenshots": [
+      "/games/fifa-street-2-card.webp"
+    ],
+    "createdAt": "2026-12-11T10:50:46.779Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Opens in New Tab)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/fifa-street-2-card.webp",
+    "genre": "3D Street Sports",
+    "developer": "FIFA Street Web Edition",
+    "downloadCount": 79200,
+    "openInNewTab": true,
+    "updatedAt": "2026-12-11T10:50:46.779Z"
+  },
+  {
+    "id": "dirtbound-3d",
+    "cardImage": "/games/dirtbound-card.webp",
+    "webPlayUrl": "https://dirtbound.fr/",
+    "releaseDate": "2026-12",
+    "icon": "/games/dirtbound-card.webp",
+    "rating": 4.8,
+    "description": "Hit gravel hairpins solo or join live online multiplayer rally rooms in DirtBound! Customize paint liveries, tackle daily challenges, and race browser players globally. Opens in a dedicated full-screen tab.",
+    "hiddenFromHome": true,
+    "ratingCount": 121,
+    "title": "DirtBound Rally – Multiplayer Dirt Racing",
+    "platform": "Web",
+    "screenshots": [
+      "/games/dirtbound-card.webp"
+    ],
+    "createdAt": "2026-12-11T10:50:46.779Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Opens in New Tab)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/dirtbound-card.webp",
+    "genre": "Multiplayer Rally 3D",
+    "developer": "DirtBound",
+    "downloadCount": 62300,
+    "openInNewTab": true,
+    "updatedAt": "2026-12-11T10:50:46.779Z"
+  },
+  {
+    "id": "dailylap-io",
+    "cardImage": "/games/dailylap-card.webp",
+    "webPlayUrl": "https://dailylap.io/",
+    "releaseDate": "2026-12",
+    "icon": "/games/dailylap-card.webp",
+    "rating": 4.7,
+    "description": "One fresh 3D circuit drops every single day on DailyLap.io! Learn braking markers, race live ghosts from top drivers worldwide, and lock in your fastest qualifying lap in seconds.",
+    "hiddenFromHome": true,
+    "ratingCount": 74,
+    "title": "DailyLap.io – Daily F1 Time Attack",
+    "platform": "Web",
+    "screenshots": [
+      "/games/dailylap-card.webp"
+    ],
+    "createdAt": "2026-12-11T10:50:46.779Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Cloud Play)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/dailylap-card.webp",
+    "genre": "3D Time Attack",
+    "developer": "DailyLap.io",
+    "downloadCount": 39200,
+    "openInNewTab": false,
+    "updatedAt": "2026-12-11T10:50:46.779Z"
   },
   {
     "id": "P1Om9hepxzXO7QOXBkpV",
@@ -125,9 +528,9 @@
     "downloadLink": "",
     "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
     "createdAt": "2026-12-07T05:32:07.980Z",
-    "rating": 0,
-    "ratingCount": 0,
-    "downloadCount": 13
+    "rating": 4,
+    "ratingCount": 1,
+    "downloadCount": 701
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -164,9 +567,9 @@
     "downloadLink": "",
     "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
     "createdAt": "2026-12-04T11:40:34.318Z",
-    "rating": 5,
-    "ratingCount": 1,
-    "downloadCount": 1596
+    "rating": 3,
+    "ratingCount": 2,
+    "downloadCount": 2693
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -203,7 +606,7 @@
     "createdAt": "2026-12-01T10:02:22.566Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 784
+    "downloadCount": 1078
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -240,7 +643,7 @@
     "createdAt": "2026-12-01T09:12:01.870Z",
     "rating": 0,
     "ratingCount": 0,
-    "downloadCount": 996
+    "downloadCount": 1168
   },
   {
     "id": "librecorsa-3d-sim",
@@ -272,7 +675,7 @@
     "developer": "LibreCorsa (Open Source)",
     "openInNewTab": true,
     "updatedAt": "2026-12-01T08:26:26.671Z",
-    "downloadCount": 724
+    "downloadCount": 727
   },
   {
     "id": "ocoPWLq4tQMWnWMJNFcn",
@@ -310,7 +713,7 @@
     "gameplayVideo": "https://www.instagram.com/reel/DgXZ1MUhuzH/?utm_source=ig_web_copy_link",
     "updatedAt": "2026-12-01T02:26:30.693Z",
     "ratingCount": 2,
-    "downloadCount": 445
+    "downloadCount": 486
   },
   {
     "id": "urban-syndicate-3d",
@@ -341,7 +744,7 @@
     "genre": "Open World Multiplayer 3D",
     "developer": "Syndicate Interactive",
     "updatedAt": "2026-11-30T04:50:08.760Z",
-    "downloadCount": 935
+    "downloadCount": 939
   },
   {
     "id": "gpfgei86yVVsKgMMQ8z2",
@@ -379,7 +782,7 @@
     "updatedAt": "2026-11-29T12:22:39.547Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 521
+    "downloadCount": 582
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -417,7 +820,7 @@
     "webPlayUrl": "https://www.sankibytes.com/games/hit-machar/",
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
-    "downloadCount": 26093
+    "downloadCount": 29631
   },
   {
     "id": "crt-city-80s-open-world",
@@ -448,7 +851,7 @@
     "ratingCount": 169,
     "hiddenFromHome": true,
     "updatedAt": "2026-11-27T17:35:00.319Z",
-    "downloadCount": 710
+    "downloadCount": 731
   },
   {
     "id": "CyMWSp2jGoOqqDiCTXL6",
@@ -485,7 +888,7 @@
     "ratingCount": 2,
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
-    "downloadCount": 1583
+    "downloadCount": 1655
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -523,7 +926,7 @@
     "ratingCount": 1,
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
-    "downloadCount": 145
+    "downloadCount": 172
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -561,7 +964,7 @@
     "cardImage": "/media/fum8s7hfgaswayv5ezxr.webp",
     "coverImage": "/media/zlftgemokcxpceoe5zhp.webp",
     "icon": "/media/gjus6oicy42zmz0yrslh.webp",
-    "downloadCount": 80
+    "downloadCount": 91
   },
   {
     "id": "1uNUytvSOSHekmB88aGp",
@@ -603,7 +1006,7 @@
       "/media/zzc2zdyiq28ryqocr9yl.webp",
       "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
-    "downloadCount": 1646
+    "downloadCount": 1701
   },
   {
     "id": "BjFDTUCHIOppFD87xcqb",
@@ -645,7 +1048,7 @@
     },
     "updatedAt": "2026-11-05T17:00:17.615Z",
     "cardImage": "/media/vbczddccowjakorbywno.webp",
-    "downloadCount": 149
+    "downloadCount": 153
   },
   {
     "id": "YotyCfjOlFnJf3qqbylV",
@@ -687,7 +1090,7 @@
       "/media/h56oumlwqfz1eirkflnq.webp",
       "/media/ao0wuqux4kbj1mdul3qp.webp"
     ],
-    "downloadCount": 5902
+    "downloadCount": 6114
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -726,7 +1129,7 @@
       "/media/kmeoa7ddnd6i2slttedl.webp",
       "/media/gql2mmhlu4lgdsnkkpr4.webp"
     ],
-    "downloadCount": 101
+    "downloadCount": 103
   },
   {
     "id": "Bfxpkwzo4bteIXM5JVpv",
@@ -765,7 +1168,7 @@
       "/media/hiqxrjssvrvwyukdowhb.webp",
       "/media/re3wbxnnimksldbj99p3.webp"
     ],
-    "downloadCount": 2874
+    "downloadCount": 2882
   },
   {
     "id": "tRRr9gRx9nXLvmVTE1lK",
@@ -797,7 +1200,6 @@
     "description": "### Game OverviewEmbark on a hilariously chaotic adventure in \"Piraland,\" a charming 2D pixel art odyssey where maritime mishaps lead to island mayhem. You play as a seasoned (and slightly unlucky) pirate captain whose ship has just spectacularly crash-landed on an uncharted island. Your entire crew is nowhere to be found, your trusty vessel is reduced to splinters, and your only companion is a remarkably sarcastic, yet surprisingly insightful, talking parrot named Captain Squawk. This isn't your typical treasure hunt; it's a quest for survival, reunion, and perhaps a few laughs along the way, as you navigate the quirky perils of Piraland.### Gameplay and Controls\"Piraland\" offers an engaging blend of exploration, light puzzle-solving, and character interaction within its vibrant 2D world. Players will guide their pirate protagonist through lush jungles, mysterious caves, and peculiar villages, all rendered in delightful pixel art. Controls are intuitive, designed for seamless navigation and interaction, whether you're traversing tricky terrain or chatting up the island's eccentric inhabitants. Captain Squawk isn't just for show; your feathered friend provides witty commentary, crucial hints, and even unique abilities to help overcome obstacles and uncover secrets. The core gameplay loop involves exploring new areas, collecting items, solving environmental puzzles, and piecing together clues to locate your scattered crew members.### Features*   **Charming Pixel Art World:** Immerse yourself in a beautifully crafted 2D island full of character and secrets.*   **Witty Dialogue & Humor:** Enjoy laugh-out-loud conversations, especially with your cynical but loyal parrot companion.*   **Engaging Storyline:** Unravel the mystery of the island and the fate of your crew in a lighthearted narrative.*   **Exploration & Discovery:** Venture through diverse environments, from sun-drenched beaches to shadowy ruins.*   **Interactive Puzzles:** Utilize your wits and your parrot's unique skills to solve environmental challenges.*   **Memorable Characters:** Encounter a cast of quirky island dwellers, each with their own stories and quirks.",
     "title": "Piraland",
     "updatedAt": "2026-07-16T05:26:08.171Z",
-    "downloadCount": 230,
     "cardImage": "/media/vvybqsbtqpslgwkfg17d.webp",
     "coverImage": "/media/ifnytothhh1pqxghphal.webp",
     "icon": "/media/kttycpg573itzechlrc9.webp",
@@ -806,7 +1208,8 @@
       "/media/ycfrkifalum38wdkqpec.webp",
       "/media/mz7dt1fyddsbn9pwrdsh.webp",
       "/media/ymvek0amcwwx8ro3yyqr.webp"
-    ]
+    ],
+    "downloadCount": 231
   },
   {
     "id": "2pYC9Hwcj8jvwEdel1Mm",
@@ -842,7 +1245,7 @@
     "cardImage": "/media/brvzrihgoref6tfv6mnj.webp",
     "coverImage": "/media/h8fhktovoej5lclowx3y.webp",
     "icon": "/media/zyjhoz4dlwquf3uwz8ip.webp",
-    "downloadCount": 2737
+    "downloadCount": 2751
   },
   {
     "id": "GCpsTTv5MGjCpMw00zKD",
@@ -878,7 +1281,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11382
+    "downloadCount": 11566
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -914,7 +1317,7 @@
     "cardImage": "/media/iwz7hsfd0zv7s7vssunv.webp",
     "coverImage": "/media/zra7ijufic8wwr4tygk8.webp",
     "icon": "/media/mnd94osicpzhy4gxnzot.webp",
-    "downloadCount": 814
+    "downloadCount": 817
   },
   {
     "id": "1Ki48bfEqATM0hoFBeWI",
@@ -950,7 +1353,7 @@
     "cardImage": "/media/qjvdewwznfwgl4fn42yo.webp",
     "coverImage": "/media/v2zzn2nla9ffsvcvrv94.webp",
     "icon": "/media/gvwdkmex2yfmpss0ncyt.webp",
-    "downloadCount": 343
+    "downloadCount": 346
   },
   {
     "id": "dNVow4cY9rOo8T1Mdzij",
@@ -988,7 +1391,7 @@
     "screenshots": [
       "/media/rp4cybim1k095bdabxx8.webp"
     ],
-    "downloadCount": 271
+    "downloadCount": 274
   },
   {
     "id": "V4mLWxzaQFGqtUwLanXi",
@@ -1024,7 +1427,7 @@
     "cardImage": "/media/grpisduxymc8uh6v0du3.webp",
     "coverImage": "/media/ykwg236spu42u5dwcyyk.webp",
     "icon": "/media/ni6lexka3ne0mdma0fv4.webp",
-    "downloadCount": 920
+    "downloadCount": 932
   },
   {
     "id": "v0iLnYnxGTNhALMb1kvY",
@@ -1059,7 +1462,7 @@
     "updatedAt": "2026-07-16T05:26:43.112Z",
     "coverImage": "/media/blhzt5amoekqbcsjjane.webp",
     "icon": "/media/jwtxxiiuclbrbcq8kmk7.webp",
-    "downloadCount": 650
+    "downloadCount": 655
   },
   {
     "id": "4afYRLkLvG6DmmktCg3Q",
@@ -1097,7 +1500,7 @@
       "/media/wvxjwtncdiywc1fxtje0.webp",
       "/media/g4guywww2nqcamq9pvcx.webp"
     ],
-    "downloadCount": 1102
+    "downloadCount": 1110
   },
   {
     "id": "YPa6yiIhGAFoT73KzVKF",
@@ -1137,7 +1540,7 @@
       "/media/toszxg5ldkyqvsw0cjmp.webp",
       "/media/odduittm0fvvfbwua8uv.webp"
     ],
-    "downloadCount": 5348
+    "downloadCount": 5364
   },
   {
     "id": "nTbxEaazWzjtdOrXTtL5",
@@ -1212,7 +1615,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18436
+    "downloadCount": 18583
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
@@ -1251,7 +1654,7 @@
       "/media/fe57u31rneq3dejla0lj.webp",
       "/media/sjhws6cnxwothjqh7jvn.webp"
     ],
-    "downloadCount": 460
+    "downloadCount": 468
   },
   {
     "id": "uAsn0rDV1GPJGElQMOeD",
@@ -1286,7 +1689,7 @@
     "ratingCount": 5,
     "coverImage": "/media/hdf3fvkbz9qm99tqfxtw.webp",
     "icon": "/media/gvp5qbqqzbknoav425yb.webp",
-    "downloadCount": 917
+    "downloadCount": 921
   },
   {
     "id": "9hGOLHCGUVwBzlfoqfIp",
@@ -1321,7 +1724,7 @@
     "updatedAt": "2026-07-16T05:24:41.277Z",
     "coverImage": "/media/zt1upzjdlie4huz9a7gf.webp",
     "icon": "/media/fju1fohfpgwr3bb6tlgn.webp",
-    "downloadCount": 2354
+    "downloadCount": 2357
   },
   {
     "id": "GyebY17hD7xyv9EpWZOo",
@@ -1358,6 +1761,6 @@
     "screenshots": [
       "/media/rxf66jem143xqull2tyy.webp"
     ],
-    "downloadCount": 1411
+    "downloadCount": 1420
   }
 ]

@@ -210,6 +210,19 @@ const STANDALONE_3D_ACTION_IDS = new Set([
     "apex-outlaw-3d",
     "urban-syndicate-3d",
     "librecorsa-3d-sim",
+    "grandprem-io",
+    "rallyrun-io",
+    "revolt-1999-3d",
+    "shopify-skate-3d",
+    "outpost-horizon-3d",
+    "dirtbound-3d",
+    "fifa-street-2-3d",
+    "spiderman-2-3d",
+    "storm-race-3d",
+    "dailylap-io",
+    "tokyo-drift-3d",
+    "slow-roads-io",
+    "teleoperator-nyc-3d",
 ]);
 
 const EMPTY_SYS_REQ = {
