@@ -25,6 +25,7 @@ const INITIAL_MESSAGE: Message = {
         { label: "Game Download Issues", action: "topic_download" },
         { label: "Game Crashing / Bugs", action: "topic_bugs" },
         { label: "I want to upload a game", action: "topic_upload" },
+        { label: "DMCA / Remove Content", action: "topic_dmca" },
         { label: "Other / Talk to Human", action: "contact_form" },
     ]
 };
@@ -130,6 +131,12 @@ const BOT_RESPONSES: Record<string, Partial<Message>> = {
             { label: "Okay", action: "end_good" }
         ]
     },
+    topic_dmca: {
+        text: "If you are a game owner or rights holder requesting removal or attribution, please email avatarplay.in@gmail.com directly with the game URL, or click below to send us a priority removal request.",
+        options: [
+            { label: "Submit Removal Form", action: "contact_form" }
+        ]
+    },
     end_good: {
         text: "Great! Glad I could help. Happy gaming!",
         options: [] // End
@@ -184,6 +191,7 @@ export default function ContactPage() {
         else if (text.includes('download') || text.includes('install') || text.includes('stuck')) action = 'topic_download';
         else if (text.includes('upload') || text.includes('publish') || text.includes('developer')) action = 'topic_upload';
         else if (text.includes('bug') || text.includes('crash') || text.includes('error')) action = 'topic_bugs';
+        else if (text.includes('dmca') || text.includes('copyright') || text.includes('takedown') || text.includes('remove')) action = 'topic_dmca';
         else if (text.includes('help') || text.includes('support') || text.includes('contact')) action = 'contact_form';
 
         processResponse(action, label);
@@ -242,9 +250,40 @@ export default function ContactPage() {
             <div className="container mx-auto px-4 max-w-4xl">
 
                 {/* Header */}
-                <div className="text-center mb-12">
-                    <h1 className="text-4xl font-bold text-white mb-4">Contact Support</h1>
-                    <p className="text-muted-foreground">Chat with our bot for instant answers, or leave a message for the team.</p>
+                <div className="text-center mb-8">
+                    <h1 className="text-4xl font-bold text-white mb-3">Contact Support</h1>
+                    <p className="text-muted-foreground mb-5">Chat with our bot for instant answers, message the team directly, or reach out via email.</p>
+
+                    {/* Direct Email & Priority Contact Strip */}
+                    <div className="inline-flex flex-col sm:flex-row items-center gap-3 rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-sm">
+                        <div className="flex items-center gap-2 text-slate-300">
+                            <Mail className="w-4 h-4 text-violet-400 shrink-0" />
+                            <span>Direct Email (Support &amp; DMCA):</span>
+                            <a
+                                href="mailto:avatarplay.in@gmail.com"
+                                className="font-semibold text-white hover:text-violet-300 underline decoration-violet-500/50 underline-offset-4 transition-colors"
+                            >
+                                avatarplay.in@gmail.com
+                            </a>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <a
+                                href="mailto:avatarplay.in@gmail.com?subject=AvatarPlay%20Support%20/%20Inquiry"
+                                className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold px-3 py-1.5 transition-colors"
+                            >
+                                <Mail className="w-3.5 h-3.5" />
+                                Email Us
+                            </a>
+                            <button
+                                type="button"
+                                onClick={() => setShowForm(true)}
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-semibold px-3 py-1.5 transition-colors cursor-pointer"
+                            >
+                                <MessageSquare className="w-3.5 h-3.5" />
+                                Open Message Form
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 <div className={`flex flex-col lg:flex-row gap-8 items-start justify-center transition-all duration-500`}>
