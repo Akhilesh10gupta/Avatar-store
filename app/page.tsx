@@ -50,7 +50,8 @@ export default async function Home() {
 
   // Exclude standalone / dedicated 3D games and strip detail-only fields from homepage RSC payload
   const displayGames = toCatalogCardGames(games);
-  const displayPopular = toCatalogCardGames(popularGames.length > 0 ? popularGames : games);
+  const visiblePopular = toCatalogCardGames(popularGames);
+  const displayPopular = visiblePopular.length > 0 ? visiblePopular : displayGames;
 
   return (
     <div className="flex flex-col gap-12 pb-16">

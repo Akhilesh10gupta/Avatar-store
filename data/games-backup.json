@@ -119,9 +119,9 @@
     "coverImage": "/games/tokyo-drift-card.webp",
     "genre": "3D Street Drift",
     "developer": "Mindblown AI",
-    "downloadCount": 72100,
     "openInNewTab": false,
-    "updatedAt": "2026-12-11T10:50:46.779Z"
+    "updatedAt": "2026-12-11T10:50:46.779Z",
+    "downloadCount": 72101
   },
   {
     "id": "teleoperator-nyc-3d",
@@ -398,9 +398,9 @@
     "coverImage": "/games/grandprem-card.webp",
     "genre": "3D Racing",
     "developer": "GrandPrem.io",
-    "downloadCount": 68400,
     "openInNewTab": false,
-    "updatedAt": "2026-12-11T10:50:46.779Z"
+    "updatedAt": "2026-12-11T10:50:46.779Z",
+    "downloadCount": 68401
   },
   {
     "id": "fifa-street-2-3d",
@@ -1615,7 +1615,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18584
+    "downloadCount": 18585
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",

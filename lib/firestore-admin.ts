@@ -145,10 +145,11 @@ export const getTopRatedGamesAdmin = async (): Promise<Game[]> => {
     });
 };
 
-// Fetch most downloaded games (sorted in-memory, saves separate Firestore query)
+// Fetch most downloaded catalog-visible games (filter hidden 3D games BEFORE slicing top 10)
 export const getMostDownloadedGamesAdmin = async (): Promise<Game[]> => {
     const games = await getAllGamesCached();
-    return [...games]
+    return games
+        .filter(isCatalogVisibleGame)
         .sort((a, b) => (b.downloadCount || 0) - (a.downloadCount || 0))
         .slice(0, 10);
 };

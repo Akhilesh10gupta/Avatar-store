@@ -87,7 +87,19 @@ export default function LegalLayout({
                         <p className="text-xs text-muted-foreground mb-4">
                             If you have questions about our policies, please contact our support team.
                         </p>
-                        <Button size="sm" className="w-full">Contact Support</Button>
+                        <Link
+                            href="/contact"
+                            prefetch={false}
+                            className="w-full inline-flex items-center justify-center rounded-lg font-medium transition-all h-9 px-4 text-sm bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:shadow-[0_0_30px_rgba(124,58,237,0.5)]"
+                        >
+                            Contact Support
+                        </Link>
+                        <a
+                            href="mailto:avatarplay.in@gmail.com"
+                            className="mt-3 block text-center text-xs text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors"
+                        >
+                            avatarplay.in@gmail.com
+                        </a>
                     </div>
                 </div>
 
