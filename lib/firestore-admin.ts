@@ -23,10 +23,17 @@ const convertTimestamps = (data: any) => {
     return result;
 };
 
-// Lambda-local In-Memory Cache store (5 min) backed by cross-lambda Next.js Data Cache (2 hours)
+// Lambda-local In-Memory Cache store (60s) backed by cross-lambda Next.js Data Cache (2 hours)
 let cachedGames: Game[] | null = null;
 let lastCacheTime = 0;
-const MEMORY_CACHE_TTL_MS = 5 * 60 * 1000;
+const MEMORY_CACHE_TTL_MS = 60 * 1000;
+
+const sortGamesNewestFirst = (games: Game[]): Game[] =>
+    [...games].sort((a, b) => {
+        const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+        const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+        return timeB - timeA;
+    });
 
 const fetchGamesFromFirestore = async (): Promise<Game[]> => {
     try {
@@ -35,25 +42,25 @@ const fetchGamesFromFirestore = async (): Promise<Game[]> => {
             .get();
 
         if (snapshot && !snapshot.empty) {
-            return snapshot.docs.map(doc => ({
+            return sortGamesNewestFirst(snapshot.docs.map(doc => ({
                 id: doc.id,
                 ...convertTimestamps(doc.data())
-            } as Game));
+            } as Game)));
         }
     } catch (error) {
         console.warn("Firestore fetch failed, activating fallback / existing cache:", error);
     }
 
     if (cachedGames && cachedGames.length > 0) {
-        return cachedGames;
+        return sortGamesNewestFirst(cachedGames);
     }
 
     const runtimeBackup = readRuntimeBackupGames();
     if (runtimeBackup && runtimeBackup.length > 0) {
-        return runtimeBackup;
+        return sortGamesNewestFirst(runtimeBackup);
     }
 
-    return fallbackGames;
+    return sortGamesNewestFirst(fallbackGames);
 };
 
 const fetchGamesSharedCache = unstable_cache(
@@ -129,9 +136,10 @@ export const getGameReviewsCached = async (gameId: string): Promise<Review[]> =>
     }
 };
 
-// Fetch all games (served from smart cache / fallback)
+// Fetch all games (served from smart cache / fallback, always newest-first)
 export const getGamesAdmin = async (): Promise<Game[]> => {
-    return await getAllGamesCached();
+    const games = await getAllGamesCached();
+    return sortGamesNewestFirst(games);
 };
 
 // Fetch top rated games (sorted in-memory, saves separate Firestore query)
@@ -171,8 +179,10 @@ export const getGameByIdAdmin = cache(async (id: string): Promise<Game | null> =
                 id: doc.id,
                 ...convertTimestamps(doc.data())
             } as Game;
-            if (cachedGames) {
-                cachedGames.push(game);
+            if (cachedGames && !cachedGames.some(g => g.id === game.id)) {
+                // Prepend newly discovered game & expire lambda RAM cache so next listing uses shared cache
+                cachedGames = [game, ...cachedGames];
+                lastCacheTime = 0;
             }
             return game;
         }
