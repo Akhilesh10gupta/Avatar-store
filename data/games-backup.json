@@ -93,6 +93,99 @@
     "downloadCount": 626
   },
   {
+    "id": "turbo-rc-racer-3d",
+    "title": "Turbo RC Racer 3D – Retro Toy Car Cup",
+    "description": "Race miniature radio-controlled cars through suburban driveways, neighborhoods, and museum tracks in full 3D via WebAssembly! Grab wild pickups, hit turbo boosts, and beat AI rivals in a dedicated full-screen browser tab.",
+    "genre": "Retro RC 3D",
+    "releaseDate": "2026-12",
+    "developer": "Bottleship WebAssembly Port",
+    "price": "0",
+    "platform": "Web",
+    "webPlayUrl": "https://bottleship.pages.dev/?game=revolt",
+    "openInNewTab": true,
+    "hiddenFromHome": true,
+    "cardImage": "/games/turbo-rc-racer-card.webp",
+    "coverImage": "/games/turbo-rc-racer-card.webp",
+    "icon": "/games/turbo-rc-racer-card.webp",
+    "screenshots": [
+      "/games/turbo-rc-racer-card.webp"
+    ],
+    "systemRequirements": {
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU",
+      "memory": "2 GB RAM",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Opens in New Tab)"
+    },
+    "rating": 4.9,
+    "ratingCount": 194,
+    "downloadCount": 84500,
+    "createdAt": "2026-12-11T11:39:55.867Z",
+    "updatedAt": "2026-12-11T11:39:55.867Z"
+  },
+  {
+    "id": "street-cage-soccer-3d",
+    "title": "Street Cage Soccer 3D – Freestyle Football",
+    "description": "Pull off nutmegs, wall rebounds, and acrobatic 4v4 street football tricks across urban neon cages right in your browser! Launches in a full-screen tab for smooth WebGL and controller play.",
+    "genre": "3D Street Sports",
+    "releaseDate": "2026-12",
+    "developer": "Street Cage Web Edition",
+    "price": "0",
+    "platform": "Web",
+    "webPlayUrl": "https://fifastreet2.fun/",
+    "openInNewTab": true,
+    "hiddenFromHome": true,
+    "cardImage": "/games/street-cage-soccer-card.webp",
+    "coverImage": "/games/street-cage-soccer-card.webp",
+    "icon": "/games/street-cage-soccer-card.webp",
+    "screenshots": [
+      "/games/street-cage-soccer-card.webp"
+    ],
+    "systemRequirements": {
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU",
+      "memory": "2 GB RAM",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Opens in New Tab)"
+    },
+    "rating": 4.8,
+    "ratingCount": 168,
+    "downloadCount": 79200,
+    "createdAt": "2026-12-11T11:39:55.867Z",
+    "updatedAt": "2026-12-11T11:39:55.867Z"
+  },
+  {
+    "id": "manhattan-web-swing-3d",
+    "title": "Manhattan Web-Swing 3D – City Grapple Action",
+    "description": "Swing between Manhattan skyscrapers using physics-based web lines, run up glass towers, and roam an open 3D city directly in your browser! Opens in a dedicated WebAssembly tab for optimal frame rates.",
+    "genre": "3D Open World Action",
+    "releaseDate": "2026-12",
+    "developer": "City Swing Web Port",
+    "price": "0",
+    "platform": "Web",
+    "webPlayUrl": "https://wix3.com/ps2/R_SM2/",
+    "openInNewTab": true,
+    "hiddenFromHome": true,
+    "cardImage": "/games/manhattan-web-swing-card.webp",
+    "coverImage": "/games/manhattan-web-swing-card.webp",
+    "icon": "/games/manhattan-web-swing-card.webp",
+    "screenshots": [
+      "/games/manhattan-web-swing-card.webp"
+    ],
+    "systemRequirements": {
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU",
+      "memory": "2 GB RAM",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Opens in New Tab)"
+    },
+    "rating": 4.9,
+    "ratingCount": 215,
+    "downloadCount": 91200,
+    "createdAt": "2026-12-11T11:39:55.867Z",
+    "updatedAt": "2026-12-11T11:39:55.867Z"
+  },
+  {
     "id": "tokyo-drift-3d",
     "cardImage": "/games/tokyo-drift-card.webp",
     "webPlayUrl": "https://mindblown.ai/games/tokyo-drift",
@@ -186,37 +279,6 @@
     "updatedAt": "2026-12-11T10:50:46.779Z"
   },
   {
-    "id": "spiderman-2-3d",
-    "cardImage": "/games/spiderman-2-card.webp",
-    "webPlayUrl": "https://wix3.com/ps2/R_SM2/",
-    "releaseDate": "2026-12",
-    "icon": "/games/spiderman-2-card.webp",
-    "rating": 4.9,
-    "description": "Swing between New York City skyscrapers using physics-based web lines and explore classic 3D Manhattan directly in your browser! Opens in a dedicated WebAssembly tab for optimal PS2 performance.",
-    "hiddenFromHome": true,
-    "ratingCount": 215,
-    "title": "Spider-Man 2 (PS2) – Manhattan Web-Swing",
-    "platform": "Web",
-    "screenshots": [
-      "/games/spiderman-2-card.webp"
-    ],
-    "createdAt": "2026-12-11T10:50:46.779Z",
-    "systemRequirements": {
-      "memory": "2 GB RAM",
-      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
-      "graphics": "Hardware Accelerated GPU",
-      "storage": "Zero Disk Space (Opens in New Tab)",
-      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
-    },
-    "price": "0",
-    "coverImage": "/games/spiderman-2-card.webp",
-    "genre": "3D Open World Action",
-    "developer": "Wix3 PS2 Web Port",
-    "downloadCount": 91200,
-    "openInNewTab": true,
-    "updatedAt": "2026-12-11T10:50:46.779Z"
-  },
-  {
     "id": "slow-roads-io",
     "cardImage": "/games/slowroads-card.webp",
     "webPlayUrl": "https://slowroads.io/",
@@ -276,37 +338,6 @@
     "developer": "Shopify Interactive",
     "downloadCount": 41600,
     "openInNewTab": false,
-    "updatedAt": "2026-12-11T10:50:46.779Z"
-  },
-  {
-    "id": "revolt-1999-3d",
-    "cardImage": "/games/revolt-card.webp",
-    "webPlayUrl": "https://bottleship.pages.dev/?game=revolt",
-    "releaseDate": "2026-12",
-    "icon": "/games/revolt-card.webp",
-    "rating": 4.9,
-    "description": "Play the legendary 1999 radio-controlled car arcade classic directly in your browser via WebAssembly! Collect wild rockets, shockwaves, and oil slicks across suburban tracks. Launches in a dedicated tab for full WASM speed.",
-    "hiddenFromHome": true,
-    "ratingCount": 194,
-    "title": "Re-Volt (1999) – Classic RC Car 3D",
-    "platform": "Web",
-    "screenshots": [
-      "/games/revolt-card.webp"
-    ],
-    "createdAt": "2026-12-11T10:50:46.779Z",
-    "systemRequirements": {
-      "memory": "2 GB RAM",
-      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
-      "graphics": "Hardware Accelerated GPU",
-      "storage": "Zero Disk Space (Opens in New Tab)",
-      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
-    },
-    "price": "0",
-    "coverImage": "/games/revolt-card.webp",
-    "genre": "Retro RC 3D",
-    "developer": "Bottleship / Acclaim Classic",
-    "downloadCount": 84500,
-    "openInNewTab": true,
     "updatedAt": "2026-12-11T10:50:46.779Z"
   },
   {
@@ -403,37 +434,6 @@
     "downloadCount": 68401
   },
   {
-    "id": "fifa-street-2-3d",
-    "cardImage": "/games/fifa-street-2-card.webp",
-    "webPlayUrl": "https://fifastreet2.fun/",
-    "releaseDate": "2026-12",
-    "icon": "/games/fifa-street-2-card.webp",
-    "rating": 4.8,
-    "description": "Pull off nutmegs, wall passes, and over-the-top Gamebreaker strikes in classic 4v4 street football! Launches in a full-screen browser tab for smooth WebGL/controller support.",
-    "hiddenFromHome": true,
-    "ratingCount": 168,
-    "title": "FIFA Street 2 – Urban Street Football",
-    "platform": "Web",
-    "screenshots": [
-      "/games/fifa-street-2-card.webp"
-    ],
-    "createdAt": "2026-12-11T10:50:46.779Z",
-    "systemRequirements": {
-      "memory": "2 GB RAM",
-      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
-      "graphics": "Hardware Accelerated GPU",
-      "storage": "Zero Disk Space (Opens in New Tab)",
-      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
-    },
-    "price": "0",
-    "coverImage": "/games/fifa-street-2-card.webp",
-    "genre": "3D Street Sports",
-    "developer": "FIFA Street Web Edition",
-    "downloadCount": 79200,
-    "openInNewTab": true,
-    "updatedAt": "2026-12-11T10:50:46.779Z"
-  },
-  {
     "id": "dirtbound-3d",
     "cardImage": "/games/dirtbound-card.webp",
     "webPlayUrl": "https://dirtbound.fr/",
@@ -491,9 +491,9 @@
     "coverImage": "/games/dailylap-card.webp",
     "genre": "3D Time Attack",
     "developer": "DailyLap.io",
-    "downloadCount": 39200,
     "openInNewTab": false,
-    "updatedAt": "2026-12-11T10:50:46.779Z"
+    "updatedAt": "2026-12-11T10:50:46.779Z",
+    "downloadCount": 39201
   },
   {
     "id": "P1Om9hepxzXO7QOXBkpV",
@@ -888,7 +888,7 @@
     "ratingCount": 2,
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
-    "downloadCount": 1655
+    "downloadCount": 1656
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1615,7 +1615,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18585
+    "downloadCount": 18586
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
