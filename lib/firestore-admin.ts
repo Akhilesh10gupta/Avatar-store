@@ -237,6 +237,7 @@ const STANDALONE_3D_ACTION_IDS = new Set([
     "venge-io",
     "kick-mx-3d",
     "metro-city-crime-3d",
+    "browser-gp-3d",
 ]);
 
 const EMPTY_SYS_REQ = {

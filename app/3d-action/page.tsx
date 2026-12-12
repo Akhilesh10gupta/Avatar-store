@@ -7,12 +7,12 @@ import ThreeDActionArcade, { type ActionGameCard } from '@/components/ThreeDActi
 export const metadata: Metadata = {
   title: '3D Action & Racing Arcade — Free Browser Games | AvatarPlay',
   description:
-    'Play 22 free 3D FPS, racing, drift, motocross, open-world, skate, and street soccer games directly in your browser. Zero downloads, instant WebGL play on AvatarPlay.',
+    'Play 23 free 3D FPS, racing, drift, motocross, open-world, skate, and street soccer games directly in your browser. Zero downloads, instant WebGL play on AvatarPlay.',
   alternates: {
     canonical: 'https://avatarplay.in/3d-action',
   },
   openGraph: {
-    title: '3D Action & Racing Arcade — 22 Free Browser Games | AvatarPlay',
+    title: '3D Action & Racing Arcade — 23 Free Browser Games | AvatarPlay',
     description:
       'Race, drift, explore open worlds, and play classic 3D browser games instantly with zero downloads.',
     url: 'https://avatarplay.in/3d-action',
@@ -24,6 +24,21 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 const ACTION_GAMES: ActionGameCard[] = [
+  {
+    id: 'browser-gp-3d',
+    title: 'Browser GP',
+    tagline: 'Race 23 classic circuits with 11 teams & online rooms',
+    genre: '3D Formula GP Racing',
+    category: 'Racing & Drift',
+    rating: 4.9,
+    plays: '64K',
+    badge: 'GP RACER',
+    badgeColor: 'bg-red-600',
+    cardImage: '/games/browser-gp-card.webp',
+    description:
+      'Compete across 23 international asphalt circuits against AI drivers or friends in private rooms with instant WebGL play and zero downloads.',
+    features: ['23 Circuits', 'Multiplayer Rooms', 'Instant Play'],
+  },
   {
     id: 'venge-io',
     title: 'Venge.io',
