@@ -7,12 +7,12 @@ import ThreeDActionArcade, { type ActionGameCard } from '@/components/ThreeDActi
 export const metadata: Metadata = {
   title: '3D Action & Racing Arcade — Free Browser Games | AvatarPlay',
   description:
-    'Play 19 free 3D racing, drift, open-world, skate, and street soccer games directly in your browser. Zero downloads, instant WebGL play on AvatarPlay.',
+    'Play 22 free 3D FPS, racing, drift, motocross, open-world, skate, and street soccer games directly in your browser. Zero downloads, instant WebGL play on AvatarPlay.',
   alternates: {
     canonical: 'https://avatarplay.in/3d-action',
   },
   openGraph: {
-    title: '3D Action & Racing Arcade — 19 Free Browser Games | AvatarPlay',
+    title: '3D Action & Racing Arcade — 22 Free Browser Games | AvatarPlay',
     description:
       'Race, drift, explore open worlds, and play classic 3D browser games instantly with zero downloads.',
     url: 'https://avatarplay.in/3d-action',
@@ -24,6 +24,53 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 const ACTION_GAMES: ActionGameCard[] = [
+  {
+    id: 'venge-io',
+    title: 'Venge.io',
+    tagline: 'Fast-paced 3D multiplayer arena FPS shooter in WebGL',
+    genre: '3D Multiplayer FPS',
+    category: 'Action & Sports',
+    rating: 4.9,
+    plays: '92K',
+    badge: 'FPS HIT',
+    badgeColor: 'bg-rose-600',
+    cardImage: '/games/venge-io-card.webp',
+    description:
+      'Jump straight into objective-based 3D shooter arenas with unique heroes, custom cards, and high-speed gunplay inside your browser.',
+    features: ['Multiplayer FPS', '3D WebGL', 'Instant Play'],
+  },
+  {
+    id: 'kick-mx-3d',
+    title: 'Kick MX 3D',
+    tagline: 'Daily track motocross dirt-bike racing & stunts in 3D',
+    genre: '3D Dirt-Bike Racing',
+    category: 'Racing & Drift',
+    rating: 4.8,
+    plays: '47K',
+    badge: 'NEW BIKE',
+    badgeColor: 'bg-orange-600',
+    cardImage: '/games/kick-mx-card.webp',
+    description:
+      'Hit massive dirt ramps, nail mid-air whips, and compete on daily motocross tracks in a dedicated full-screen browser tab.',
+    features: ['Daily Track', 'Dirt-Bike 3D', 'Stunts'],
+    externalPlayUrl: 'https://www.kickmx.com/',
+  },
+  {
+    id: 'metro-city-crime-3d',
+    title: 'Metro City Crime 3D',
+    tagline: 'Classic 3D open-world street driving & city action port',
+    genre: '3D Open World Action',
+    category: 'Open World',
+    rating: 4.8,
+    plays: '86K',
+    badge: 'OPEN CITY',
+    badgeColor: 'bg-amber-600',
+    cardImage: '/games/metro-city-crime-card.webp',
+    description:
+      'Roam a bustling 3D metropolis, hijack street rides, complete underworld missions, and cruise highways in a full-screen browser tab.',
+    features: ['Open Metropolis', 'Street Driving', 'WebAssembly'],
+    externalPlayUrl: 'https://play.libertycityonline.co.uk/',
+  },
   {
     id: 'grandprem-io',
     title: 'GrandPrem.io',

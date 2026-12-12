@@ -234,6 +234,9 @@ const STANDALONE_3D_ACTION_IDS = new Set([
     "tokyo-drift-3d",
     "slow-roads-io",
     "teleoperator-nyc-3d",
+    "venge-io",
+    "kick-mx-3d",
+    "metro-city-crime-3d",
 ]);
 
 const EMPTY_SYS_REQ = {

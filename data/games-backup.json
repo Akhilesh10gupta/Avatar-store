@@ -28,7 +28,7 @@
     "genre": "3D Pursuit Racing",
     "developer": "Apex Velocity Studios",
     "updatedAt": "2026-11-28T11:20:30.549Z",
-    "downloadCount": 771
+    "downloadCount": 776
   },
   {
     "id": "tactical-infiltrator-3d",
@@ -59,7 +59,7 @@
     "genre": "Tactical FPS 3D",
     "developer": "Covert Stealth Studios",
     "updatedAt": "2026-11-28T11:11:57.374Z",
-    "downloadCount": 520
+    "downloadCount": 522
   },
   {
     "id": "midnight-neon-underground-3d",
@@ -90,7 +90,100 @@
     "updatedAt": "2026-11-27T17:59:47.763Z",
     "rating": 4.804651162790697,
     "ratingCount": 43,
-    "downloadCount": 626
+    "downloadCount": 629
+  },
+  {
+    "id": "venge-io",
+    "cardImage": "/games/venge-io-card.webp",
+    "webPlayUrl": "https://venge.io/",
+    "releaseDate": "2026-12",
+    "icon": "/games/venge-io-card.webp",
+    "rating": 4.9,
+    "description": "Jump straight into fast-paced 3D multiplayer shooter arenas in Venge.io! Pick your hero, equip custom ability cards, and battle players worldwide right inside your browser with zero downloads.",
+    "hiddenFromHome": true,
+    "ratingCount": 210,
+    "title": "Venge.io – Fast-Paced 3D Multiplayer Arena FPS",
+    "platform": "Web",
+    "screenshots": [
+      "/games/venge-io-card.webp"
+    ],
+    "createdAt": "2026-12-12T16:15:48.809Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Cloud Play)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/venge-io-card.webp",
+    "genre": "3D Multiplayer FPS",
+    "developer": "Onrush Studio",
+    "downloadCount": 26400,
+    "openInNewTab": false,
+    "updatedAt": "2026-12-12T16:15:48.809Z"
+  },
+  {
+    "id": "metro-city-crime-3d",
+    "cardImage": "/games/metro-city-crime-card.webp",
+    "webPlayUrl": "https://play.libertycityonline.co.uk/",
+    "releaseDate": "2026-12",
+    "icon": "/games/metro-city-crime-card.webp",
+    "rating": 4.8,
+    "description": "Explore a bustling 3D metropolis filled with street missions, classic cars, and police chases directly in your browser! Opens in a dedicated full-screen WebAssembly tab for smooth performance.",
+    "hiddenFromHome": true,
+    "ratingCount": 175,
+    "title": "Metro City Crime 3D – Open-World Street Action",
+    "platform": "Web",
+    "screenshots": [
+      "/games/metro-city-crime-card.webp"
+    ],
+    "createdAt": "2026-12-12T16:15:48.809Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Opens in New Tab)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/metro-city-crime-card.webp",
+    "genre": "3D Open World Action",
+    "developer": "Metro City Web Port",
+    "downloadCount": 24900,
+    "openInNewTab": true,
+    "updatedAt": "2026-12-12T16:15:48.809Z"
+  },
+  {
+    "id": "kick-mx-3d",
+    "cardImage": "/games/kick-mx-card.webp",
+    "webPlayUrl": "https://www.kickmx.com/",
+    "releaseDate": "2026-12",
+    "icon": "/games/kick-mx-card.webp",
+    "rating": 4.8,
+    "description": "Hit massive dirt jumps, pull off mid-air stunts, and race daily mountain motocross tracks in Kick MX 3D! Launches in a dedicated full-screen browser tab for smooth WebGL dirt-bike physics.",
+    "hiddenFromHome": true,
+    "ratingCount": 92,
+    "title": "Kick MX 3D – Dirt-Bike Motocross Racing",
+    "platform": "Web",
+    "screenshots": [
+      "/games/kick-mx-card.webp"
+    ],
+    "createdAt": "2026-12-12T16:15:48.809Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Opens in New Tab)",
+      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/kick-mx-card.webp",
+    "genre": "3D Motocross Racing",
+    "developer": "Kick MX",
+    "downloadCount": 15800,
+    "openInNewTab": true,
+    "updatedAt": "2026-12-12T16:15:48.809Z"
   },
   {
     "id": "pfwTG4AXZeXta5S9nvBz",
@@ -125,9 +218,9 @@
     "downloadLink": "",
     "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
     "createdAt": "2026-12-11T12:02:28.155Z",
-    "rating": 0,
-    "ratingCount": 0,
-    "downloadCount": 1
+    "rating": 5,
+    "ratingCount": 1,
+    "downloadCount": 219
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -251,7 +344,7 @@
     "developer": "Mindblown AI",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 72101
+    "downloadCount": 72103
   },
   {
     "id": "teleoperator-nyc-3d",
@@ -280,9 +373,9 @@
     "coverImage": "/games/teleoperator-nyc-card.webp",
     "genre": "3D Open World",
     "developer": "Mindblown AI",
-    "downloadCount": 49300,
     "openInNewTab": false,
-    "updatedAt": "2026-12-11T10:50:46.779Z"
+    "updatedAt": "2026-12-11T10:50:46.779Z",
+    "downloadCount": 49301
   },
   {
     "id": "storm-race-3d",
@@ -311,9 +404,9 @@
     "coverImage": "/games/storm-race-card.webp",
     "genre": "3D Car Builder",
     "developer": "Tsuchiya Workshop",
-    "downloadCount": 31500,
     "openInNewTab": false,
-    "updatedAt": "2026-12-11T10:50:46.779Z"
+    "updatedAt": "2026-12-11T10:50:46.779Z",
+    "downloadCount": 31501
   },
   {
     "id": "slow-roads-io",
@@ -342,9 +435,9 @@
     "coverImage": "/games/slowroads-card.webp",
     "genre": "3D Driving Sim",
     "developer": "Slow Roads",
-    "downloadCount": 95400,
     "openInNewTab": false,
-    "updatedAt": "2026-12-11T10:50:46.779Z"
+    "updatedAt": "2026-12-11T10:50:46.779Z",
+    "downloadCount": 95406
   },
   {
     "id": "shopify-skate-3d",
@@ -373,9 +466,9 @@
     "coverImage": "/games/shopify-skate-card.webp",
     "genre": "3D Skateboarding",
     "developer": "Shopify Interactive",
-    "downloadCount": 41600,
     "openInNewTab": false,
-    "updatedAt": "2026-12-11T10:50:46.779Z"
+    "updatedAt": "2026-12-11T10:50:46.779Z",
+    "downloadCount": 41601
   },
   {
     "id": "rallyrun-io",
@@ -404,9 +497,9 @@
     "coverImage": "/games/rallyrun-card.webp",
     "genre": "3D Rally Racing",
     "developer": "RallyRun.io",
-    "downloadCount": 54200,
     "openInNewTab": false,
-    "updatedAt": "2026-12-11T10:50:46.779Z"
+    "updatedAt": "2026-12-11T10:50:46.779Z",
+    "downloadCount": 54206
   },
   {
     "id": "outpost-horizon-3d",
@@ -435,9 +528,9 @@
     "coverImage": "/games/outpost-horizon-card.webp",
     "genre": "3D Adventure",
     "developer": "Outpost Horizon",
-    "downloadCount": 44100,
     "openInNewTab": false,
-    "updatedAt": "2026-12-11T10:50:46.779Z"
+    "updatedAt": "2026-12-11T10:50:46.779Z",
+    "downloadCount": 44106
   },
   {
     "id": "grandprem-io",
@@ -468,7 +561,7 @@
     "developer": "GrandPrem.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 68401
+    "downloadCount": 68412
   },
   {
     "id": "dirtbound-3d",
@@ -530,7 +623,7 @@
     "developer": "DailyLap.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 39201
+    "downloadCount": 39204
   },
   {
     "id": "P1Om9hepxzXO7QOXBkpV",
@@ -567,7 +660,7 @@
     "createdAt": "2026-12-07T05:32:07.980Z",
     "rating": 4,
     "ratingCount": 1,
-    "downloadCount": 709
+    "downloadCount": 830
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -606,7 +699,7 @@
     "createdAt": "2026-12-04T11:40:34.318Z",
     "rating": 3,
     "ratingCount": 2,
-    "downloadCount": 2694
+    "downloadCount": 2891
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -643,7 +736,7 @@
     "createdAt": "2026-12-01T10:02:22.566Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1079
+    "downloadCount": 1106
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -680,7 +773,7 @@
     "createdAt": "2026-12-01T09:12:01.870Z",
     "rating": 0,
     "ratingCount": 0,
-    "downloadCount": 1169
+    "downloadCount": 1187
   },
   {
     "id": "librecorsa-3d-sim",
@@ -750,7 +843,7 @@
     "gameplayVideo": "https://www.instagram.com/reel/DgXZ1MUhuzH/?utm_source=ig_web_copy_link",
     "updatedAt": "2026-12-01T02:26:30.693Z",
     "ratingCount": 2,
-    "downloadCount": 486
+    "downloadCount": 491
   },
   {
     "id": "urban-syndicate-3d",
@@ -781,7 +874,7 @@
     "genre": "Open World Multiplayer 3D",
     "developer": "Syndicate Interactive",
     "updatedAt": "2026-11-30T04:50:08.760Z",
-    "downloadCount": 939
+    "downloadCount": 943
   },
   {
     "id": "gpfgei86yVVsKgMMQ8z2",
@@ -819,7 +912,7 @@
     "updatedAt": "2026-11-29T12:22:39.547Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 582
+    "downloadCount": 595
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -857,7 +950,7 @@
     "webPlayUrl": "https://www.sankibytes.com/games/hit-machar/",
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
-    "downloadCount": 29642
+    "downloadCount": 30409
   },
   {
     "id": "crt-city-80s-open-world",
@@ -888,7 +981,7 @@
     "ratingCount": 169,
     "hiddenFromHome": true,
     "updatedAt": "2026-11-27T17:35:00.319Z",
-    "downloadCount": 731
+    "downloadCount": 732
   },
   {
     "id": "CyMWSp2jGoOqqDiCTXL6",
@@ -925,7 +1018,7 @@
     "ratingCount": 2,
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
-    "downloadCount": 1656
+    "downloadCount": 1690
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -963,7 +1056,7 @@
     "ratingCount": 1,
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
-    "downloadCount": 172
+    "downloadCount": 181
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -1001,7 +1094,7 @@
     "cardImage": "/media/fum8s7hfgaswayv5ezxr.webp",
     "coverImage": "/media/zlftgemokcxpceoe5zhp.webp",
     "icon": "/media/gjus6oicy42zmz0yrslh.webp",
-    "downloadCount": 91
+    "downloadCount": 94
   },
   {
     "id": "1uNUytvSOSHekmB88aGp",
@@ -1043,7 +1136,7 @@
       "/media/zzc2zdyiq28ryqocr9yl.webp",
       "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
-    "downloadCount": 1701
+    "downloadCount": 1716
   },
   {
     "id": "BjFDTUCHIOppFD87xcqb",
@@ -1085,7 +1178,7 @@
     },
     "updatedAt": "2026-11-05T17:00:17.615Z",
     "cardImage": "/media/vbczddccowjakorbywno.webp",
-    "downloadCount": 153
+    "downloadCount": 156
   },
   {
     "id": "YotyCfjOlFnJf3qqbylV",
@@ -1127,7 +1220,7 @@
       "/media/h56oumlwqfz1eirkflnq.webp",
       "/media/ao0wuqux4kbj1mdul3qp.webp"
     ],
-    "downloadCount": 6119
+    "downloadCount": 6184
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -1166,7 +1259,7 @@
       "/media/kmeoa7ddnd6i2slttedl.webp",
       "/media/gql2mmhlu4lgdsnkkpr4.webp"
     ],
-    "downloadCount": 103
+    "downloadCount": 104
   },
   {
     "id": "Bfxpkwzo4bteIXM5JVpv",
@@ -1205,7 +1298,7 @@
       "/media/hiqxrjssvrvwyukdowhb.webp",
       "/media/re3wbxnnimksldbj99p3.webp"
     ],
-    "downloadCount": 2882
+    "downloadCount": 2885
   },
   {
     "id": "tRRr9gRx9nXLvmVTE1lK",
@@ -1282,7 +1375,7 @@
     "cardImage": "/media/brvzrihgoref6tfv6mnj.webp",
     "coverImage": "/media/h8fhktovoej5lclowx3y.webp",
     "icon": "/media/zyjhoz4dlwquf3uwz8ip.webp",
-    "downloadCount": 2751
+    "downloadCount": 2755
   },
   {
     "id": "GCpsTTv5MGjCpMw00zKD",
@@ -1318,7 +1411,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11567
+    "downloadCount": 11604
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -1354,7 +1447,7 @@
     "cardImage": "/media/iwz7hsfd0zv7s7vssunv.webp",
     "coverImage": "/media/zra7ijufic8wwr4tygk8.webp",
     "icon": "/media/mnd94osicpzhy4gxnzot.webp",
-    "downloadCount": 817
+    "downloadCount": 818
   },
   {
     "id": "1Ki48bfEqATM0hoFBeWI",
@@ -1428,7 +1521,7 @@
     "screenshots": [
       "/media/rp4cybim1k095bdabxx8.webp"
     ],
-    "downloadCount": 274
+    "downloadCount": 276
   },
   {
     "id": "V4mLWxzaQFGqtUwLanXi",
@@ -1464,7 +1557,7 @@
     "cardImage": "/media/grpisduxymc8uh6v0du3.webp",
     "coverImage": "/media/ykwg236spu42u5dwcyyk.webp",
     "icon": "/media/ni6lexka3ne0mdma0fv4.webp",
-    "downloadCount": 932
+    "downloadCount": 933
   },
   {
     "id": "v0iLnYnxGTNhALMb1kvY",
@@ -1499,7 +1592,7 @@
     "updatedAt": "2026-07-16T05:26:43.112Z",
     "coverImage": "/media/blhzt5amoekqbcsjjane.webp",
     "icon": "/media/jwtxxiiuclbrbcq8kmk7.webp",
-    "downloadCount": 655
+    "downloadCount": 657
   },
   {
     "id": "4afYRLkLvG6DmmktCg3Q",
@@ -1537,7 +1630,7 @@
       "/media/wvxjwtncdiywc1fxtje0.webp",
       "/media/g4guywww2nqcamq9pvcx.webp"
     ],
-    "downloadCount": 1110
+    "downloadCount": 1114
   },
   {
     "id": "YPa6yiIhGAFoT73KzVKF",
@@ -1577,7 +1670,7 @@
       "/media/toszxg5ldkyqvsw0cjmp.webp",
       "/media/odduittm0fvvfbwua8uv.webp"
     ],
-    "downloadCount": 5364
+    "downloadCount": 5374
   },
   {
     "id": "nTbxEaazWzjtdOrXTtL5",
@@ -1652,7 +1745,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18586
+    "downloadCount": 18627
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
@@ -1691,7 +1784,7 @@
       "/media/fe57u31rneq3dejla0lj.webp",
       "/media/sjhws6cnxwothjqh7jvn.webp"
     ],
-    "downloadCount": 468
+    "downloadCount": 469
   },
   {
     "id": "uAsn0rDV1GPJGElQMOeD",
@@ -1726,7 +1819,7 @@
     "ratingCount": 5,
     "coverImage": "/media/hdf3fvkbz9qm99tqfxtw.webp",
     "icon": "/media/gvp5qbqqzbknoav425yb.webp",
-    "downloadCount": 921
+    "downloadCount": 922
   },
   {
     "id": "9hGOLHCGUVwBzlfoqfIp",
@@ -1798,6 +1891,6 @@
     "screenshots": [
       "/media/rxf66jem143xqull2tyy.webp"
     ],
-    "downloadCount": 1420
+    "downloadCount": 1422
   }
 ]
