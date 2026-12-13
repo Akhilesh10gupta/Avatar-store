@@ -59,7 +59,7 @@
     "genre": "Tactical FPS 3D",
     "developer": "Covert Stealth Studios",
     "updatedAt": "2026-11-28T11:11:57.374Z",
-    "downloadCount": 523
+    "downloadCount": 526
   },
   {
     "id": "midnight-neon-underground-3d",
@@ -93,6 +93,43 @@
     "downloadCount": 630
   },
   {
+    "id": "7LKg2ml1XavPRdfC2KFl",
+    "title": "2.5D City Swing Game – Play Online City Adventure Game | AvatarPlay",
+    "description": "2.5D City Swing Game – Play Online for Free on AvatarPlay\n\nExperience an exciting urban adventure in 2.5D City Swing, an action-packed city swinging game where you explore a massive city, swing between tall buildings and enjoy thrilling aerial movements!\n\nTake control of a fearless city adventurer and jump into a beautifully designed nighttime city filled with skyscrapers, glowing lights, bridges and amazing views. Swing through the skyline, perform exciting jumps and explore the city from incredible heights.\n\nIf you enjoy superhero-style swinging games, city adventure games and exciting 3D action games, 2.5D City Swing is a game you should try!\n\n2.5D City Swing Game Features\n\n- Open City Environment: Explore a beautiful city with tall buildings and bridges.\n- Swing Mechanics: Experience exciting swinging movements across the city.\n- Aerial Adventures: Jump, fly and move between buildings.\n- Night City Graphics: Enjoy a stunning city environment with colorful lights.\n- Mobile-Friendly Controls: Play using on-screen touch controls.\n- Action Gameplay: Experience exciting movement and city exploration.\n- Immersive Experience: Enjoy a dynamic third-person city adventure.\n\nHow to Play 2.5D City Swing\n\n1. Start the game and enter the city.\n2. Use the movement joystick to control your character.\n3. Use the action buttons to jump and swing.\n4. Move between buildings and explore the city.\n5. Enjoy the exciting city adventure!\n\nPlay 2.5D City Swing Online on AvatarPlay\n\nLooking for 2.5D City Swing Game Online? Play this exciting city adventure on AvatarPlay.in.\n\nAvatarPlay offers a growing collection of online browser games, including action games, adventure games, racing games, simulator games, horror games and trending Indian games.\n\nDiscover new games, explore exciting adventures and enjoy gaming directly through your browser.\n\nGame Name: 2.5D City Swing\nGenre: Action / Adventure / City Swinging\nGame Style: 2.5D\nPlatform: Browser (where supported)\nWebsite: AvatarPlay.in\n\nPlay 2.5D City Swing and explore the city like never before!",
+    "genre": "Adventure",
+    "developer": "EarthToJake",
+    "releaseDate": "2026",
+    "platform": "Web",
+    "downloadLinkPC": "",
+    "downloadLinkAndroid": "",
+    "webPlayUrl": "https://25d.earthtojake.com/",
+    "webPlayUrlAlternate": "https://25d.earthtojake.com/",
+    "coverImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797179191/covers/vlz4eh8wyxjdmrqg5uzb.png",
+    "cardImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797179193/cards/njgba0dghvdjbnwu9irx.png",
+    "icon": "",
+    "gameplayVideo": "",
+    "screenshots": [],
+    "systemRequirements": {
+      "os": "Windows 10",
+      "processor": "",
+      "memory": "",
+      "graphics": "",
+      "storage": ""
+    },
+    "systemRequirementsAndroid": {
+      "os": "",
+      "processor": "",
+      "memory": "",
+      "storage": ""
+    },
+    "downloadLink": "",
+    "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
+    "createdAt": "2026-12-13T16:26:34.844Z",
+    "rating": 5,
+    "ratingCount": 1,
+    "downloadCount": 1
+  },
+  {
     "id": "browser-gp-3d",
     "cardImage": "/games/browser-gp-card.webp",
     "webPlayUrl": "https://browsergp.com/",
@@ -121,7 +158,7 @@
     "developer": "Browser GP",
     "openInNewTab": false,
     "updatedAt": "2026-12-12T16:57:01.493Z",
-    "downloadCount": 25415
+    "downloadCount": 25450
   },
   {
     "id": "venge-io",
@@ -152,7 +189,7 @@
     "updatedAt": "2026-12-12T16:15:48.809Z",
     "rating": 4.900473933649289,
     "ratingCount": 211,
-    "downloadCount": 26404
+    "downloadCount": 26405
   },
   {
     "id": "metro-city-crime-3d",
@@ -251,7 +288,7 @@
     "createdAt": "2026-12-11T12:02:28.155Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 329
+    "downloadCount": 398
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -468,7 +505,7 @@
     "developer": "Slow Roads",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 95406
+    "downloadCount": 95407
   },
   {
     "id": "shopify-skate-3d",
@@ -530,7 +567,7 @@
     "developer": "RallyRun.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 54207
+    "downloadCount": 54208
   },
   {
     "id": "outpost-horizon-3d",
@@ -561,7 +598,7 @@
     "developer": "Outpost Horizon",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 44106
+    "downloadCount": 44107
   },
   {
     "id": "grandprem-io",
@@ -592,7 +629,7 @@
     "developer": "GrandPrem.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 68413
+    "downloadCount": 68414
   },
   {
     "id": "dirtbound-3d",
@@ -691,7 +728,7 @@
     "createdAt": "2026-12-07T05:32:07.980Z",
     "rating": 4,
     "ratingCount": 1,
-    "downloadCount": 902
+    "downloadCount": 942
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -730,7 +767,7 @@
     "createdAt": "2026-12-04T11:40:34.318Z",
     "rating": 3,
     "ratingCount": 2,
-    "downloadCount": 3002
+    "downloadCount": 3068
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -767,7 +804,7 @@
     "createdAt": "2026-12-01T10:02:22.566Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1126
+    "downloadCount": 1135
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -804,7 +841,7 @@
     "createdAt": "2026-12-01T09:12:01.870Z",
     "rating": 0,
     "ratingCount": 0,
-    "downloadCount": 1200
+    "downloadCount": 1208
   },
   {
     "id": "librecorsa-3d-sim",
@@ -874,7 +911,7 @@
     "gameplayVideo": "https://www.instagram.com/reel/DgXZ1MUhuzH/?utm_source=ig_web_copy_link",
     "updatedAt": "2026-12-01T02:26:30.693Z",
     "ratingCount": 2,
-    "downloadCount": 495
+    "downloadCount": 498
   },
   {
     "id": "urban-syndicate-3d",
@@ -943,7 +980,7 @@
     "updatedAt": "2026-11-29T12:22:39.547Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 606
+    "downloadCount": 609
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -981,7 +1018,7 @@
     "webPlayUrl": "https://www.sankibytes.com/games/hit-machar/",
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
-    "downloadCount": 30816
+    "downloadCount": 31086
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1049,7 +1086,7 @@
     "ratingCount": 2,
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
-    "downloadCount": 1716
+    "downloadCount": 1722
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1087,7 +1124,7 @@
     "ratingCount": 1,
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
-    "downloadCount": 188
+    "downloadCount": 189
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -1167,7 +1204,7 @@
       "/media/zzc2zdyiq28ryqocr9yl.webp",
       "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
-    "downloadCount": 1723
+    "downloadCount": 1727
   },
   {
     "id": "BjFDTUCHIOppFD87xcqb",
@@ -1251,7 +1288,7 @@
       "/media/h56oumlwqfz1eirkflnq.webp",
       "/media/ao0wuqux4kbj1mdul3qp.webp"
     ],
-    "downloadCount": 6216
+    "downloadCount": 6236
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -1329,7 +1366,7 @@
       "/media/hiqxrjssvrvwyukdowhb.webp",
       "/media/re3wbxnnimksldbj99p3.webp"
     ],
-    "downloadCount": 2886
+    "downloadCount": 2888
   },
   {
     "id": "tRRr9gRx9nXLvmVTE1lK",
@@ -1406,7 +1443,7 @@
     "cardImage": "/media/brvzrihgoref6tfv6mnj.webp",
     "coverImage": "/media/h8fhktovoej5lclowx3y.webp",
     "icon": "/media/zyjhoz4dlwquf3uwz8ip.webp",
-    "downloadCount": 2759
+    "downloadCount": 2761
   },
   {
     "id": "GCpsTTv5MGjCpMw00zKD",
@@ -1442,7 +1479,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11629
+    "downloadCount": 11636
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -1661,7 +1698,7 @@
       "/media/wvxjwtncdiywc1fxtje0.webp",
       "/media/g4guywww2nqcamq9pvcx.webp"
     ],
-    "downloadCount": 1116
+    "downloadCount": 1119
   },
   {
     "id": "YPa6yiIhGAFoT73KzVKF",
@@ -1701,7 +1738,7 @@
       "/media/toszxg5ldkyqvsw0cjmp.webp",
       "/media/odduittm0fvvfbwua8uv.webp"
     ],
-    "downloadCount": 5379
+    "downloadCount": 5380
   },
   {
     "id": "nTbxEaazWzjtdOrXTtL5",
@@ -1776,7 +1813,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18660
+    "downloadCount": 18680
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
@@ -1850,7 +1887,7 @@
     "ratingCount": 5,
     "coverImage": "/media/hdf3fvkbz9qm99tqfxtw.webp",
     "icon": "/media/gvp5qbqqzbknoav425yb.webp",
-    "downloadCount": 924
+    "downloadCount": 925
   },
   {
     "id": "9hGOLHCGUVwBzlfoqfIp",
@@ -1922,6 +1959,6 @@
     "screenshots": [
       "/media/rxf66jem143xqull2tyy.webp"
     ],
-    "downloadCount": 1424
+    "downloadCount": 1425
   }
 ]
