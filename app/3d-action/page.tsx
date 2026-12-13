@@ -5,20 +5,54 @@ import AdsterraBanner from '@/components/AdsterraBanner';
 import ThreeDActionArcade, { type ActionGameCard } from '@/components/ThreeDActionArcade';
 
 export const metadata: Metadata = {
-  title: '3D Action & Racing Arcade — Free Browser Games | AvatarPlay',
+  title: 'Free Online 3D Browser Games — Play Without Download | AvatarPlay',
   description:
-    'Play 23 free 3D FPS, racing, drift, motocross, open-world, skate, and street soccer games directly in your browser. Zero downloads, instant WebGL play on AvatarPlay.',
+    'Play 23 free online games and 3D browser games without downloading! Race, drift, shoot, skate, and explore open worlds instantly on mobile & PC at AvatarPlay.',
+  keywords: [
+    'free online games',
+    'online games',
+    'free browser games',
+    'free online 3D games',
+    'play games online without download',
+    '3D racing browser games',
+    'WebGL action games',
+    'free online games India',
+    'AvatarPlay',
+  ],
   alternates: {
     canonical: 'https://avatarplay.in/3d-action',
   },
   openGraph: {
-    title: '3D Action & Racing Arcade — 23 Free Browser Games | AvatarPlay',
+    title: 'Free Online 3D Browser Games — 23 Games Without Download | AvatarPlay',
     description:
-      'Race, drift, explore open worlds, and play classic 3D browser games instantly with zero downloads.',
+      'Play free online 3D racing, drift, multiplayer FPS, and open-world browser games instantly with zero downloads.',
     url: 'https://avatarplay.in/3d-action',
     type: 'website',
   },
 };
+
+const ARCADE_FAQS = [
+  {
+    question: 'Can I play these free online 3D browser games without downloading anything?',
+    answer:
+      'Yes! All 23 games in our 3D Browser Games Arcade run directly inside Google Chrome, Safari, Edge, or mobile browsers using WebGL and WebAssembly with zero APK or EXE downloads.',
+  },
+  {
+    question: 'Are all online games on AvatarPlay completely free to play?',
+    answer:
+      'Every game on AvatarPlay is 100% free to play online. You can launch Instant Embed games directly inside our player or open full-screen WebAssembly titles in a dedicated browser tab.',
+  },
+  {
+    question: 'Do these free browser games work on both mobile phones and PC?',
+    answer:
+      'Most racing, drift, and casual 3D games work smoothly on both Android/iOS touchscreens and desktop keyboards, while multiplayer FPS and track racers give the best frame rates on Chrome or Edge.',
+  },
+  {
+    question: 'Where can I find Indian viral meme games and desi downloads?',
+    answer:
+      'You can explore our entire collection of viral Indian meme games and desi browser & Android hits anytime on the AvatarPlay Browse page.',
+  },
+];
 
 // Revalidate every hour & cache via Cloudflare CDN — zero runtime Firestore reads
 export const revalidate = 3600;
@@ -381,8 +415,46 @@ const ACTION_GAMES: ActionGameCard[] = [
 export default function ThreeDActionPage() {
   const totalInstant = ACTION_GAMES.filter((g) => !g.externalPlayUrl).length;
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: 'Free Online 3D Browser Games Arcade | AvatarPlay',
+        url: 'https://avatarplay.in/3d-action',
+        description:
+          'Curated collection of 23 free online 3D racing, drift, FPS, sports, and open-world browser games playable without downloads.',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: ACTION_GAMES.length,
+          itemListElement: ACTION_GAMES.map((game, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: game.title,
+            url: `https://avatarplay.in/game/${game.id}`,
+          })),
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: ARCADE_FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <main className="min-h-screen bg-[#07090f] text-slate-100 pb-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Slim Arcade Header — Compact so games show immediately above the fold */}
       <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-b from-slate-900/90 via-[#07090f] to-[#07090f]">
         <div className="pointer-events-none absolute -top-24 left-1/4 h-56 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
@@ -454,7 +526,7 @@ export default function ThreeDActionPage() {
             <span>
               <strong className="text-slate-200">Pro Tip:</strong> &ldquo;Instant&rdquo; games run
               directly inside AvatarPlay. &ldquo;Play Tab&rdquo; games open in full-screen browser
-              mode for WebAssembly/PS2 compatibility.
+              mode for optimal WebGL &amp; WebAssembly speed.
             </span>
           </div>
           <Link
@@ -466,6 +538,46 @@ export default function ThreeDActionPage() {
             <span>Explore Viral Desi Games</span>
           </Link>
         </div>
+
+        {/* SEO Content & FAQs Section (Below cards & ads — zero impact on above-the-fold layout) */}
+        <section
+          aria-labelledby="browser-games-seo-heading"
+          className="rounded-2xl border border-white/10 bg-slate-900/40 p-5 sm:p-7 space-y-6"
+        >
+          <div className="space-y-2 max-w-4xl">
+            <h2
+              id="browser-games-seo-heading"
+              className="text-lg sm:text-xl font-bold text-white"
+            >
+              Play Free Online Games &amp; 3D Browser Games — No Download Needed
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Welcome to the AvatarPlay 3D Arcade — a handpicked hub of{' '}
+              <strong className="text-slate-200">free online games</strong> and{' '}
+              <strong className="text-slate-200">free browser games</strong> built with modern WebGL
+              and WebAssembly. Whether you want high-speed circuit racing, street drifting, multiplayer
+              arena shooters, motocross stunts, or cozy open-world drives, every title launches
+              instantly in your browser without heavy downloads or installs. Looking for trending Indian
+              hits instead? Check out our{' '}
+              <Link href="/browse" prefetch={false} className="text-cyan-400 hover:underline font-medium">
+                Viral Indian Meme Games collection
+              </Link>
+              .
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-3.5">
+            {ARCADE_FAQS.map((faq) => (
+              <div
+                key={faq.question}
+                className="rounded-xl border border-white/10 bg-slate-950/60 p-4 space-y-1.5"
+              >
+                <h3 className="text-xs sm:text-sm font-bold text-white">{faq.question}</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </main>
   );

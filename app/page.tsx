@@ -5,6 +5,8 @@ import FeaturedGames from "@/components/FeaturedGames";
 import TopRatedGames from "@/components/TopRatedGames";
 import AdsterraBanner from "@/components/AdsterraBanner";
 import { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Gamepad2 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Avatar Play - Play & Download Viral Indian Meme Games & Desi APKs",
@@ -17,6 +19,8 @@ export const metadata: Metadata = {
     "Flying Thala",
     "free android games",
     "free browser games",
+    "free online games",
+    "online games",
     "Avatar Play"
   ],
   openGraph: {
@@ -69,6 +73,32 @@ export default async function Home() {
 
       {/* Top Rated Games Section */}
       <TopRatedGames games={displayPopular} />
+
+      {/* Slim 3D Browser Arcade Discovery Strip (Internal SEO + Traffic Bridge, zero extra load) */}
+      <section className="container mx-auto px-4 max-w-6xl">
+        <div className="rounded-2xl border border-cyan-500/20 bg-gradient-to-r from-slate-900/90 via-slate-900/80 to-cyan-950/40 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-400">
+              <Gamepad2 className="w-3.5 h-3.5" />
+              <span>Free Browser Games • Zero Download</span>
+            </div>
+            <h2 className="text-base sm:text-lg font-bold text-white">
+              Play 23+ Free Online 3D Racing, Drift &amp; Action Games
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-400">
+              Jump straight into instant WebGL circuit racers, multiplayer arenas, and open-world drives right in your browser.
+            </p>
+          </div>
+          <Link
+            href="/3d-action"
+            prefetch={false}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-xs sm:text-sm px-5 py-3 shrink-0 shadow-lg shadow-cyan-500/20 transition-all"
+          >
+            <span>Open 3D Arcade</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
