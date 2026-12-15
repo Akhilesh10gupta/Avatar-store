@@ -28,7 +28,7 @@
     "genre": "3D Pursuit Racing",
     "developer": "Apex Velocity Studios",
     "updatedAt": "2026-11-28T11:20:30.549Z",
-    "downloadCount": 778
+    "downloadCount": 794
   },
   {
     "id": "tactical-infiltrator-3d",
@@ -59,7 +59,7 @@
     "genre": "Tactical FPS 3D",
     "developer": "Covert Stealth Studios",
     "updatedAt": "2026-11-28T11:11:57.374Z",
-    "downloadCount": 528
+    "downloadCount": 561
   },
   {
     "id": "midnight-neon-underground-3d",
@@ -90,7 +90,7 @@
     "updatedAt": "2026-11-27T17:59:47.763Z",
     "rating": 4.804651162790697,
     "ratingCount": 43,
-    "downloadCount": 630
+    "downloadCount": 646
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -125,11 +125,11 @@
     "createdAt": "2026-12-13T16:26:34.844Z",
     "rating": 5,
     "ratingCount": 1,
-    "webPlayUrl": "https://swing.earthtojake.com/",
     "webPlayUrlAlternate": "https://swing.earthtojake.com/",
-    "downloadCount": 43,
     "openInNewTab": true,
-    "updatedAt": "2026-12-14T04:04:23.605Z"
+    "downloadCount": 288,
+    "webPlayUrl": "https://swingverse.app/",
+    "updatedAt": "2026-12-15T11:45:57.293Z"
   },
   {
     "id": "browser-gp-3d",
@@ -137,10 +137,8 @@
     "webPlayUrl": "https://browsergp.com/",
     "releaseDate": "2026-12",
     "icon": "/games/browser-gp-card.webp",
-    "rating": 4.9,
     "description": "Race 23 iconic 3D grand prix circuits directly in your browser with zero downloads! Choose from 11 racing teams, battle smart AI opponents, or create private multiplayer rooms with friends.",
     "hiddenFromHome": true,
-    "ratingCount": 138,
     "title": "Browser GP – 3D Open-Wheel Circuit Racing",
     "platform": "Web",
     "screenshots": [
@@ -160,7 +158,9 @@
     "developer": "Browser GP",
     "openInNewTab": false,
     "updatedAt": "2026-12-12T16:57:01.493Z",
-    "downloadCount": 26198
+    "rating": 4.900719424460432,
+    "ratingCount": 139,
+    "downloadCount": 31622
   },
   {
     "id": "venge-io",
@@ -191,7 +191,7 @@
     "updatedAt": "2026-12-12T16:15:48.809Z",
     "rating": 4.900473933649289,
     "ratingCount": 211,
-    "downloadCount": 26405
+    "downloadCount": 26423
   },
   {
     "id": "metro-city-crime-3d",
@@ -220,9 +220,9 @@
     "coverImage": "/games/metro-city-crime-card.webp",
     "genre": "3D Open World Action",
     "developer": "Metro City Web Port",
-    "downloadCount": 24900,
     "openInNewTab": true,
-    "updatedAt": "2026-12-12T16:15:48.809Z"
+    "updatedAt": "2026-12-12T16:15:48.809Z",
+    "downloadCount": 24901
   },
   {
     "id": "kick-mx-3d",
@@ -253,7 +253,7 @@
     "developer": "Kick MX",
     "openInNewTab": true,
     "updatedAt": "2026-12-12T16:15:48.809Z",
-    "downloadCount": 15801
+    "downloadCount": 15802
   },
   {
     "id": "pfwTG4AXZeXta5S9nvBz",
@@ -290,7 +290,7 @@
     "createdAt": "2026-12-11T12:02:28.155Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 429
+    "downloadCount": 661
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -414,7 +414,7 @@
     "developer": "Mindblown AI",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 72104
+    "downloadCount": 72112
   },
   {
     "id": "teleoperator-nyc-3d",
@@ -445,7 +445,7 @@
     "developer": "Mindblown AI",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 49303
+    "downloadCount": 49308
   },
   {
     "id": "storm-race-3d",
@@ -476,7 +476,7 @@
     "developer": "Tsuchiya Workshop",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 31502
+    "downloadCount": 31503
   },
   {
     "id": "slow-roads-io",
@@ -507,7 +507,7 @@
     "developer": "Slow Roads",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 95407
+    "downloadCount": 95417
   },
   {
     "id": "shopify-skate-3d",
@@ -538,7 +538,7 @@
     "developer": "Shopify Interactive",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 41601
+    "downloadCount": 41607
   },
   {
     "id": "rallyrun-io",
@@ -569,7 +569,7 @@
     "developer": "RallyRun.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 54210
+    "downloadCount": 54216
   },
   {
     "id": "outpost-horizon-3d",
@@ -600,7 +600,7 @@
     "developer": "Outpost Horizon",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 44107
+    "downloadCount": 44114
   },
   {
     "id": "grandprem-io",
@@ -631,7 +631,7 @@
     "developer": "GrandPrem.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 68416
+    "downloadCount": 68421
   },
   {
     "id": "dirtbound-3d",
@@ -693,7 +693,7 @@
     "developer": "DailyLap.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 39207
+    "downloadCount": 39216
   },
   {
     "id": "P1Om9hepxzXO7QOXBkpV",
@@ -730,7 +730,7 @@
     "createdAt": "2026-12-07T05:32:07.980Z",
     "rating": 4,
     "ratingCount": 1,
-    "downloadCount": 960
+    "downloadCount": 1106
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -769,7 +769,7 @@
     "createdAt": "2026-12-04T11:40:34.318Z",
     "rating": 3,
     "ratingCount": 2,
-    "downloadCount": 3088
+    "downloadCount": 3227
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -806,7 +806,7 @@
     "createdAt": "2026-12-01T10:02:22.566Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1140
+    "downloadCount": 1187
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -843,7 +843,7 @@
     "createdAt": "2026-12-01T09:12:01.870Z",
     "rating": 0,
     "ratingCount": 0,
-    "downloadCount": 1213
+    "downloadCount": 1247
   },
   {
     "id": "librecorsa-3d-sim",
@@ -875,7 +875,7 @@
     "developer": "LibreCorsa (Open Source)",
     "openInNewTab": true,
     "updatedAt": "2026-12-01T08:26:26.671Z",
-    "downloadCount": 728
+    "downloadCount": 730
   },
   {
     "id": "ocoPWLq4tQMWnWMJNFcn",
@@ -913,7 +913,7 @@
     "gameplayVideo": "https://www.instagram.com/reel/DgXZ1MUhuzH/?utm_source=ig_web_copy_link",
     "updatedAt": "2026-12-01T02:26:30.693Z",
     "ratingCount": 2,
-    "downloadCount": 500
+    "downloadCount": 510
   },
   {
     "id": "urban-syndicate-3d",
@@ -944,7 +944,7 @@
     "genre": "Open World Multiplayer 3D",
     "developer": "Syndicate Interactive",
     "updatedAt": "2026-11-30T04:50:08.760Z",
-    "downloadCount": 944
+    "downloadCount": 961
   },
   {
     "id": "gpfgei86yVVsKgMMQ8z2",
@@ -982,7 +982,7 @@
     "updatedAt": "2026-11-29T12:22:39.547Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 611
+    "downloadCount": 630
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -1020,7 +1020,7 @@
     "webPlayUrl": "https://www.sankibytes.com/games/hit-machar/",
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
-    "downloadCount": 31213
+    "downloadCount": 32099
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1051,7 +1051,7 @@
     "ratingCount": 169,
     "hiddenFromHome": true,
     "updatedAt": "2026-11-27T17:35:00.319Z",
-    "downloadCount": 737
+    "downloadCount": 760
   },
   {
     "id": "CyMWSp2jGoOqqDiCTXL6",
@@ -1088,7 +1088,7 @@
     "ratingCount": 2,
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
-    "downloadCount": 1725
+    "downloadCount": 1748
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1126,7 +1126,7 @@
     "ratingCount": 1,
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
-    "downloadCount": 189
+    "downloadCount": 199
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -1164,7 +1164,7 @@
     "cardImage": "/media/fum8s7hfgaswayv5ezxr.webp",
     "coverImage": "/media/zlftgemokcxpceoe5zhp.webp",
     "icon": "/media/gjus6oicy42zmz0yrslh.webp",
-    "downloadCount": 94
+    "downloadCount": 95
   },
   {
     "id": "1uNUytvSOSHekmB88aGp",
@@ -1206,7 +1206,7 @@
       "/media/zzc2zdyiq28ryqocr9yl.webp",
       "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
-    "downloadCount": 1728
+    "downloadCount": 1749
   },
   {
     "id": "BjFDTUCHIOppFD87xcqb",
@@ -1248,7 +1248,7 @@
     },
     "updatedAt": "2026-11-05T17:00:17.615Z",
     "cardImage": "/media/vbczddccowjakorbywno.webp",
-    "downloadCount": 158
+    "downloadCount": 159
   },
   {
     "id": "YotyCfjOlFnJf3qqbylV",
@@ -1290,7 +1290,7 @@
       "/media/h56oumlwqfz1eirkflnq.webp",
       "/media/ao0wuqux4kbj1mdul3qp.webp"
     ],
-    "downloadCount": 6246
+    "downloadCount": 6335
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -1329,7 +1329,7 @@
       "/media/kmeoa7ddnd6i2slttedl.webp",
       "/media/gql2mmhlu4lgdsnkkpr4.webp"
     ],
-    "downloadCount": 104
+    "downloadCount": 105
   },
   {
     "id": "Bfxpkwzo4bteIXM5JVpv",
@@ -1368,7 +1368,7 @@
       "/media/hiqxrjssvrvwyukdowhb.webp",
       "/media/re3wbxnnimksldbj99p3.webp"
     ],
-    "downloadCount": 2888
+    "downloadCount": 2892
   },
   {
     "id": "tRRr9gRx9nXLvmVTE1lK",
@@ -1445,7 +1445,7 @@
     "cardImage": "/media/brvzrihgoref6tfv6mnj.webp",
     "coverImage": "/media/h8fhktovoej5lclowx3y.webp",
     "icon": "/media/zyjhoz4dlwquf3uwz8ip.webp",
-    "downloadCount": 2761
+    "downloadCount": 2763
   },
   {
     "id": "GCpsTTv5MGjCpMw00zKD",
@@ -1481,7 +1481,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11643
+    "downloadCount": 11669
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -1517,7 +1517,7 @@
     "cardImage": "/media/iwz7hsfd0zv7s7vssunv.webp",
     "coverImage": "/media/zra7ijufic8wwr4tygk8.webp",
     "icon": "/media/mnd94osicpzhy4gxnzot.webp",
-    "downloadCount": 821
+    "downloadCount": 822
   },
   {
     "id": "1Ki48bfEqATM0hoFBeWI",
@@ -1553,7 +1553,7 @@
     "cardImage": "/media/qjvdewwznfwgl4fn42yo.webp",
     "coverImage": "/media/v2zzn2nla9ffsvcvrv94.webp",
     "icon": "/media/gvwdkmex2yfmpss0ncyt.webp",
-    "downloadCount": 347
+    "downloadCount": 348
   },
   {
     "id": "dNVow4cY9rOo8T1Mdzij",
@@ -1627,7 +1627,7 @@
     "cardImage": "/media/grpisduxymc8uh6v0du3.webp",
     "coverImage": "/media/ykwg236spu42u5dwcyyk.webp",
     "icon": "/media/ni6lexka3ne0mdma0fv4.webp",
-    "downloadCount": 934
+    "downloadCount": 937
   },
   {
     "id": "v0iLnYnxGTNhALMb1kvY",
@@ -1700,7 +1700,7 @@
       "/media/wvxjwtncdiywc1fxtje0.webp",
       "/media/g4guywww2nqcamq9pvcx.webp"
     ],
-    "downloadCount": 1119
+    "downloadCount": 1126
   },
   {
     "id": "YPa6yiIhGAFoT73KzVKF",
@@ -1740,7 +1740,7 @@
       "/media/toszxg5ldkyqvsw0cjmp.webp",
       "/media/odduittm0fvvfbwua8uv.webp"
     ],
-    "downloadCount": 5380
+    "downloadCount": 5384
   },
   {
     "id": "nTbxEaazWzjtdOrXTtL5",
@@ -1815,7 +1815,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18687
+    "downloadCount": 18735
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
@@ -1854,7 +1854,7 @@
       "/media/fe57u31rneq3dejla0lj.webp",
       "/media/sjhws6cnxwothjqh7jvn.webp"
     ],
-    "downloadCount": 469
+    "downloadCount": 470
   },
   {
     "id": "uAsn0rDV1GPJGElQMOeD",
@@ -1889,7 +1889,7 @@
     "ratingCount": 5,
     "coverImage": "/media/hdf3fvkbz9qm99tqfxtw.webp",
     "icon": "/media/gvp5qbqqzbknoav425yb.webp",
-    "downloadCount": 925
+    "downloadCount": 930
   },
   {
     "id": "9hGOLHCGUVwBzlfoqfIp",
@@ -1961,6 +1961,6 @@
     "screenshots": [
       "/media/rxf66jem143xqull2tyy.webp"
     ],
-    "downloadCount": 1425
+    "downloadCount": 1426
   }
 ]
