@@ -28,7 +28,7 @@
     "genre": "3D Pursuit Racing",
     "developer": "Apex Velocity Studios",
     "updatedAt": "2026-11-28T11:20:30.549Z",
-    "downloadCount": 863
+    "downloadCount": 868
   },
   {
     "id": "tactical-infiltrator-3d",
@@ -59,7 +59,7 @@
     "genre": "Tactical FPS 3D",
     "developer": "Covert Stealth Studios",
     "updatedAt": "2026-11-28T11:11:57.374Z",
-    "downloadCount": 635
+    "downloadCount": 639
   },
   {
     "id": "midnight-neon-underground-3d",
@@ -90,7 +90,45 @@
     "updatedAt": "2026-11-27T17:59:47.763Z",
     "rating": 4.804651162790697,
     "ratingCount": 43,
-    "downloadCount": 703
+    "downloadCount": 707
+  },
+  {
+    "id": "fmuNyDOxgIIuRUxwnu2g",
+    "title": "Ghost of Modi – Mann Ki Raat",
+    "description": "Play Ghost of Modi – Mann Ki Raat online free in your browser! Step into a haunted, fictional Sansad Bhawan as reporter Arnoob, armed only with a mic and a torch, and try to survive until morning.\n\nExplore dark parliament corridors, brew chai, unlock routes, hide inside cupboards, and use your camera flash to freeze dangers as you find a way out alive on desktop or mobile.\n\n## Game Features\n- First-person 3D horror comedy escape inside a fictional Parliament map\n- Multiple objectives including Chai Pe Charcha, Digital India, and VIP Inauguration\n- Desktop keyboard + mouse look and mobile landscape touch controls\n- Play instantly in your web browser with zero downloads\n\n## How to Play\n- Desktop: Move with WASD, Shift to sprint, E to interact, F to flash, T for torch, and H to hide\n- Mobile: Play in landscape mode using the on-screen joystick, swipe to look, and tap Use / Flash / Hide\n\n## Disclaimer\nFictional satire & parody horror-comedy game independently created by shivmbuilds for entertainment only. Not affiliated with or endorsed by any real person, political party, or government body. Contains sudden scares and camera flashes.",
+    "genre": "Horror",
+    "developer": "shivmbuilds",
+    "releaseDate": "2026",
+    "platform": "Web",
+    "downloadLinkPC": "",
+    "downloadLinkAndroid": "",
+    "webPlayUrl": "https://ghostofmodi.com/",
+    "webPlayUrlAlternate": "https://ghostofmodi.com/",
+    "openInNewTab": false,
+    "coverImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797512539/covers/ixk7lxzc0henjdchui8d.png",
+    "cardImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797512540/cards/yxrwo89xlkpxzhiu8gg8.png",
+    "icon": "",
+    "gameplayVideo": "",
+    "screenshots": [],
+    "systemRequirements": {
+      "os": "Windows 10",
+      "processor": "",
+      "memory": "",
+      "graphics": "",
+      "storage": ""
+    },
+    "systemRequirementsAndroid": {
+      "os": "",
+      "processor": "",
+      "memory": "",
+      "storage": ""
+    },
+    "downloadLink": "",
+    "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
+    "createdAt": "2026-12-17T13:02:21.436Z",
+    "rating": 5,
+    "ratingCount": 1,
+    "downloadCount": 1
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -128,7 +166,7 @@
     "createdAt": "2026-12-17T10:02:39.035Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1
+    "downloadCount": 33
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -166,7 +204,7 @@
     "createdAt": "2026-12-17T07:44:26.515Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 22
+    "downloadCount": 46
   },
   {
     "id": "UOMftvLObo1GuTDiMfHo",
@@ -203,7 +241,7 @@
     "createdAt": "2026-12-16T09:17:14.563Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1195
+    "downloadCount": 1333
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -240,7 +278,7 @@
     "createdAt": "2026-12-15T12:12:30.319Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 4123
+    "downloadCount": 4385
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -279,7 +317,7 @@
     "developer": "EarthToJake (Swingverse)",
     "title": "Swingverse (2.5D City Swing)",
     "updatedAt": "2026-12-17T04:43:24.002Z",
-    "downloadCount": 1121
+    "downloadCount": 1145
   },
   {
     "id": "browser-gp-3d",
@@ -310,7 +348,7 @@
     "updatedAt": "2026-12-12T16:57:01.493Z",
     "rating": 4.900719424460432,
     "ratingCount": 139,
-    "downloadCount": 31916
+    "downloadCount": 31927
   },
   {
     "id": "venge-io",
@@ -440,7 +478,7 @@
     "createdAt": "2026-12-11T12:02:28.155Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 935
+    "downloadCount": 948
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -595,7 +633,7 @@
     "developer": "Mindblown AI",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 49314
+    "downloadCount": 49315
   },
   {
     "id": "storm-race-3d",
@@ -657,7 +695,7 @@
     "developer": "Slow Roads",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 95446
+    "downloadCount": 95448
   },
   {
     "id": "shopify-skate-3d",
@@ -719,7 +757,7 @@
     "developer": "RallyRun.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 54236
+    "downloadCount": 54237
   },
   {
     "id": "outpost-horizon-3d",
@@ -750,7 +788,7 @@
     "developer": "Outpost Horizon",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 44153
+    "downloadCount": 44155
   },
   {
     "id": "grandprem-io",
@@ -781,7 +819,7 @@
     "developer": "GrandPrem.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 68429
+    "downloadCount": 68430
   },
   {
     "id": "dirtbound-3d",
@@ -880,7 +918,7 @@
     "createdAt": "2026-12-07T05:32:07.980Z",
     "rating": 4,
     "ratingCount": 1,
-    "downloadCount": 1201
+    "downloadCount": 1210
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -919,7 +957,7 @@
     "createdAt": "2026-12-04T11:40:34.318Z",
     "rating": 3,
     "ratingCount": 2,
-    "downloadCount": 3433
+    "downloadCount": 3455
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -956,7 +994,7 @@
     "createdAt": "2026-12-01T10:02:22.566Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1290
+    "downloadCount": 1298
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -993,7 +1031,7 @@
     "createdAt": "2026-12-01T09:12:01.870Z",
     "rating": 0,
     "ratingCount": 0,
-    "downloadCount": 1317
+    "downloadCount": 1325
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1063,7 +1101,7 @@
     "gameplayVideo": "https://www.instagram.com/reel/DgXZ1MUhuzH/?utm_source=ig_web_copy_link",
     "updatedAt": "2026-12-01T02:26:30.693Z",
     "ratingCount": 2,
-    "downloadCount": 532
+    "downloadCount": 534
   },
   {
     "id": "urban-syndicate-3d",
@@ -1094,7 +1132,7 @@
     "genre": "Open World Multiplayer 3D",
     "developer": "Syndicate Interactive",
     "updatedAt": "2026-11-30T04:50:08.760Z",
-    "downloadCount": 1013
+    "downloadCount": 1015
   },
   {
     "id": "gpfgei86yVVsKgMMQ8z2",
@@ -1132,7 +1170,7 @@
     "updatedAt": "2026-11-29T12:22:39.547Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 696
+    "downloadCount": 704
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -1170,7 +1208,7 @@
     "webPlayUrl": "https://www.sankibytes.com/games/hit-machar/",
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
-    "downloadCount": 33308
+    "downloadCount": 33451
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1201,7 +1239,7 @@
     "ratingCount": 169,
     "hiddenFromHome": true,
     "updatedAt": "2026-11-27T17:35:00.319Z",
-    "downloadCount": 793
+    "downloadCount": 798
   },
   {
     "id": "CyMWSp2jGoOqqDiCTXL6",
@@ -1238,7 +1276,7 @@
     "ratingCount": 2,
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
-    "downloadCount": 1831
+    "downloadCount": 1835
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1276,7 +1314,7 @@
     "ratingCount": 1,
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
-    "downloadCount": 236
+    "downloadCount": 240
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -1356,7 +1394,7 @@
       "/media/zzc2zdyiq28ryqocr9yl.webp",
       "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
-    "downloadCount": 1766
+    "downloadCount": 1769
   },
   {
     "id": "BjFDTUCHIOppFD87xcqb",
@@ -1441,7 +1479,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 6559
+    "downloadCount": 6582
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -1632,7 +1670,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11720
+    "downloadCount": 11727
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -1966,7 +2004,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18813
+    "downloadCount": 18823
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
