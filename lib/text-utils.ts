@@ -37,3 +37,11 @@ export function getCleanGameSummary(raw: string | undefined, maxLen = 220): stri
     const lastSpace = sliced.lastIndexOf(' ');
     return `${(lastSpace > 40 ? sliced.slice(0, lastSpace) : sliced).trim()}...`;
 }
+
+/**
+ * Strips trailing "| AvatarPlay" / "| Avatar Play" site suffix for clean UI card titles.
+ */
+export function getCleanGameTitle(rawTitle: string | undefined): string {
+    if (!rawTitle) return '';
+    return rawTitle.replace(/\s*\|\s*Avatar\s*Play\s*$/i, '').trim();
+}

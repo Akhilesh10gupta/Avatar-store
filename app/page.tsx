@@ -57,11 +57,20 @@ export default async function Home() {
   const visiblePopular = toCatalogCardGames(popularGames);
   const displayPopular = visiblePopular.length > 0 ? visiblePopular : displayGames;
 
+  // Exclude the 6 Hero spotlight games from FeaturedGames so fresh other games surface right below Hero
+  const heroLatest = displayGames.slice(0, 3);
+  const heroPopular = displayPopular
+    .filter((g) => !heroLatest.some((l) => l.id === g.id))
+    .slice(0, 3);
+  const heroGameIds = new Set([...heroLatest, ...heroPopular].map((g) => g.id));
+  const nonHeroGames = displayGames.filter((g) => !heroGameIds.has(g.id));
+  const featuredGames = nonHeroGames.length >= 4 ? nonHeroGames : displayGames;
+
   return (
     <div className="flex flex-col gap-12 pb-16">
       {/* Semantic SEO Heading for search engines */}
       <h1 className="sr-only">Avatar Play - India's #1 Hub for Viral Meme Games & Desi APKs</h1>
-      <Hero latestGames={displayGames.slice(0, 3)} popularGames={displayPopular.slice(0, 6)} />
+      <Hero latestGames={heroLatest} popularGames={displayPopular.slice(0, 6)} />
 
       {/* Top Banner Ad */}
       <div className="container mx-auto px-4 max-w-5xl">
@@ -69,7 +78,7 @@ export default async function Home() {
       </div>
 
       {/* Featured Games Section */}
-      <FeaturedGames games={displayGames} />
+      <FeaturedGames games={featuredGames} />
 
       {/* Top Rated Games Section */}
       <TopRatedGames games={displayPopular} />

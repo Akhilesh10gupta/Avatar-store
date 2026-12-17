@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Monitor, Cpu, HardDrive, MemoryStick, Image as ImageIcon, ArrowLeft, Smartphone, Download, Wrench, ShieldCheck, ShieldAlert, Globe, Play, Gamepad2, ExternalLink, Layers, FileText } from "lucide-react";
 import WebGamePlayer from "@/components/WebGamePlayer";
 import GameDescription, { getCleanGameSummary } from "@/components/GameDescription";
+import MoreGamesStrip from "@/components/MoreGamesStrip";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -297,6 +298,9 @@ export default async function GameDetails({ params }: { params: Promise<{ id: st
                     <WebGamePlayer game={game} />
                 </section>
             )}
+
+            {/* Quick Play Next / More Games Strip (immediately visible below player/header on mobile) */}
+            <MoreGamesStrip currentGameId={game.id!} currentGenre={game.genre} />
 
             {/* Screenshots */}
             {game.screenshots && game.screenshots.length > 0 && (

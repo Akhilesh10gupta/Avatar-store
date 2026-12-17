@@ -2,6 +2,7 @@ import { getGameByIdAdmin } from "@/lib/firestore-admin";
 import WebGamePlayer from "@/components/WebGamePlayer";
 import AdsterraBanner from "@/components/AdsterraBanner";
 import GameDescription from "@/components/GameDescription";
+import MoreGamesStrip from "@/components/MoreGamesStrip";
 import { ArrowLeft, Gamepad2, Info, Share2 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -103,6 +104,9 @@ export default async function PlayGamePage({ params }: { params: Promise<{ id: s
             <div className="pt-2">
                 <AdsterraBanner />
             </div>
+
+            {/* Quick Play Next / More Games Strip */}
+            <MoreGamesStrip currentGameId={game.id!} currentGenre={game.genre} />
 
             {/* Game Description & Info */}
             <div className="bg-card rounded-2xl p-6 border border-border/50 space-y-4">
