@@ -28,7 +28,7 @@
     "genre": "3D Pursuit Racing",
     "developer": "Apex Velocity Studios",
     "updatedAt": "2026-11-28T11:20:30.549Z",
-    "downloadCount": 871
+    "downloadCount": 872
   },
   {
     "id": "tactical-infiltrator-3d",
@@ -90,7 +90,7 @@
     "updatedAt": "2026-11-27T17:59:47.763Z",
     "rating": 4.804651162790697,
     "ratingCount": 43,
-    "downloadCount": 709
+    "downloadCount": 711
   },
   {
     "id": "fmuNyDOxgIIuRUxwnu2g",
@@ -102,7 +102,6 @@
     "platform": "Web",
     "downloadLinkPC": "",
     "downloadLinkAndroid": "",
-    "webPlayUrl": "https://ghostofmodi.com/",
     "webPlayUrlAlternate": "https://ghostofmodi.com/",
     "openInNewTab": false,
     "coverImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797512539/covers/ixk7lxzc0henjdchui8d.png",
@@ -128,7 +127,9 @@
     "createdAt": "2026-12-17T13:02:21.436Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 96
+    "downloadCount": 136,
+    "webPlayUrl": "https://mankiraat.com/",
+    "updatedAt": "2026-12-17T16:14:59.230Z"
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -166,7 +167,7 @@
     "createdAt": "2026-12-17T10:02:39.035Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 83
+    "downloadCount": 104
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -239,11 +240,11 @@
     "createdAt": "2026-12-16T09:17:14.563Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1344,
     "cardImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797521761/cards/ryhg03msgffgghpgklih.png",
     "coverImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797521759/covers/aovuscvqa4zcpovqhgld.png",
     "openInNewTab": false,
-    "updatedAt": "2026-12-17T15:36:02.635Z"
+    "updatedAt": "2026-12-17T15:36:02.635Z",
+    "downloadCount": 1357
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -319,7 +320,7 @@
     "developer": "EarthToJake (Swingverse)",
     "title": "Swingverse (2.5D City Swing)",
     "updatedAt": "2026-12-17T04:43:24.002Z",
-    "downloadCount": 1157
+    "downloadCount": 1159
   },
   {
     "id": "browser-gp-3d",
@@ -350,7 +351,7 @@
     "updatedAt": "2026-12-12T16:57:01.493Z",
     "rating": 4.900719424460432,
     "ratingCount": 139,
-    "downloadCount": 31933
+    "downloadCount": 31936
   },
   {
     "id": "venge-io",
@@ -480,7 +481,7 @@
     "createdAt": "2026-12-11T12:02:28.155Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 957
+    "downloadCount": 958
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -959,7 +960,7 @@
     "createdAt": "2026-12-04T11:40:34.318Z",
     "rating": 3,
     "ratingCount": 2,
-    "downloadCount": 3463
+    "downloadCount": 3464
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1134,7 +1135,7 @@
     "genre": "Open World Multiplayer 3D",
     "developer": "Syndicate Interactive",
     "updatedAt": "2026-11-30T04:50:08.760Z",
-    "downloadCount": 1022
+    "downloadCount": 1024
   },
   {
     "id": "gpfgei86yVVsKgMMQ8z2",
@@ -1172,7 +1173,7 @@
     "updatedAt": "2026-11-29T12:22:39.547Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 712
+    "downloadCount": 713
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -1241,7 +1242,7 @@
     "ratingCount": 169,
     "hiddenFromHome": true,
     "updatedAt": "2026-11-27T17:35:00.319Z",
-    "downloadCount": 798
+    "downloadCount": 799
   },
   {
     "id": "CyMWSp2jGoOqqDiCTXL6",
@@ -1278,7 +1279,7 @@
     "ratingCount": 2,
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
-    "downloadCount": 1840
+    "downloadCount": 1842
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1396,7 +1397,7 @@
       "/media/zzc2zdyiq28ryqocr9yl.webp",
       "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
-    "downloadCount": 1773
+    "downloadCount": 1774
   },
   {
     "id": "BjFDTUCHIOppFD87xcqb",
@@ -1481,7 +1482,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 6588
+    "downloadCount": 6592
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
