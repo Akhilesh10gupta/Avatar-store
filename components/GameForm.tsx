@@ -8,7 +8,7 @@ import { fetchItchGameMetadata } from '@/app/actions/importItchAction';
 import { uploadFile, uploadMultipleFiles } from '@/lib/storage';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { Loader2, Upload, X, Image as ImageIcon, Monitor, Smartphone, Layers, Sparkles, Globe, Play } from 'lucide-react';
+import { Loader2, Upload, X, Image as ImageIcon, Monitor, Smartphone, Layers, Sparkles, Globe, Play, ExternalLink } from 'lucide-react';
 import Image from 'next/image';
 
 interface GameFormProps {
@@ -29,6 +29,7 @@ export default function GameForm({ initialData }: GameFormProps) {
         downloadLinkAndroid: initialData?.downloadLinkAndroid || '',
         webPlayUrl: initialData?.webPlayUrl || '',
         webPlayUrlAlternate: initialData?.webPlayUrlAlternate || '',
+        openInNewTab: Boolean(initialData?.openInNewTab),
         coverImage: initialData?.coverImage || '',
         cardImage: initialData?.cardImage || '',
         icon: initialData?.icon || '',
@@ -201,6 +202,7 @@ export default function GameForm({ initialData }: GameFormProps) {
                 icon: iconUrl || '',
                 gameplayVideo: gameplayVideoUrl || '',
                 screenshots: screenshotUrls,
+                openInNewTab: Boolean(formData.openInNewTab),
                 // Ensure legacy field is filled if needed, or rely on new fields
                 downloadLink: formData.downloadLinkPC || formData.downloadLinkAndroid || '',
                 userId: user.uid, // Save owner ID
@@ -467,6 +469,26 @@ export default function GameForm({ initialData }: GameFormProps) {
                                     <p className="text-xs text-muted-foreground">
                                         If primary link refused to connect or is blocked in iframe, users can switch to this alternate link or play via Server 2.
                                     </p>
+                                </div>
+
+                                <div className="pt-2 border-t border-border/30">
+                                    <label className="flex items-start gap-3 rounded-lg border border-amber-500/25 bg-amber-500/5 p-3 cursor-pointer hover:bg-amber-500/10 transition-colors">
+                                        <input
+                                            type="checkbox"
+                                            checked={Boolean(formData.openInNewTab)}
+                                            onChange={(e) => setFormData((prev) => ({ ...prev, openInNewTab: e.target.checked }))}
+                                            className="mt-0.5 h-4 w-4 rounded border-white/20 accent-amber-500 cursor-pointer shrink-0"
+                                        />
+                                        <div className="space-y-0.5">
+                                            <span className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+                                                <ExternalLink className="w-3.5 h-3.5 text-amber-400" />
+                                                Open directly in New Tab (instead of iframe embed)
+                                            </span>
+                                            <p className="text-xs text-muted-foreground">
+                                                Tick only when the game site blocks iframe embeds (e.g. X-Frame-Options / frame-ancestors). Leave unchecked for normal embedded play.
+                                            </p>
+                                        </div>
+                                    </label>
                                 </div>
                             </>
                         )}
