@@ -1,6 +1,7 @@
 import { getGameByIdAdmin } from "@/lib/firestore-admin";
 import WebGamePlayer from "@/components/WebGamePlayer";
 import AdsterraBanner from "@/components/AdsterraBanner";
+import GameDescription from "@/components/GameDescription";
 import { ArrowLeft, Gamepad2, Info, Share2 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -104,11 +105,9 @@ export default async function PlayGamePage({ params }: { params: Promise<{ id: s
             </div>
 
             {/* Game Description & Info */}
-            <div className="bg-card rounded-2xl p-6 border border-border/50 space-y-3">
+            <div className="bg-card rounded-2xl p-6 border border-border/50 space-y-4">
                 <h2 className="text-lg font-bold">About {game.title}</h2>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                    {game.description}
-                </p>
+                <GameDescription text={game.description} compact />
             </div>
         </div>
     );

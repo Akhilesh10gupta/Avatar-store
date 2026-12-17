@@ -5,8 +5,9 @@ import DownloadButton from "@/components/DownloadButton";
 import PlayOnlineButton from "@/components/PlayOnlineButton";
 import AdsterraNative from "@/components/AdsterraNative";
 import { Button } from "@/components/ui/Button";
-import { Monitor, Cpu, HardDrive, MemoryStick, Image as ImageIcon, ArrowLeft, Smartphone, Download, Wrench, ShieldCheck, ShieldAlert, Globe, Play, Gamepad2, ExternalLink, Layers } from "lucide-react";
+import { Monitor, Cpu, HardDrive, MemoryStick, Image as ImageIcon, ArrowLeft, Smartphone, Download, Wrench, ShieldCheck, ShieldAlert, Globe, Play, Gamepad2, ExternalLink, Layers, FileText } from "lucide-react";
 import WebGamePlayer from "@/components/WebGamePlayer";
+import GameDescription, { getCleanGameSummary } from "@/components/GameDescription";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -39,9 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         notFound();
     }
 
-    const shortDesc = game.description
-        ? (game.description.length > 120 ? `${game.description.slice(0, 120)}...` : game.description)
-        : '';
+    const shortDesc = getCleanGameSummary(game.description, 155);
 
     // Smart High-CTR Platform-Specific SEO Titles & Descriptions
     let title: string;
@@ -157,6 +156,11 @@ export default async function GameDetails({ params }: { params: Promise<{ id: st
         }
     };
 
+    const isLongDescription = Boolean(
+        game.description &&
+        (game.description.length > 340 || /(?:^|\n)#{1,3}\s/m.test(game.description) || game.description.includes('\n\n'))
+    );
+
     return (
         <div className="space-y-8 animate-in fade-in duration-500">
             {/* Back Button */}
@@ -220,9 +224,21 @@ export default async function GameDetails({ params }: { params: Promise<{ id: st
                                 {(game.downloadCount || 0).toLocaleString()} {game.platform === 'Web' ? 'Plays' : 'Downloads'}
                             </span>
                         </div>
-                        <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
-                            {game.description}
-                        </p>
+                        {isLongDescription ? (
+                            <div className="space-y-2 max-w-2xl">
+                                <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+                                    {getCleanGameSummary(game.description, 260)}
+                                </p>
+                                <a
+                                    href="#about-game"
+                                    className="inline-flex items-center text-xs sm:text-sm font-medium text-cyan-400 hover:underline"
+                                >
+                                    Read full features &amp; how to play ↓
+                                </a>
+                            </div>
+                        ) : (
+                            <GameDescription text={game.description} className="max-w-2xl" />
+                        )}
 
                         {/* Rating */}
                         <div className="pt-4">
@@ -367,6 +383,17 @@ export default async function GameDetails({ params }: { params: Promise<{ id: st
                     </section>
                 )
             }
+
+            {/* Full Formatted Game Description & Features (all existing & future Admin games) */}
+            {isLongDescription && (
+                <section id="about-game" className="bg-card rounded-2xl p-6 sm:p-8 border border-border/50 space-y-4">
+                    <h2 className="text-xl sm:text-2xl font-bold flex items-center gap-2 text-foreground">
+                        <FileText className="w-5 h-5 text-cyan-400" />
+                        About {game.title} &amp; How to Play
+                    </h2>
+                    <GameDescription text={game.description} />
+                </section>
+            )}
 
             {/* System Requirements */}
             {/* Web System Requirements */}
