@@ -28,7 +28,7 @@
     "genre": "3D Pursuit Racing",
     "developer": "Apex Velocity Studios",
     "updatedAt": "2026-11-28T11:20:30.549Z",
-    "downloadCount": 861
+    "downloadCount": 863
   },
   {
     "id": "tactical-infiltrator-3d",
@@ -59,7 +59,7 @@
     "genre": "Tactical FPS 3D",
     "developer": "Covert Stealth Studios",
     "updatedAt": "2026-11-28T11:11:57.374Z",
-    "downloadCount": 632
+    "downloadCount": 635
   },
   {
     "id": "midnight-neon-underground-3d",
@@ -126,9 +126,9 @@
     "downloadLink": "",
     "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
     "createdAt": "2026-12-17T07:44:26.515Z",
-    "downloadCount": 0,
     "rating": 5,
-    "ratingCount": 1
+    "ratingCount": 1,
+    "downloadCount": 17
   },
   {
     "id": "UOMftvLObo1GuTDiMfHo",
@@ -165,7 +165,7 @@
     "createdAt": "2026-12-16T09:17:14.563Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1144
+    "downloadCount": 1180
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -202,7 +202,7 @@
     "createdAt": "2026-12-15T12:12:30.319Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 4028
+    "downloadCount": 4076
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -241,7 +241,7 @@
     "developer": "EarthToJake (Swingverse)",
     "title": "Swingverse (2.5D City Swing)",
     "updatedAt": "2026-12-17T04:43:24.002Z",
-    "downloadCount": 1108
+    "downloadCount": 1116
   },
   {
     "id": "browser-gp-3d",
@@ -272,7 +272,7 @@
     "updatedAt": "2026-12-12T16:57:01.493Z",
     "rating": 4.900719424460432,
     "ratingCount": 139,
-    "downloadCount": 31907
+    "downloadCount": 31912
   },
   {
     "id": "venge-io",
@@ -402,7 +402,7 @@
     "createdAt": "2026-12-11T12:02:28.155Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 925
+    "downloadCount": 929
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -842,7 +842,7 @@
     "createdAt": "2026-12-07T05:32:07.980Z",
     "rating": 4,
     "ratingCount": 1,
-    "downloadCount": 1195
+    "downloadCount": 1200
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -881,7 +881,7 @@
     "createdAt": "2026-12-04T11:40:34.318Z",
     "rating": 3,
     "ratingCount": 2,
-    "downloadCount": 3422
+    "downloadCount": 3430
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -918,7 +918,7 @@
     "createdAt": "2026-12-01T10:02:22.566Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1285
+    "downloadCount": 1289
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -955,7 +955,7 @@
     "createdAt": "2026-12-01T09:12:01.870Z",
     "rating": 0,
     "ratingCount": 0,
-    "downloadCount": 1311
+    "downloadCount": 1316
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1056,7 +1056,7 @@
     "genre": "Open World Multiplayer 3D",
     "developer": "Syndicate Interactive",
     "updatedAt": "2026-11-30T04:50:08.760Z",
-    "downloadCount": 1008
+    "downloadCount": 1013
   },
   {
     "id": "gpfgei86yVVsKgMMQ8z2",
@@ -1132,7 +1132,7 @@
     "webPlayUrl": "https://www.sankibytes.com/games/hit-machar/",
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
-    "downloadCount": 33233
+    "downloadCount": 33281
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1200,7 +1200,7 @@
     "ratingCount": 2,
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
-    "downloadCount": 1828
+    "downloadCount": 1831
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1238,7 +1238,7 @@
     "ratingCount": 1,
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
-    "downloadCount": 235
+    "downloadCount": 236
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -1318,7 +1318,7 @@
       "/media/zzc2zdyiq28ryqocr9yl.webp",
       "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
-    "downloadCount": 1764
+    "downloadCount": 1765
   },
   {
     "id": "BjFDTUCHIOppFD87xcqb",
@@ -1402,7 +1402,7 @@
       "/media/h56oumlwqfz1eirkflnq.webp",
       "/media/ao0wuqux4kbj1mdul3qp.webp"
     ],
-    "downloadCount": 6549
+    "downloadCount": 6553
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -1480,7 +1480,7 @@
       "/media/hiqxrjssvrvwyukdowhb.webp",
       "/media/re3wbxnnimksldbj99p3.webp"
     ],
-    "downloadCount": 2903
+    "downloadCount": 2904
   },
   {
     "id": "tRRr9gRx9nXLvmVTE1lK",
@@ -1593,7 +1593,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11715
+    "downloadCount": 11719
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -1774,7 +1774,7 @@
     "updatedAt": "2026-07-16T05:26:43.112Z",
     "coverImage": "/media/blhzt5amoekqbcsjjane.webp",
     "icon": "/media/jwtxxiiuclbrbcq8kmk7.webp",
-    "downloadCount": 661
+    "downloadCount": 662
   },
   {
     "id": "4afYRLkLvG6DmmktCg3Q",
@@ -1812,7 +1812,7 @@
       "/media/wvxjwtncdiywc1fxtje0.webp",
       "/media/g4guywww2nqcamq9pvcx.webp"
     ],
-    "downloadCount": 1131
+    "downloadCount": 1132
   },
   {
     "id": "YPa6yiIhGAFoT73KzVKF",
@@ -1852,7 +1852,7 @@
       "/media/toszxg5ldkyqvsw0cjmp.webp",
       "/media/odduittm0fvvfbwua8uv.webp"
     ],
-    "downloadCount": 5392
+    "downloadCount": 5396
   },
   {
     "id": "nTbxEaazWzjtdOrXTtL5",
@@ -1927,7 +1927,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18803
+    "downloadCount": 18810
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
@@ -1966,7 +1966,7 @@
       "/media/fe57u31rneq3dejla0lj.webp",
       "/media/sjhws6cnxwothjqh7jvn.webp"
     ],
-    "downloadCount": 471
+    "downloadCount": 472
   },
   {
     "id": "uAsn0rDV1GPJGElQMOeD",
@@ -2073,6 +2073,6 @@
     "screenshots": [
       "/media/rxf66jem143xqull2tyy.webp"
     ],
-    "downloadCount": 1431
+    "downloadCount": 1434
   }
 ]

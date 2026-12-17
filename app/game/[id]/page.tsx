@@ -221,7 +221,7 @@ export default async function GameDetails({ params }: { params: Promise<{ id: st
 
                             <span className="flex items-center gap-1.5 text-emerald-400 font-semibold bg-emerald-400/10 px-3 py-1 rounded-full border border-emerald-400/20">
                                 {game.platform === 'Web' ? <Play className="w-3.5 h-3.5 fill-current" /> : <Download className="w-4 h-4" />}
-                                {(game.downloadCount || 0).toLocaleString()} {game.platform === 'Web' ? 'Plays' : 'Downloads'}
+                                {(game.downloadCount || 0).toLocaleString('en-US')} {game.platform === 'Web' ? 'Plays' : 'Downloads'}
                             </span>
                         </div>
                         {isLongDescription ? (

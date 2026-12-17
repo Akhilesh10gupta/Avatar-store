@@ -12,6 +12,23 @@ import { MessageSquare, UserCircle, Pencil, X, Check } from 'lucide-react';
 import Link from 'next/link';
 import GameLoader from './GameLoader';
 
+const REVIEW_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+
+/**
+ * Formats review timestamps deterministically (IST, UTC+5:30) without locale APIs
+ * so SSR HTML and Indian/global browser hydration always match bit-for-bit.
+ */
+function formatReviewDate(raw: string | undefined): string {
+    if (!raw) return '';
+    const parsed = new Date(raw);
+    if (Number.isNaN(parsed.getTime())) return '';
+    const ist = new Date(parsed.getTime() + (5 * 60 + 30) * 60 * 1000);
+    const day = ist.getUTCDate();
+    const month = REVIEW_MONTHS[ist.getUTCMonth()];
+    const year = ist.getUTCFullYear();
+    return `${day} ${month} ${year}`;
+}
+
 export default function ReviewSection({ gameId, initialReviews }: { gameId: string; initialReviews?: Review[] }) {
     const [user, setUser] = useState<User | null>(null);
     const [reviews, setReviews] = useState<Review[]>(initialReviews ?? []);
@@ -197,7 +214,7 @@ function ReviewItem({ review, currentUser, onUpdate }: { review: Review, current
                     <h4 className="font-semibold text-sm">{review.userName}</h4>
                     <div className="flex items-center gap-2">
                         <span className="text-xs text-muted-foreground">
-                            {new Date(review.createdAt).toLocaleDateString()}
+                            {formatReviewDate(review.createdAt)}
                             {review.updatedAt && " (edited)"}
                         </span>
                         {isOwner && !isEditing && (
