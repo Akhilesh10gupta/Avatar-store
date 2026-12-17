@@ -128,7 +128,7 @@
     "createdAt": "2026-12-17T07:44:26.515Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 17
+    "downloadCount": 18
   },
   {
     "id": "UOMftvLObo1GuTDiMfHo",
@@ -165,7 +165,7 @@
     "createdAt": "2026-12-16T09:17:14.563Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1180
+    "downloadCount": 1183
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -202,7 +202,7 @@
     "createdAt": "2026-12-15T12:12:30.319Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 4076
+    "downloadCount": 4086
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -881,7 +881,7 @@
     "createdAt": "2026-12-04T11:40:34.318Z",
     "rating": 3,
     "ratingCount": 2,
-    "downloadCount": 3430
+    "downloadCount": 3431
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1132,7 +1132,7 @@
     "webPlayUrl": "https://www.sankibytes.com/games/hit-machar/",
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
-    "downloadCount": 33281
+    "downloadCount": 33287
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1392,7 +1392,6 @@
     "title": "fightkaro",
     "rating": 5,
     "webPlayUrlAlternate": "https://fightkaro.com",
-    "updatedAt": "2026-11-06T04:01:47.224Z",
     "ratingCount": 2,
     "cardImage": "/media/xesrh5tlhuhta4ypcljy.webp",
     "coverImage": "/media/ueqosrgfkkyltjpqaqmo.webp",
@@ -1402,7 +1401,9 @@
       "/media/h56oumlwqfz1eirkflnq.webp",
       "/media/ao0wuqux4kbj1mdul3qp.webp"
     ],
-    "downloadCount": 6553
+    "openInNewTab": true,
+    "updatedAt": "2026-12-17T09:35:43.762Z",
+    "downloadCount": 6556
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -1927,7 +1928,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18810
+    "downloadCount": 18812
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
@@ -2001,7 +2002,7 @@
     "ratingCount": 5,
     "coverImage": "/media/hdf3fvkbz9qm99tqfxtw.webp",
     "icon": "/media/gvp5qbqqzbknoav425yb.webp",
-    "downloadCount": 935
+    "downloadCount": 936
   },
   {
     "id": "9hGOLHCGUVwBzlfoqfIp",
