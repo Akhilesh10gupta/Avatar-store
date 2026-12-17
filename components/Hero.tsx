@@ -143,8 +143,8 @@ const Hero = ({ latestGames = [], popularGames = [] }: HeroProps) => {
             </div>
 
             {/* Desktop Hero (Grid) */}
-            <section className="hidden md:grid grid-cols-1 lg:grid-cols-4 gap-6 h-[600px] w-full">
-                {/* Main Stage (3 cols) - Artwork-First */}
+            <section className="hidden md:grid grid-cols-1 lg:grid-cols-4 gap-6 h-[440px] lg:h-[500px] xl:h-[520px] w-full">
+                {/* Main Stage (3 cols) - Artwork-First 16:9 */}
                 <Link
                     href={`/game/${activeGame.id}`}
                     prefetch={false}
@@ -154,9 +154,9 @@ const Hero = ({ latestGames = [], popularGames = [] }: HeroProps) => {
                     {isDesktop && (
                         <div key={activeGame.id} className="absolute inset-0 animate-in fade-in duration-500">
                             <img
-                                src={getAICardImage(activeGame.coverImage, 1200, 800)}
+                                src={getAICardImage(activeGame.coverImage, 1280, 720)}
                                 alt={activeTitle}
-                                className="w-full h-full object-cover object-top"
+                                className="w-full h-full object-cover object-center"
                                 decoding="async"
                             />
                             <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none" />
@@ -181,15 +181,15 @@ const Hero = ({ latestGames = [], popularGames = [] }: HeroProps) => {
                 </Link>
 
                 {/* Right List (1 col) */}
-                <div className="hidden lg:flex flex-col gap-2 h-full overflow-y-auto pr-2 custom-scrollbar">
+                <div className="hidden lg:flex flex-col justify-between gap-1.5 h-full overflow-hidden py-0.5">
                     {heroGames.map((game, index) => (
                         <button
                             key={game.id}
                             onClick={() => setCurrentIndex(index)}
                             className={cn(
-                                'relative flex items-center gap-4 p-3 rounded-xl transition-all duration-300 text-left group w-full overflow-hidden',
+                                'relative flex items-center gap-3.5 px-3 py-2 rounded-xl transition-all duration-300 text-left group w-full overflow-hidden flex-1 min-h-0',
                                 currentIndex === index
-                                    ? 'scale-[1.02] shadow-lg'
+                                    ? 'bg-secondary/35 ring-1 ring-white/10 shadow-lg'
                                     : 'hover:bg-secondary/50 hover:pl-4 opacity-70 hover:opacity-100'
                             )}
                         >
@@ -197,7 +197,7 @@ const Hero = ({ latestGames = [], popularGames = [] }: HeroProps) => {
                                 <div key={`bar-${currentIndex}`} className="absolute inset-0 bg-secondary/80 z-0 animate-hero-progress" />
                             )}
 
-                            <div className="relative w-12 h-16 rounded-lg overflow-hidden shrink-0 shadow-sm border border-white/5 z-10 bg-neutral-900">
+                            <div className="relative w-11 h-14 rounded-lg overflow-hidden shrink-0 shadow-sm border border-white/5 z-10 bg-neutral-900">
                                 {isDesktop && (
                                     <Image
                                         src={
