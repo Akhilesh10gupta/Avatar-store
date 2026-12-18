@@ -92,7 +92,7 @@ export default async function Home() {
               <span>Free Browser Games • Zero Download</span>
             </div>
             <h2 className="text-base sm:text-lg font-bold text-white">
-              Play 23+ Free Online 3D Racing, Drift &amp; Action Games
+              Play 26+ Free Online 3D Racing, Drift &amp; Action Games
             </h2>
             <p className="text-xs sm:text-sm text-slate-400">
               Jump straight into instant WebGL circuit racers, multiplayer arenas, and open-world drives right in your browser.

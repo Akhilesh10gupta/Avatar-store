@@ -28,7 +28,7 @@
     "genre": "3D Pursuit Racing",
     "developer": "Apex Velocity Studios",
     "updatedAt": "2026-11-28T11:20:30.549Z",
-    "downloadCount": 872
+    "downloadCount": 883
   },
   {
     "id": "tactical-infiltrator-3d",
@@ -59,7 +59,7 @@
     "genre": "Tactical FPS 3D",
     "developer": "Covert Stealth Studios",
     "updatedAt": "2026-11-28T11:11:57.374Z",
-    "downloadCount": 644
+    "downloadCount": 664
   },
   {
     "id": "midnight-neon-underground-3d",
@@ -90,7 +90,100 @@
     "updatedAt": "2026-11-27T17:59:47.763Z",
     "rating": 4.804651162790697,
     "ratingCount": 43,
-    "downloadCount": 711
+    "downloadCount": 723
+  },
+  {
+    "id": "summit-rumble-3d",
+    "cardImage": "/games/summit-rumble-card.webp",
+    "webPlayUrl": "https://gameslop.live/play/summit-rumble/",
+    "releaseDate": "2026-12",
+    "icon": "/games/summit-rumble-card.webp",
+    "rating": 4.8,
+    "description": "Play Summit Rumble online free in your browser! Step onto a freezing mountain summit arena, pick your fighter, swap rivals at will, and throw fast-paced arcade combos to knock opponents off the peak.\n\nEnjoy crisp 60fps browser combat with instant round restarts, keyboard fighter controls, and mobile landscape play without downloading any files.\n\n## Game Features\n- Fast 1v1 arcade martial-arts battles atop a snowy mountain summit stage\n- Multiple selectable fighters and instant opponent switching right from the arena\n- Responsive combo strikes, dodges, and crisp arcade sound effects\n- Launches instantly in a full-screen browser tab on desktop and mobile\n\n## How to Play\n- Use Left and Right arrows to pick your fighter, press Tab to switch opponents, and press Enter to fight\n- Press H in-game anytime to view full combo and movement controls",
+    "hiddenFromHome": true,
+    "ratingCount": 52,
+    "title": "Summit Rumble – Play Free Arcade Mountain Fighter Online",
+    "platform": "Web",
+    "screenshots": [
+      "/games/summit-rumble-card.webp"
+    ],
+    "createdAt": "2026-12-18T16:38:25.407Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Instant Browser Play)",
+      "processor": "WebGL 2.0 Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/summit-rumble-card.webp",
+    "genre": "Arcade Fighting Action",
+    "developer": "witty-crane-45",
+    "downloadCount": 11800,
+    "openInNewTab": true,
+    "updatedAt": "2026-12-18T16:38:25.407Z"
+  },
+  {
+    "id": "shadow-tide-3d",
+    "cardImage": "/games/shadow-tide-card.webp",
+    "webPlayUrl": "https://max7.dev/tide",
+    "releaseDate": "2026-12",
+    "icon": "/games/shadow-tide-card.webp",
+    "rating": 4.8,
+    "description": "Play Shadow Tide: Cala Verde online free in your browser! Dive into dark moonlit waters with three lives and swim as far as you can through narrow sea caves and a storm-battered coastal shipyard.\n\nMaster ocean currents, conserve stamina, avoid jagged rocks and hazards, and challenge friends on the exact same sea route with zero downloads or installations required.\n\n## Game Features\n- Atmospheric 3D survival ocean swimming through coastal sea caves and a storm-lashed shipyard\n- Three-life survival challenge with distance tracking and shareable route seeds\n- Crisp water lighting, responsive keyboard & mobile touch swimming controls\n- Play free in a full-screen dedicated browser tab with zero installs\n\n## How to Play\n- Steer through glowing sea caves and crumbling pier pilings while avoiding rocks\n- Conserve your three lives and push deeper into the storm to set a high-distance record",
+    "hiddenFromHome": true,
+    "ratingCount": 64,
+    "title": "Shadow Tide: Cala Verde – Play Free Survival Ocean Game Online",
+    "platform": "Web",
+    "screenshots": [
+      "/games/shadow-tide-card.webp"
+    ],
+    "createdAt": "2026-12-18T16:38:25.407Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Instant Browser Play)",
+      "processor": "WebGL 2.0 Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/shadow-tide-card.webp",
+    "genre": "3D Survival Ocean Adventure",
+    "developer": "Max7 Indie Studio",
+    "downloadCount": 14200,
+    "openInNewTab": true,
+    "updatedAt": "2026-12-18T16:38:25.407Z"
+  },
+  {
+    "id": "bicycle-kicks-3d",
+    "cardImage": "/games/bicycle-kicks-card.webp",
+    "webPlayUrl": "https://bicycle-kicks-e179jl.uat.rive.to/",
+    "releaseDate": "2026-12",
+    "icon": "/games/bicycle-kicks-card.webp",
+    "rating": 4.8,
+    "description": "Play Bicycle Kicks online free in your browser! Time the incoming cross perfectly, launch mid-air, and smash breathtaking overhead bicycle-kick volleys past the keeper inside a packed floodlit stadium.\n\nBuilt with fluid interactive Rive animation physics for instant arcade reflexes across both desktop mice and mobile touchscreens with zero downloads.\n\n## Game Features\n- Interactive overhead bicycle-kick football arcade timing gameplay\n- Smooth vector-physics animations and explosive goal-strike feedback\n- Instant pick-up-and-play controls for both PC mouse/keyboard and mobile touch\n- Free browser sports action with zero APK or installer downloads\n\n## How to Play\n- Watch the lofted cross and click or tap at the exact peak moment to execute a clean overhead bicycle kick\n- Chain consecutive top-corner strikes to build unstoppable stadium combos",
+    "hiddenFromHome": true,
+    "ratingCount": 71,
+    "title": "Bicycle Kicks – Play Free Overhead Football Arcade Game Online",
+    "platform": "Web",
+    "screenshots": [
+      "/games/bicycle-kicks-card.webp"
+    ],
+    "createdAt": "2026-12-18T16:38:25.407Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Instant Browser Play)",
+      "processor": "WebGL 2.0 Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/bicycle-kicks-card.webp",
+    "genre": "3D Arcade Football Sports",
+    "developer": "Rive Arcade",
+    "downloadCount": 16500,
+    "openInNewTab": true,
+    "updatedAt": "2026-12-18T16:38:25.407Z"
   },
   {
     "id": "fmuNyDOxgIIuRUxwnu2g",
@@ -102,7 +195,6 @@
     "platform": "Web",
     "downloadLinkPC": "",
     "downloadLinkAndroid": "",
-    "webPlayUrlAlternate": "https://ghostofmodi.com/",
     "openInNewTab": false,
     "coverImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797512539/covers/ixk7lxzc0henjdchui8d.png",
     "cardImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797512540/cards/yxrwo89xlkpxzhiu8gg8.png",
@@ -128,8 +220,9 @@
     "rating": 5,
     "ratingCount": 1,
     "webPlayUrl": "https://mankiraat.com/",
-    "updatedAt": "2026-12-17T16:14:59.230Z",
-    "downloadCount": 174
+    "webPlayUrlAlternate": "",
+    "updatedAt": "2026-12-17T17:37:48.151Z",
+    "downloadCount": 2852
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -167,7 +260,7 @@
     "createdAt": "2026-12-17T10:02:39.035Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 107
+    "downloadCount": 518
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -205,7 +298,7 @@
     "createdAt": "2026-12-17T07:44:26.515Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 55
+    "downloadCount": 88
   },
   {
     "id": "UOMftvLObo1GuTDiMfHo",
@@ -244,7 +337,7 @@
     "coverImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797521759/covers/aovuscvqa4zcpovqhgld.png",
     "openInNewTab": false,
     "updatedAt": "2026-12-17T15:36:02.635Z",
-    "downloadCount": 1357
+    "downloadCount": 1562
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -281,7 +374,7 @@
     "createdAt": "2026-12-15T12:12:30.319Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 4424
+    "downloadCount": 5021
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -320,7 +413,7 @@
     "developer": "EarthToJake (Swingverse)",
     "title": "Swingverse (2.5D City Swing)",
     "updatedAt": "2026-12-17T04:43:24.002Z",
-    "downloadCount": 1160
+    "downloadCount": 1285
   },
   {
     "id": "browser-gp-3d",
@@ -351,7 +444,7 @@
     "updatedAt": "2026-12-12T16:57:01.493Z",
     "rating": 4.900719424460432,
     "ratingCount": 139,
-    "downloadCount": 31937
+    "downloadCount": 31982
   },
   {
     "id": "venge-io",
@@ -382,7 +475,7 @@
     "updatedAt": "2026-12-12T16:15:48.809Z",
     "rating": 4.900473933649289,
     "ratingCount": 211,
-    "downloadCount": 26449
+    "downloadCount": 26454
   },
   {
     "id": "metro-city-crime-3d",
@@ -481,7 +574,7 @@
     "createdAt": "2026-12-11T12:02:28.155Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 959
+    "downloadCount": 1070
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -667,7 +760,7 @@
     "developer": "Tsuchiya Workshop",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 31505
+    "downloadCount": 31506
   },
   {
     "id": "slow-roads-io",
@@ -698,7 +791,7 @@
     "developer": "Slow Roads",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 95450
+    "downloadCount": 95457
   },
   {
     "id": "shopify-skate-3d",
@@ -729,7 +822,7 @@
     "developer": "Shopify Interactive",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 41621
+    "downloadCount": 41623
   },
   {
     "id": "rallyrun-io",
@@ -760,7 +853,7 @@
     "developer": "RallyRun.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 54238
+    "downloadCount": 54243
   },
   {
     "id": "outpost-horizon-3d",
@@ -791,7 +884,7 @@
     "developer": "Outpost Horizon",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 44156
+    "downloadCount": 44165
   },
   {
     "id": "grandprem-io",
@@ -822,7 +915,7 @@
     "developer": "GrandPrem.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 68430
+    "downloadCount": 68432
   },
   {
     "id": "dirtbound-3d",
@@ -884,7 +977,7 @@
     "developer": "DailyLap.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 39223
+    "downloadCount": 39226
   },
   {
     "id": "P1Om9hepxzXO7QOXBkpV",
@@ -921,7 +1014,7 @@
     "createdAt": "2026-12-07T05:32:07.980Z",
     "rating": 4,
     "ratingCount": 1,
-    "downloadCount": 1224
+    "downloadCount": 1281
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -960,7 +1053,7 @@
     "createdAt": "2026-12-04T11:40:34.318Z",
     "rating": 3,
     "ratingCount": 2,
-    "downloadCount": 3467
+    "downloadCount": 3673
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -997,7 +1090,7 @@
     "createdAt": "2026-12-01T10:02:22.566Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1304
+    "downloadCount": 1353
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -1034,7 +1127,7 @@
     "createdAt": "2026-12-01T09:12:01.870Z",
     "rating": 0,
     "ratingCount": 0,
-    "downloadCount": 1334
+    "downloadCount": 1418
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1104,7 +1197,7 @@
     "gameplayVideo": "https://www.instagram.com/reel/DgXZ1MUhuzH/?utm_source=ig_web_copy_link",
     "updatedAt": "2026-12-01T02:26:30.693Z",
     "ratingCount": 2,
-    "downloadCount": 537
+    "downloadCount": 552
   },
   {
     "id": "urban-syndicate-3d",
@@ -1135,7 +1228,7 @@
     "genre": "Open World Multiplayer 3D",
     "developer": "Syndicate Interactive",
     "updatedAt": "2026-11-30T04:50:08.760Z",
-    "downloadCount": 1024
+    "downloadCount": 1034
   },
   {
     "id": "gpfgei86yVVsKgMMQ8z2",
@@ -1173,7 +1266,7 @@
     "updatedAt": "2026-11-29T12:22:39.547Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 713
+    "downloadCount": 747
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -1211,7 +1304,7 @@
     "webPlayUrl": "https://www.sankibytes.com/games/hit-machar/",
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
-    "downloadCount": 33471
+    "downloadCount": 34067
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1242,7 +1335,7 @@
     "ratingCount": 169,
     "hiddenFromHome": true,
     "updatedAt": "2026-11-27T17:35:00.319Z",
-    "downloadCount": 799
+    "downloadCount": 805
   },
   {
     "id": "CyMWSp2jGoOqqDiCTXL6",
@@ -1279,7 +1372,7 @@
     "ratingCount": 2,
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
-    "downloadCount": 1842
+    "downloadCount": 1927
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1317,7 +1410,7 @@
     "ratingCount": 1,
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
-    "downloadCount": 243
+    "downloadCount": 264
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -1355,7 +1448,7 @@
     "cardImage": "/media/fum8s7hfgaswayv5ezxr.webp",
     "coverImage": "/media/zlftgemokcxpceoe5zhp.webp",
     "icon": "/media/gjus6oicy42zmz0yrslh.webp",
-    "downloadCount": 105
+    "downloadCount": 109
   },
   {
     "id": "1uNUytvSOSHekmB88aGp",
@@ -1397,7 +1490,7 @@
       "/media/zzc2zdyiq28ryqocr9yl.webp",
       "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
-    "downloadCount": 1774
+    "downloadCount": 1784
   },
   {
     "id": "BjFDTUCHIOppFD87xcqb",
@@ -1439,7 +1532,7 @@
     },
     "updatedAt": "2026-11-05T17:00:17.615Z",
     "cardImage": "/media/vbczddccowjakorbywno.webp",
-    "downloadCount": 163
+    "downloadCount": 170
   },
   {
     "id": "YotyCfjOlFnJf3qqbylV",
@@ -1482,7 +1575,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 6593
+    "downloadCount": 6758
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -1521,7 +1614,7 @@
       "/media/kmeoa7ddnd6i2slttedl.webp",
       "/media/gql2mmhlu4lgdsnkkpr4.webp"
     ],
-    "downloadCount": 109
+    "downloadCount": 118
   },
   {
     "id": "Bfxpkwzo4bteIXM5JVpv",
@@ -1560,7 +1653,7 @@
       "/media/hiqxrjssvrvwyukdowhb.webp",
       "/media/re3wbxnnimksldbj99p3.webp"
     ],
-    "downloadCount": 2906
+    "downloadCount": 2917
   },
   {
     "id": "tRRr9gRx9nXLvmVTE1lK",
@@ -1637,7 +1730,7 @@
     "cardImage": "/media/brvzrihgoref6tfv6mnj.webp",
     "coverImage": "/media/h8fhktovoej5lclowx3y.webp",
     "icon": "/media/zyjhoz4dlwquf3uwz8ip.webp",
-    "downloadCount": 2768
+    "downloadCount": 2773
   },
   {
     "id": "GCpsTTv5MGjCpMw00zKD",
@@ -1673,7 +1766,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11730
+    "downloadCount": 11762
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -1709,7 +1802,7 @@
     "cardImage": "/media/iwz7hsfd0zv7s7vssunv.webp",
     "coverImage": "/media/zra7ijufic8wwr4tygk8.webp",
     "icon": "/media/mnd94osicpzhy4gxnzot.webp",
-    "downloadCount": 824
+    "downloadCount": 826
   },
   {
     "id": "1Ki48bfEqATM0hoFBeWI",
@@ -1745,7 +1838,7 @@
     "cardImage": "/media/qjvdewwznfwgl4fn42yo.webp",
     "coverImage": "/media/v2zzn2nla9ffsvcvrv94.webp",
     "icon": "/media/gvwdkmex2yfmpss0ncyt.webp",
-    "downloadCount": 352
+    "downloadCount": 353
   },
   {
     "id": "dNVow4cY9rOo8T1Mdzij",
@@ -1783,7 +1876,7 @@
     "screenshots": [
       "/media/rp4cybim1k095bdabxx8.webp"
     ],
-    "downloadCount": 280
+    "downloadCount": 282
   },
   {
     "id": "V4mLWxzaQFGqtUwLanXi",
@@ -1819,7 +1912,7 @@
     "cardImage": "/media/grpisduxymc8uh6v0du3.webp",
     "coverImage": "/media/ykwg236spu42u5dwcyyk.webp",
     "icon": "/media/ni6lexka3ne0mdma0fv4.webp",
-    "downloadCount": 940
+    "downloadCount": 950
   },
   {
     "id": "v0iLnYnxGTNhALMb1kvY",
@@ -1854,7 +1947,7 @@
     "updatedAt": "2026-07-16T05:26:43.112Z",
     "coverImage": "/media/blhzt5amoekqbcsjjane.webp",
     "icon": "/media/jwtxxiiuclbrbcq8kmk7.webp",
-    "downloadCount": 662
+    "downloadCount": 669
   },
   {
     "id": "4afYRLkLvG6DmmktCg3Q",
@@ -1892,7 +1985,7 @@
       "/media/wvxjwtncdiywc1fxtje0.webp",
       "/media/g4guywww2nqcamq9pvcx.webp"
     ],
-    "downloadCount": 1132
+    "downloadCount": 1139
   },
   {
     "id": "YPa6yiIhGAFoT73KzVKF",
@@ -1932,7 +2025,7 @@
       "/media/toszxg5ldkyqvsw0cjmp.webp",
       "/media/odduittm0fvvfbwua8uv.webp"
     ],
-    "downloadCount": 5396
+    "downloadCount": 5404
   },
   {
     "id": "nTbxEaazWzjtdOrXTtL5",
@@ -2007,7 +2100,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18824
+    "downloadCount": 18858
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
@@ -2046,7 +2139,7 @@
       "/media/fe57u31rneq3dejla0lj.webp",
       "/media/sjhws6cnxwothjqh7jvn.webp"
     ],
-    "downloadCount": 472
+    "downloadCount": 483
   },
   {
     "id": "uAsn0rDV1GPJGElQMOeD",
@@ -2081,7 +2174,7 @@
     "ratingCount": 5,
     "coverImage": "/media/hdf3fvkbz9qm99tqfxtw.webp",
     "icon": "/media/gvp5qbqqzbknoav425yb.webp",
-    "downloadCount": 937
+    "downloadCount": 944
   },
   {
     "id": "9hGOLHCGUVwBzlfoqfIp",
@@ -2116,7 +2209,7 @@
     "updatedAt": "2026-07-16T05:24:41.277Z",
     "coverImage": "/media/zt1upzjdlie4huz9a7gf.webp",
     "icon": "/media/fju1fohfpgwr3bb6tlgn.webp",
-    "downloadCount": 2363
+    "downloadCount": 2372
   },
   {
     "id": "GyebY17hD7xyv9EpWZOo",
@@ -2153,6 +2246,6 @@
     "screenshots": [
       "/media/rxf66jem143xqull2tyy.webp"
     ],
-    "downloadCount": 1434
+    "downloadCount": 1442
   }
 ]

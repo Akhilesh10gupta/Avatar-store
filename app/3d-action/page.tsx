@@ -7,7 +7,7 @@ import ThreeDActionArcade, { type ActionGameCard } from '@/components/ThreeDActi
 export const metadata: Metadata = {
   title: 'Free Online 3D Browser Games — Play Without Download | AvatarPlay',
   description:
-    'Play 23 free online games and 3D browser games without downloading! Race, drift, shoot, skate, and explore open worlds instantly on mobile & PC at AvatarPlay.',
+    'Play 26 free online games and 3D browser games without downloading! Race, drift, shoot, fight, skate, and explore open worlds instantly on mobile & PC at AvatarPlay.',
   keywords: [
     'free online games',
     'online games',
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
     canonical: 'https://avatarplay.in/3d-action',
   },
   openGraph: {
-    title: 'Free Online 3D Browser Games — 23 Games Without Download | AvatarPlay',
+    title: 'Free Online 3D Browser Games — 26 Games Without Download | AvatarPlay',
     description:
-      'Play free online 3D racing, drift, multiplayer FPS, and open-world browser games instantly with zero downloads.',
+      'Play free online 3D racing, drift, multiplayer FPS, arcade fighting, and open-world browser games instantly with zero downloads.',
     url: 'https://avatarplay.in/3d-action',
     type: 'website',
   },
@@ -35,7 +35,7 @@ const ARCADE_FAQS = [
   {
     question: 'Can I play these free online 3D browser games without downloading anything?',
     answer:
-      'Yes! All 23 games in our 3D Browser Games Arcade run directly inside Google Chrome, Safari, Edge, or mobile browsers using WebGL and WebAssembly with zero APK or EXE downloads.',
+      'Yes! All 26 games in our 3D Browser Games Arcade run directly inside Google Chrome, Safari, Edge, or mobile browsers using WebGL and WebAssembly with zero APK or EXE downloads.',
   },
   {
     question: 'Are all online games on AvatarPlay completely free to play?',
@@ -87,6 +87,54 @@ const ACTION_GAMES: ActionGameCard[] = [
     description:
       'Jump straight into objective-based 3D shooter arenas with unique heroes, custom cards, and high-speed gunplay inside your browser.',
     features: ['Multiplayer FPS', '3D WebGL', 'Instant Play'],
+  },
+  {
+    id: 'shadow-tide-3d',
+    title: 'Shadow Tide: Cala Verde',
+    tagline: 'Three lives — swim through sea caves & storm-lashed shipyard',
+    genre: '3D Survival Ocean Adventure',
+    category: 'Action & Sports',
+    rating: 4.8,
+    plays: '14K',
+    badge: 'SURVIVAL',
+    badgeColor: 'bg-cyan-600',
+    cardImage: '/games/shadow-tide-card.webp',
+    description:
+      'Dive into moonlit waters with three lives, navigate dark sea caves and a storm-battered shipyard, and challenge friends on the same ocean route.',
+    features: ['Sea Caves', '3-Life Challenge', 'Route Share'],
+    externalPlayUrl: 'https://max7.dev/tide',
+  },
+  {
+    id: 'summit-rumble-3d',
+    title: 'Summit Rumble',
+    tagline: 'Pick your fighter & brawl atop a freezing mountain summit',
+    genre: 'Arcade Fighting Action',
+    category: 'Action & Sports',
+    rating: 4.8,
+    plays: '12K',
+    badge: 'FIGHTER',
+    badgeColor: 'bg-orange-600',
+    cardImage: '/games/summit-rumble-card.webp',
+    description:
+      'Choose your fighter, swap opponents instantly, and land explosive 1v1 martial-arts combos in a high-altitude snowy mountain summit arena.',
+    features: ['1v1 Arcade', 'Multiple Fighters', 'Full Screen'],
+    externalPlayUrl: 'https://gameslop.live/play/summit-rumble/',
+  },
+  {
+    id: 'bicycle-kicks-3d',
+    title: 'Bicycle Kicks',
+    tagline: 'Time the cross & smash overhead bicycle-kick goals',
+    genre: '3D Arcade Football Sports',
+    category: 'Action & Sports',
+    rating: 4.8,
+    plays: '16K',
+    badge: 'FOOTBALL',
+    badgeColor: 'bg-emerald-600',
+    cardImage: '/games/bicycle-kicks-card.webp',
+    description:
+      'Launch mid-air with razor-sharp timing and bury flaming overhead bicycle-kick volleys inside a packed floodlit stadium.',
+    features: ['Overhead Kicks', 'Arcade Timing', 'Mobile & PC'],
+    externalPlayUrl: 'https://bicycle-kicks-e179jl.uat.rive.to/',
   },
   {
     id: 'kick-mx-3d',
@@ -423,7 +471,7 @@ export default function ThreeDActionPage() {
         name: 'Free Online 3D Browser Games Arcade | AvatarPlay',
         url: 'https://avatarplay.in/3d-action',
         description:
-          'Curated collection of 23 free online 3D racing, drift, FPS, sports, and open-world browser games playable without downloads.',
+          'Curated collection of 26 free online 3D racing, drift, FPS, fighting, sports, and open-world browser games playable without downloads.',
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: ACTION_GAMES.length,
