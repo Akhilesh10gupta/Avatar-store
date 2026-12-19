@@ -1,5 +1,3 @@
-'use client';
-
 import {
     ArrowLeft,
     Award,
@@ -24,7 +22,6 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
-import { motion } from 'framer-motion';
 
 interface ExperienceItem {
     role: string;
@@ -246,10 +243,9 @@ const GITHUB_URL = 'https://github.com/Akhilesh10gupta';
 export default function DeveloperPage() {
     return (
         <main className="min-h-screen bg-[#030303] text-white pt-2 md:pt-4 pb-16 overflow-x-hidden relative">
-            {/* Ambient Background */}
-            <div className="fixed inset-0 pointer-events-none z-0">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[560px] bg-primary/10 rounded-full blur-[150px]" />
-                <div className="absolute bottom-0 right-0 w-[560px] h-[560px] bg-purple-600/10 rounded-full blur-[150px]" />
+            {/* Lightweight Ambient Background (zero fixed full-screen blur filters) */}
+            <div className="absolute inset-0 pointer-events-none z-0">
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.14),transparent_55%)]" />
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:32px_32px]" />
             </div>
 
@@ -257,14 +253,14 @@ export default function DeveloperPage() {
                 {/* Compact Top Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-2.5 mb-6 md:mb-8">
                     <Link href="/" prefetch={false}>
-                        <Button variant="outline" size="sm" className="gap-2 bg-zinc-900/70 hover:bg-zinc-800 text-white border-white/10">
+                        <Button variant="outline" size="sm" className="gap-2 bg-zinc-900/80 hover:bg-zinc-800 text-white border-white/10">
                             <ArrowLeft className="w-4 h-4" />
                             Back to Store
                         </Button>
                     </Link>
 
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] sm:text-xs font-mono uppercase tracking-wider">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
                         <span>Available for Quest • Gorakhpur, India</span>
                     </div>
                 </div>
@@ -272,40 +268,27 @@ export default function DeveloperPage() {
                 <div className="space-y-16 md:space-y-20">
                 {/* Hero / Character Section */}
                 <section className="flex flex-col items-center text-center max-w-4xl mx-auto relative">
-                    <motion.div
-                        animate={{ y: [0, -16, 0] }}
-                        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                        className="absolute -left-16 top-10 hidden lg:block text-primary/20"
-                    >
+                    <div className="absolute -left-16 top-10 hidden lg:block text-primary/20">
                         <Code className="w-20 h-20" />
-                    </motion.div>
-                    <motion.div
-                        animate={{ y: [0, 16, 0] }}
-                        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-                        className="absolute -right-16 top-24 hidden lg:block text-purple-500/20"
-                    >
+                    </div>
+                    <div className="absolute -right-16 top-24 hidden lg:block text-purple-500/20">
                         <Gamepad2 className="w-20 h-20" />
-                    </motion.div>
+                    </div>
 
                     {/* Avatar Frame */}
-                    <motion.div
-                        initial={{ scale: 0.9, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ duration: 0.5 }}
-                        className="relative w-36 h-36 sm:w-44 sm:h-44 mb-7 group mx-auto"
-                    >
-                        <div className="absolute inset-0 bg-gradient-to-r from-primary via-purple-500 to-cyan-500 rounded-full blur-md opacity-70 group-hover:opacity-100 transition-opacity" />
-                        <div className="relative w-full h-full bg-black rounded-full overflow-hidden border-2 border-white/15">
+                    <div className="relative w-36 h-36 sm:w-44 sm:h-44 mb-7 group mx-auto">
+                        <div className="relative w-full h-full bg-black rounded-full overflow-hidden border-2 border-primary/50 shadow-[0_0_28px_rgba(37,99,235,0.28)]">
                             <img
                                 src="/akhilesh-portfolio.webp"
                                 alt="Akhilesh Gupta"
-                                className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+                                decoding="async"
+                                className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                             />
                         </div>
-                        <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black/90 backdrop-blur-md border border-primary/50 text-primary px-4 py-1 rounded-full text-xs font-mono uppercase tracking-widest shadow-[0_0_20px_rgba(37,99,235,0.4)]">
+                        <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black/95 border border-primary/50 text-primary px-4 py-1 rounded-full text-xs font-mono uppercase tracking-widest shadow-lg">
                             Lvl. 99 Full-Stack Dev
                         </div>
-                    </motion.div>
+                    </div>
 
                     <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight mb-3 bg-clip-text text-transparent bg-gradient-to-r from-white via-primary to-cyan-300">
                         AKHILESH GUPTA
@@ -483,7 +466,7 @@ export default function DeveloperPage() {
                         {SKILL_BRANCHES.map((branch) => (
                             <div
                                 key={branch.title}
-                                className={`p-6 bg-zinc-900/50 backdrop-blur-sm border ${branch.border} rounded-2xl space-y-5`}
+                                className={`p-6 bg-zinc-900/80 border ${branch.border} rounded-2xl space-y-5`}
                             >
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-3">
