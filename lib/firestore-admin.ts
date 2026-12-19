@@ -241,6 +241,7 @@ const STANDALONE_3D_ACTION_IDS = new Set([
     "shadow-tide-3d",
     "summit-rumble-3d",
     "bicycle-kicks-3d",
+    "aegis-3d",
 ]);
 
 const EMPTY_SYS_REQ = {

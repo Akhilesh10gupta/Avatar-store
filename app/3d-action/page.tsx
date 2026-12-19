@@ -7,7 +7,7 @@ import ThreeDActionArcade, { type ActionGameCard } from '@/components/ThreeDActi
 export const metadata: Metadata = {
   title: 'Free Online 3D Browser Games — Play Without Download | AvatarPlay',
   description:
-    'Play 26 free online games and 3D browser games without downloading! Race, drift, shoot, fight, skate, and explore open worlds instantly on mobile & PC at AvatarPlay.',
+    'Play 27 free online games and 3D browser games without downloading! Race, drift, fly in exo-armor, shoot, fight, skate, and explore open worlds instantly on mobile & PC at AvatarPlay.',
   keywords: [
     'free online games',
     'online games',
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
     canonical: 'https://avatarplay.in/3d-action',
   },
   openGraph: {
-    title: 'Free Online 3D Browser Games — 26 Games Without Download | AvatarPlay',
+    title: 'Free Online 3D Browser Games — 27 Games Without Download | AvatarPlay',
     description:
-      'Play free online 3D racing, drift, multiplayer FPS, arcade fighting, and open-world browser games instantly with zero downloads.',
+      'Play free online 3D racing, drift, powered-armor flight, multiplayer FPS, arcade fighting, and open-world browser games instantly with zero downloads.',
     url: 'https://avatarplay.in/3d-action',
     type: 'website',
   },
@@ -35,7 +35,7 @@ const ARCADE_FAQS = [
   {
     question: 'Can I play these free online 3D browser games without downloading anything?',
     answer:
-      'Yes! All 26 games in our 3D Browser Games Arcade run directly inside Google Chrome, Safari, Edge, or mobile browsers using WebGL and WebAssembly with zero APK or EXE downloads.',
+      'Yes! All 27 games in our 3D Browser Games Arcade run directly inside Google Chrome, Safari, Edge, or mobile browsers using WebGL and WebAssembly with zero APK or EXE downloads.',
   },
   {
     question: 'Are all online games on AvatarPlay completely free to play?',
@@ -87,6 +87,21 @@ const ACTION_GAMES: ActionGameCard[] = [
     description:
       'Jump straight into objective-based 3D shooter arenas with unique heroes, custom cards, and high-speed gunplay inside your browser.',
     features: ['Multiplayer FPS', '3D WebGL', 'Instant Play'],
+  },
+  {
+    id: 'aegis-3d',
+    title: 'AEGIS',
+    tagline: '27 armored flight suits — explore, fight gangs & close rifts',
+    genre: '3D Powered-Armor Action',
+    category: 'Open World',
+    rating: 4.9,
+    plays: '22K',
+    badge: '3D FLIGHT',
+    badgeColor: 'bg-amber-600',
+    cardImage: '/games/aegis-card.webp',
+    description:
+      'Suit up in 27 unlockable powered-armor suits across 5 3D modes: Free Flight, City Patrol, Invasion, Gate Run, and Northstar Pier with instant WebGL play.',
+    features: ['27 Armor Suits', '5 3D Modes', 'Instant Play'],
   },
   {
     id: 'shadow-tide-3d',
@@ -471,7 +486,7 @@ export default function ThreeDActionPage() {
         name: 'Free Online 3D Browser Games Arcade | AvatarPlay',
         url: 'https://avatarplay.in/3d-action',
         description:
-          'Curated collection of 26 free online 3D racing, drift, FPS, fighting, sports, and open-world browser games playable without downloads.',
+          'Curated collection of 27 free online 3D racing, drift, flight, FPS, fighting, sports, and open-world browser games playable without downloads.',
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: ACTION_GAMES.length,
