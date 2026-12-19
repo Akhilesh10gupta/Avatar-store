@@ -59,7 +59,7 @@
     "genre": "Tactical FPS 3D",
     "developer": "Covert Stealth Studios",
     "updatedAt": "2026-11-28T11:11:57.374Z",
-    "downloadCount": 672
+    "downloadCount": 673
   },
   {
     "id": "midnight-neon-underground-3d",
@@ -93,6 +93,44 @@
     "downloadCount": 725
   },
   {
+    "id": "hZYrC0hPPgQn37v8aFof",
+    "title": "Sunflower Drive",
+    "description": "Play Sunflower Drive online free in your browser! Cruise through golden, sun-drenched sunflower hills in a stylized 3D car that can also take off into the sky whenever you clear open ground.\n\nHit speed targets, toggle atmospheric rain, switch on cruise mode for relaxing scenic drives, or launch into aerial flight and glide smoothly over scenic valleys right on desktop or mobile with zero downloads.\n\n## Game Features\n- Dual 3D Car Driving and Flying gameplay — seamlessly lift off and land over clear ground\n- Dynamic rain weather toggle, live km/h speedometer, distance tracker, and cruise mode\n- Challenge targets with instant retry and smooth sound effects\n- Play instantly inside your browser on PC or mobile with zero downloads\n\n## How to Play\n- Drive & Steer: Use W / S (or Up / Down arrows) for gas and brake, and A / D (or Left / Right) to steer\n- Fly & Extras: Press F to fly or land, C for cruise mode, R to toggle rain, T to retry a missed target, and M for sound\n\n\nSunflower Drive, Sunflower Drive game, Sunflower Drive online, flying car game, 3D car driving game, car simulator online, flying car simulator, free online driving games, 3D driving simulator, open world car game, relaxing driving game, car exploration game, browser car games, adventure driving game, coin collection game, sunflower field game\n",
+    "genre": "3D Road Racing",
+    "developer": "sepehr071",
+    "releaseDate": "2026",
+    "platform": "Web",
+    "downloadLinkPC": "",
+    "downloadLinkAndroid": "",
+    "webPlayUrl": "https://sepehr071.github.io/sunflower-drive/",
+    "webPlayUrlAlternate": "https://sepehr071.github.io/sunflower-drive/",
+    "openInNewTab": false,
+    "coverImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797666860/covers/izxx6yzqljxhdmemwfju.png",
+    "cardImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797666862/cards/cbi2z7gzofpiq89iculu.png",
+    "icon": "",
+    "gameplayVideo": "",
+    "screenshots": [],
+    "systemRequirements": {
+      "os": "Windows 10",
+      "processor": "",
+      "memory": "",
+      "graphics": "",
+      "storage": ""
+    },
+    "systemRequirementsAndroid": {
+      "os": "",
+      "processor": "",
+      "memory": "",
+      "storage": ""
+    },
+    "downloadLink": "",
+    "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
+    "createdAt": "2026-12-19T07:54:23.644Z",
+    "rating": 5,
+    "ratingCount": 1,
+    "downloadCount": 1
+  },
+  {
     "id": "aegis-3d",
     "cardImage": "/games/aegis-card.webp",
     "webPlayUrl": "https://aegis.mnimiy.com/",
@@ -119,9 +157,9 @@
     "coverImage": "/games/aegis-card.webp",
     "genre": "3D Powered-Armor Action",
     "developer": "mnimiy",
-    "downloadCount": 21500,
     "openInNewTab": false,
-    "updatedAt": "2026-12-19T07:17:52.764Z"
+    "updatedAt": "2026-12-19T07:17:52.764Z",
+    "downloadCount": 21501
   },
   {
     "id": "summit-rumble-3d",
@@ -253,7 +291,7 @@
     "webPlayUrlAlternate": "",
     "openInNewTab": true,
     "updatedAt": "2026-12-18T17:16:42.367Z",
-    "downloadCount": 3145
+    "downloadCount": 3155
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -291,7 +329,7 @@
     "createdAt": "2026-12-17T10:02:39.035Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 633
+    "downloadCount": 636
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -368,7 +406,7 @@
     "coverImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797521759/covers/aovuscvqa4zcpovqhgld.png",
     "openInNewTab": false,
     "updatedAt": "2026-12-17T15:36:02.635Z",
-    "downloadCount": 1632
+    "downloadCount": 1633
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -405,7 +443,7 @@
     "createdAt": "2026-12-15T12:12:30.319Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 5232
+    "downloadCount": 5240
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -444,7 +482,7 @@
     "developer": "EarthToJake (Swingverse)",
     "title": "Swingverse (2.5D City Swing)",
     "updatedAt": "2026-12-17T04:43:24.002Z",
-    "downloadCount": 1319
+    "downloadCount": 1320
   },
   {
     "id": "browser-gp-3d",
@@ -605,7 +643,7 @@
     "createdAt": "2026-12-11T12:02:28.155Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1102
+    "downloadCount": 1104
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -1045,7 +1083,7 @@
     "createdAt": "2026-12-07T05:32:07.980Z",
     "rating": 4,
     "ratingCount": 1,
-    "downloadCount": 1298
+    "downloadCount": 1299
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -1084,7 +1122,7 @@
     "createdAt": "2026-12-04T11:40:34.318Z",
     "rating": 3,
     "ratingCount": 2,
-    "downloadCount": 3718
+    "downloadCount": 3723
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1121,7 +1159,7 @@
     "createdAt": "2026-12-01T10:02:22.566Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1365
+    "downloadCount": 1367
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -1297,7 +1335,7 @@
     "updatedAt": "2026-11-29T12:22:39.547Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 752
+    "downloadCount": 753
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -1335,7 +1373,7 @@
     "webPlayUrl": "https://www.sankibytes.com/games/hit-machar/",
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
-    "downloadCount": 34273
+    "downloadCount": 34282
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1403,7 +1441,7 @@
     "ratingCount": 2,
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
-    "downloadCount": 1945
+    "downloadCount": 1946
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1606,7 +1644,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 6809
+    "downloadCount": 6810
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -2131,7 +2169,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18869
+    "downloadCount": 18870
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
@@ -2170,7 +2208,7 @@
       "/media/fe57u31rneq3dejla0lj.webp",
       "/media/sjhws6cnxwothjqh7jvn.webp"
     ],
-    "downloadCount": 486
+    "downloadCount": 487
   },
   {
     "id": "uAsn0rDV1GPJGElQMOeD",
@@ -2277,6 +2315,6 @@
     "screenshots": [
       "/media/rxf66jem143xqull2tyy.webp"
     ],
-    "downloadCount": 1445
+    "downloadCount": 1446
   }
 ]
