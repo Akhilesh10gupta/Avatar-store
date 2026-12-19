@@ -224,6 +224,41 @@ export default async function BlogDetails({ params }: RouteParams) {
                                     })}
                                 </ul>
                             );
+                        case 'image':
+                            if (!section.src) return null;
+                            return (
+                                <figure key={idx} className="my-8 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] shadow-2xl">
+                                    <div className="relative w-full overflow-hidden">
+                                        <Image
+                                            src={section.src}
+                                            alt={section.alt || post.title}
+                                            width={1280}
+                                            height={800}
+                                            className="w-full h-auto object-cover"
+                                        />
+                                    </div>
+                                    {section.caption && (
+                                        <figcaption className="px-4 py-3 text-xs md:text-sm text-muted-foreground border-t border-white/10 bg-black/30">
+                                            {section.caption}
+                                        </figcaption>
+                                    )}
+                                </figure>
+                            );
+                        case 'cta':
+                            if (!section.href) return null;
+                            return (
+                                <div key={idx} className="my-8 p-6 rounded-2xl border border-violet-500/30 bg-gradient-to-r from-violet-500/15 via-fuchsia-500/10 to-cyan-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <p className="text-sm md:text-base text-white/90 font-medium leading-relaxed">
+                                        {section.text}
+                                    </p>
+                                    <Link
+                                        href={section.href}
+                                        className="inline-flex items-center justify-center shrink-0 px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold shadow-lg shadow-violet-600/25 transition-colors"
+                                    >
+                                        {section.label || 'Play Now'} →
+                                    </Link>
+                                </div>
+                            );
                         default:
                             return null;
                     }

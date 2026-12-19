@@ -1,7 +1,12 @@
 export interface BlogSection {
-  type: 'paragraph' | 'heading' | 'list' | 'quote';
+  type: 'paragraph' | 'heading' | 'list' | 'quote' | 'image' | 'cta';
   text?: string;
   items?: string[]; // for lists
+  src?: string; // for inline screenshots
+  alt?: string;
+  caption?: string;
+  href?: string; // for call-to-action buttons
+  label?: string;
 }
 
 export interface BlogPost {

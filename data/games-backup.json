@@ -128,7 +128,7 @@
     "createdAt": "2026-12-19T07:54:23.644Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1
+    "downloadCount": 9
   },
   {
     "id": "aegis-3d",
@@ -291,7 +291,7 @@
     "webPlayUrlAlternate": "",
     "openInNewTab": true,
     "updatedAt": "2026-12-18T17:16:42.367Z",
-    "downloadCount": 3155
+    "downloadCount": 3172
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -329,7 +329,7 @@
     "createdAt": "2026-12-17T10:02:39.035Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 636
+    "downloadCount": 646
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -367,7 +367,7 @@
     "createdAt": "2026-12-17T07:44:26.515Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 99
+    "downloadCount": 100
   },
   {
     "id": "UOMftvLObo1GuTDiMfHo",
@@ -406,7 +406,7 @@
     "coverImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797521759/covers/aovuscvqa4zcpovqhgld.png",
     "openInNewTab": false,
     "updatedAt": "2026-12-17T15:36:02.635Z",
-    "downloadCount": 1633
+    "downloadCount": 1635
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -443,7 +443,7 @@
     "createdAt": "2026-12-15T12:12:30.319Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 5240
+    "downloadCount": 5265
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -482,7 +482,7 @@
     "developer": "EarthToJake (Swingverse)",
     "title": "Swingverse (2.5D City Swing)",
     "updatedAt": "2026-12-17T04:43:24.002Z",
-    "downloadCount": 1320
+    "downloadCount": 1323
   },
   {
     "id": "browser-gp-3d",
@@ -513,7 +513,7 @@
     "updatedAt": "2026-12-12T16:57:01.493Z",
     "rating": 4.900719424460432,
     "ratingCount": 139,
-    "downloadCount": 32004
+    "downloadCount": 32010
   },
   {
     "id": "venge-io",
@@ -643,7 +643,7 @@
     "createdAt": "2026-12-11T12:02:28.155Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1104
+    "downloadCount": 1106
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -1083,7 +1083,7 @@
     "createdAt": "2026-12-07T05:32:07.980Z",
     "rating": 4,
     "ratingCount": 1,
-    "downloadCount": 1299
+    "downloadCount": 1301
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -1122,7 +1122,7 @@
     "createdAt": "2026-12-04T11:40:34.318Z",
     "rating": 3,
     "ratingCount": 2,
-    "downloadCount": 3723
+    "downloadCount": 3728
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1159,7 +1159,7 @@
     "createdAt": "2026-12-01T10:02:22.566Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1367
+    "downloadCount": 1369
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -1196,7 +1196,7 @@
     "createdAt": "2026-12-01T09:12:01.870Z",
     "rating": 0,
     "ratingCount": 0,
-    "downloadCount": 1441
+    "downloadCount": 1442
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1373,7 +1373,7 @@
     "webPlayUrl": "https://www.sankibytes.com/games/hit-machar/",
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
-    "downloadCount": 34282
+    "downloadCount": 34302
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1404,7 +1404,7 @@
     "ratingCount": 169,
     "hiddenFromHome": true,
     "updatedAt": "2026-11-27T17:35:00.319Z",
-    "downloadCount": 812
+    "downloadCount": 813
   },
   {
     "id": "CyMWSp2jGoOqqDiCTXL6",
@@ -1441,7 +1441,7 @@
     "ratingCount": 2,
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
-    "downloadCount": 1946
+    "downloadCount": 1949
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1479,7 +1479,7 @@
     "ratingCount": 1,
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
-    "downloadCount": 268
+    "downloadCount": 269
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -1644,7 +1644,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 6810
+    "downloadCount": 6816
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -1683,7 +1683,7 @@
       "/media/kmeoa7ddnd6i2slttedl.webp",
       "/media/gql2mmhlu4lgdsnkkpr4.webp"
     ],
-    "downloadCount": 120
+    "downloadCount": 121
   },
   {
     "id": "Bfxpkwzo4bteIXM5JVpv",
@@ -1835,7 +1835,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11773
+    "downloadCount": 11774
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
