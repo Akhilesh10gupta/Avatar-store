@@ -72,7 +72,7 @@ export default function ThreeDActionArcade({ games }: ThreeDActionArcadeProps) {
   return (
     <div className="space-y-4">
       {/* Compact Filter & Search Toolbar (100% Client-side — zero DB/origin calls) */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-white/10 p-2.5 sm:p-3 backdrop-blur-md">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-xl bg-slate-900/90 border border-white/10 p-2.5 sm:p-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {CATEGORIES.map((category) => {
             const active = selectedCategory === category;
@@ -150,7 +150,7 @@ export default function ThreeDActionArcade({ games }: ThreeDActionArcadeProps) {
             return (
               <article
                 key={game.id}
-                className="group rounded-xl overflow-hidden bg-slate-900/80 border border-white/10 hover:border-cyan-400/50 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_-10px_rgba(34,211,238,0.28)] transition-all duration-200 flex flex-col"
+                className="group rounded-xl overflow-hidden bg-slate-900/90 border border-white/10 hover:border-cyan-400/50 transition-colors duration-200 flex flex-col [content-visibility:auto] [contain-intrinsic-size:auto_280px]"
               >
                 {/* Compact 16:10 Thumbnail */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-950">
@@ -172,10 +172,10 @@ export default function ThreeDActionArcade({ games }: ThreeDActionArcadeProps) {
 
                   {/* Top Right Play Mode Pill */}
                   <span
-                    className={`absolute top-2 right-2 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-bold backdrop-blur-md ${
+                    className={`absolute top-2 right-2 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-bold shadow-sm ${
                       isExternal
-                        ? 'bg-amber-500/90 text-slate-950'
-                        : 'bg-cyan-500/90 text-slate-950'
+                        ? 'bg-amber-500 text-slate-950'
+                        : 'bg-cyan-500 text-slate-950'
                     }`}
                   >
                     {isExternal ? (
@@ -193,11 +193,11 @@ export default function ThreeDActionArcade({ games }: ThreeDActionArcadeProps) {
 
                   {/* Bottom Meta Row inside Image */}
                   <div className="absolute bottom-1.5 left-2 right-2 flex items-center justify-between text-[11px] font-semibold text-slate-200">
-                    <span className="inline-flex items-center gap-1 bg-black/50 backdrop-blur-sm rounded px-1.5 py-0.5">
+                    <span className="inline-flex items-center gap-1 bg-black/75 rounded px-1.5 py-0.5">
                       <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
                       {game.rating.toFixed(1)}
                     </span>
-                    <span className="bg-black/50 backdrop-blur-sm rounded px-1.5 py-0.5 text-[10px] text-slate-300">
+                    <span className="bg-black/75 rounded px-1.5 py-0.5 text-[10px] text-slate-200">
                       {game.plays} plays
                     </span>
                   </div>

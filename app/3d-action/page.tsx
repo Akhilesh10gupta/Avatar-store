@@ -519,9 +519,7 @@ export default function ThreeDActionPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {/* Slim Arcade Header — Compact so games show immediately above the fold */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-b from-slate-900/90 via-[#07090f] to-[#07090f]">
-        <div className="pointer-events-none absolute -top-24 left-1/4 h-56 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
-        <div className="pointer-events-none absolute -top-24 right-1/4 h-56 w-96 rounded-full bg-purple-600/10 blur-3xl" />
+      <section className="relative overflow-hidden border-b border-white/10 bg-[radial-gradient(ellipse_at_top,rgba(6,182,212,0.12),transparent_60%),linear-gradient(to_bottom,rgba(15,23,42,0.9),#07090f)]">
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 relative">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
