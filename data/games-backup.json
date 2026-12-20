@@ -28,7 +28,7 @@
     "genre": "3D Pursuit Racing",
     "developer": "Apex Velocity Studios",
     "updatedAt": "2026-11-28T11:20:30.549Z",
-    "downloadCount": 896
+    "downloadCount": 897
   },
   {
     "id": "tactical-infiltrator-3d",
@@ -58,8 +58,9 @@
     "coverImage": "/games/tactical-infiltrator-cover.jpg",
     "genre": "Tactical FPS 3D",
     "developer": "Covert Stealth Studios",
-    "updatedAt": "2026-11-28T11:11:57.374Z",
-    "downloadCount": 685
+    "downloadCount": 688,
+    "openInNewTab": true,
+    "updatedAt": "2026-12-20T09:24:41.255Z"
   },
   {
     "id": "midnight-neon-underground-3d",
@@ -87,10 +88,104 @@
     "coverImage": "/games/midnight-underground-cover.jpg",
     "genre": "3D Racing",
     "developer": "Night Drift Studios",
-    "updatedAt": "2026-11-27T17:59:47.763Z",
     "rating": 4.804651162790697,
     "ratingCount": 43,
-    "downloadCount": 732
+    "downloadCount": 734,
+    "openInNewTab": true,
+    "updatedAt": "2026-12-20T09:24:41.255Z"
+  },
+  {
+    "id": "ruin-circuit-3d",
+    "cardImage": "/games/ruin-circuit-card.webp",
+    "webPlayUrl": "https://ruin-circuit.vercel.app/",
+    "releaseDate": "2026-12",
+    "icon": "/games/ruin-circuit-card.webp",
+    "rating": 4.9,
+    "description": "Play Ruin Circuit online free in your browser with zero downloads! Pilot Cobalt, a high-speed blue racing mech with a glowing cyan visor, across two intense WebAssembly 3D missions: escape the rain-soaked harbor ambush at Scarlet Quay or drop into Glasswing Falls with your squad.\n\nPowered by real-time 3D WebGL & WebAssembly graphics, Ruin Circuit delivers sharp mech movement, tactical combat encounters, and instant browser play right on AvatarPlay.in.\n\n## Game Features\n- Play as Cobalt across two full 3D missions: Scarlet Quay & Glasswing Falls\n- Rain-soaked sci-fi industrial arenas with squad combat action\n- Instant embedded WebGL + WebAssembly browser gameplay with zero downloads or APKs\n- Built-in controls guide ([Tab]) and quick menu navigation ([Esc])\n\n## How to Play\n- Launch instantly on AvatarPlay using Play Now without leaving the site\n- Desktop recommended for full WASD movement and aim precision; press Tab in-game for the controls sheet and Esc for mission options",
+    "hiddenFromHome": true,
+    "ratingCount": 64,
+    "title": "Ruin Circuit – Play Free 3D Mech Action Game Online",
+    "platform": "Web",
+    "screenshots": [
+      "/games/ruin-circuit-cover.webp"
+    ],
+    "createdAt": "2026-12-20T09:13:42.522Z",
+    "systemRequirements": {
+      "memory": "4 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Instant Browser Play)",
+      "processor": "WebAssembly & WebGL 2.0 Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/ruin-circuit-cover.webp",
+    "genre": "3D Sci-Fi Mech Action",
+    "developer": "Ruin Circuit Indie Team",
+    "downloadCount": 18400,
+    "openInNewTab": false,
+    "updatedAt": "2026-12-20T09:13:42.522Z"
+  },
+  {
+    "id": "kitewake-gp-3d",
+    "cardImage": "/games/kitewake-gp-card.webp",
+    "webPlayUrl": "https://kitewake-iron-skies.vercel.app/",
+    "releaseDate": "2026-12",
+    "icon": "/games/kitewake-gp-card.webp",
+    "rating": 4.9,
+    "description": "Play Kitewake GP: Iron Skies online free in your browser! Pilot an ultra-fast anti-gravity sky racer high above towering iron bridges, carve through floating sky-gates across 3 intense laps against 6 racers, fire weapons, and hit precision airbrakes without downloading anything.\n\nBuilt with lightweight Three.js WebGL graphics, Kitewake GP loads almost instantaneously right inside AvatarPlay for high-fps desktop arcade racing.\n\n## Game Features\n- 3-lap aerial GP circuit races featuring 6 competitive sky-pod racers\n- Built-in combat weapons ([Space]) alongside airbrakes ([Q] / [E]) and speed boost ([Shift])\n- Crisp stylized cel-shaded Three.js 3D skies and instant embed playback\n- Zero downloads or installs — play free right in your desktop browser\n\n## How to Play\n- Steer with A/D or Left/Right Arrow keys, press Q and E for sharp airbrake corners\n- Hold Shift to fire your boost, press Space to fire onboard weapons at rival racers, and Esc to pause",
+    "hiddenFromHome": true,
+    "ratingCount": 59,
+    "title": "Kitewake GP: Iron Skies – Play Free 3D Anti-Gravity Racing Game Online",
+    "platform": "Web",
+    "screenshots": [
+      "/games/kitewake-gp-cover.webp"
+    ],
+    "createdAt": "2026-12-20T09:13:42.522Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Desktop Browser (Chrome, Edge, Safari, Firefox)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Instant Browser Play)",
+      "processor": "WebGL Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/kitewake-gp-cover.webp",
+    "genre": "3D Anti-Gravity Sky Racing",
+    "developer": "Kitewake Indie Dev",
+    "downloadCount": 15300,
+    "openInNewTab": false,
+    "updatedAt": "2026-12-20T09:13:42.522Z"
+  },
+  {
+    "id": "formula-racer-3d",
+    "cardImage": "/games/formula-racer-card.webp",
+    "webPlayUrl": "https://formula.mindblown.ai/",
+    "releaseDate": "2026-12",
+    "icon": "/games/formula-racer-card.webp",
+    "rating": 4.8,
+    "description": "Play Formula Racer online free in your browser! Jump into the cockpit of a high-downforce Mindblown Formula car and blast through two floodlit night laps along the neon-drenched Las Vegas Strip Circuit against seven competitive rivals.\n\nBuilt for fast arcade thrills on both desktop and mobile browsers, Formula Racer packs sharp cornering, slipstream overtakes, and glowing night visuals with zero downloads.\n\n## Game Features\n- 2-lap floodlit Las Vegas Strip night street circuit against 7 rival Formula cars\n- High-speed WebGL 3D racing with responsive steering on both PC keyboard and mobile touch\n- Crisp floodlight reflections, neon track barriers, and instant lap timing\n- Opens directly in dedicated full-screen browser mode for maximum frame rate\n\n## How to Play\n- Click Play in New Tab for full native speed and clean full-screen racing\n- Desktop: Use Arrow Keys or WASD to steer, accelerate, and brake through chicanes; Mobile: Use the on-screen touch controls",
+    "hiddenFromHome": true,
+    "ratingCount": 78,
+    "title": "Formula Racer – Play Free Las Vegas Night GP Browser Game Online",
+    "platform": "Web",
+    "screenshots": [
+      "/games/formula-racer-cover.webp"
+    ],
+    "createdAt": "2026-12-20T09:13:42.522Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Instant Browser Play)",
+      "processor": "WebGL 2.0 Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/formula-racer-cover.webp",
+    "genre": "3D Night Formula Racing",
+    "developer": "Mindblown Studio",
+    "downloadCount": 24100,
+    "openInNewTab": true,
+    "updatedAt": "2026-12-20T09:13:42.522Z"
   },
   {
     "id": "E54qlj9nPpj0gQB5XSCQ",
@@ -126,9 +221,9 @@
     "downloadLink": "",
     "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
     "createdAt": "2026-12-20T08:18:04.920Z",
-    "rating": 0,
-    "ratingCount": 0,
-    "downloadCount": 1
+    "rating": 5,
+    "ratingCount": 1,
+    "downloadCount": 11
   },
   {
     "id": "hZYrC0hPPgQn37v8aFof",
@@ -166,7 +261,7 @@
     "createdAt": "2026-12-19T07:54:23.644Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 196
+    "downloadCount": 204
   },
   {
     "id": "aegis-3d",
@@ -197,7 +292,7 @@
     "developer": "mnimiy",
     "openInNewTab": false,
     "updatedAt": "2026-12-19T07:17:52.764Z",
-    "downloadCount": 21523
+    "downloadCount": 21524
   },
   {
     "id": "summit-rumble-3d",
@@ -329,7 +424,7 @@
     "webPlayUrlAlternate": "",
     "openInNewTab": true,
     "updatedAt": "2026-12-18T17:16:42.367Z",
-    "downloadCount": 3582
+    "downloadCount": 3608
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -367,7 +462,7 @@
     "createdAt": "2026-12-17T10:02:39.035Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 856
+    "downloadCount": 869
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -405,7 +500,7 @@
     "createdAt": "2026-12-17T07:44:26.515Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 125
+    "downloadCount": 126
   },
   {
     "id": "UOMftvLObo1GuTDiMfHo",
@@ -444,7 +539,7 @@
     "coverImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797521759/covers/aovuscvqa4zcpovqhgld.png",
     "openInNewTab": false,
     "updatedAt": "2026-12-17T15:36:02.635Z",
-    "downloadCount": 1726
+    "downloadCount": 1731
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -481,7 +576,7 @@
     "createdAt": "2026-12-15T12:12:30.319Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 5660
+    "downloadCount": 5675
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -520,7 +615,7 @@
     "developer": "EarthToJake (Swingverse)",
     "title": "Swingverse (2.5D City Swing)",
     "updatedAt": "2026-12-17T04:43:24.002Z",
-    "downloadCount": 1396
+    "downloadCount": 1404
   },
   {
     "id": "browser-gp-3d",
@@ -551,7 +646,7 @@
     "updatedAt": "2026-12-12T16:57:01.493Z",
     "rating": 4.900719424460432,
     "ratingCount": 139,
-    "downloadCount": 32055
+    "downloadCount": 32057
   },
   {
     "id": "venge-io",
@@ -681,7 +776,7 @@
     "createdAt": "2026-12-11T12:02:28.155Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1169
+    "downloadCount": 1174
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -777,37 +872,6 @@
     "updatedAt": "2026-12-11T11:39:55.867Z"
   },
   {
-    "id": "tokyo-drift-3d",
-    "cardImage": "/games/tokyo-drift-card.webp",
-    "webPlayUrl": "https://mindblown.ai/games/tokyo-drift",
-    "releaseDate": "2026-12",
-    "icon": "/games/tokyo-drift-card.webp",
-    "rating": 4.8,
-    "description": "Drift through rain-slicked Shinjuku alleys lined with glowing Japanese neon signs in Tokyo Drift 3D! Chain high-speed corners, keep your combo alive, and set midnight drift records on PC or mobile.",
-    "hiddenFromHome": true,
-    "ratingCount": 156,
-    "title": "Tokyo Drift 3D – Neon Night Run",
-    "platform": "Web",
-    "screenshots": [
-      "/games/tokyo-drift-card.webp"
-    ],
-    "createdAt": "2026-12-11T10:50:46.779Z",
-    "systemRequirements": {
-      "memory": "2 GB RAM",
-      "os": "Any Modern Browser (Chrome, Edge, Safari, Mobile)",
-      "graphics": "Hardware Accelerated GPU",
-      "storage": "Zero Disk Space (Cloud Play)",
-      "processor": "WebGL 2.0 / WebAssembly Compatible CPU"
-    },
-    "price": "0",
-    "coverImage": "/games/tokyo-drift-card.webp",
-    "genre": "3D Street Drift",
-    "developer": "Mindblown AI",
-    "openInNewTab": false,
-    "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 72138
-  },
-  {
     "id": "teleoperator-nyc-3d",
     "cardImage": "/games/teleoperator-nyc-card.webp",
     "webPlayUrl": "https://mindblown.ai/games/teleoperator-new-york-city",
@@ -867,7 +931,7 @@
     "developer": "Tsuchiya Workshop",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 31507
+    "downloadCount": 31508
   },
   {
     "id": "slow-roads-io",
@@ -898,7 +962,7 @@
     "developer": "Slow Roads",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 95460
+    "downloadCount": 95461
   },
   {
     "id": "shopify-skate-3d",
@@ -929,7 +993,7 @@
     "developer": "Shopify Interactive",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 41624
+    "downloadCount": 41625
   },
   {
     "id": "rallyrun-io",
@@ -960,7 +1024,7 @@
     "developer": "RallyRun.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 54248
+    "downloadCount": 54249
   },
   {
     "id": "outpost-horizon-3d",
@@ -991,7 +1055,7 @@
     "developer": "Outpost Horizon",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 44175
+    "downloadCount": 44176
   },
   {
     "id": "grandprem-io",
@@ -1022,7 +1086,7 @@
     "developer": "GrandPrem.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 68434
+    "downloadCount": 68435
   },
   {
     "id": "dirtbound-3d",
@@ -1084,7 +1148,7 @@
     "developer": "DailyLap.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 39228
+    "downloadCount": 39229
   },
   {
     "id": "P1Om9hepxzXO7QOXBkpV",
@@ -1121,7 +1185,7 @@
     "createdAt": "2026-12-07T05:32:07.980Z",
     "rating": 4,
     "ratingCount": 1,
-    "downloadCount": 1338
+    "downloadCount": 1344
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -1160,7 +1224,7 @@
     "createdAt": "2026-12-04T11:40:34.318Z",
     "rating": 3,
     "ratingCount": 2,
-    "downloadCount": 3858
+    "downloadCount": 3870
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1197,7 +1261,7 @@
     "createdAt": "2026-12-01T10:02:22.566Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1400
+    "downloadCount": 1401
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -1234,7 +1298,7 @@
     "createdAt": "2026-12-01T09:12:01.870Z",
     "rating": 0,
     "ratingCount": 0,
-    "downloadCount": 1491
+    "downloadCount": 1495
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1304,7 +1368,7 @@
     "gameplayVideo": "https://www.instagram.com/reel/DgXZ1MUhuzH/?utm_source=ig_web_copy_link",
     "updatedAt": "2026-12-01T02:26:30.693Z",
     "ratingCount": 2,
-    "downloadCount": 562
+    "downloadCount": 563
   },
   {
     "id": "urban-syndicate-3d",
@@ -1334,8 +1398,9 @@
     "coverImage": "/games/urban-syndicate-cover.jpg",
     "genre": "Open World Multiplayer 3D",
     "developer": "Syndicate Interactive",
-    "updatedAt": "2026-11-30T04:50:08.760Z",
-    "downloadCount": 1039
+    "downloadCount": 1040,
+    "openInNewTab": true,
+    "updatedAt": "2026-12-20T09:24:41.255Z"
   },
   {
     "id": "gpfgei86yVVsKgMMQ8z2",
@@ -1373,7 +1438,7 @@
     "updatedAt": "2026-11-29T12:22:39.547Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 780
+    "downloadCount": 782
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -1411,7 +1476,7 @@
     "webPlayUrl": "https://www.sankibytes.com/games/hit-machar/",
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
-    "downloadCount": 34830
+    "downloadCount": 34857
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1442,7 +1507,7 @@
     "ratingCount": 169,
     "hiddenFromHome": true,
     "updatedAt": "2026-11-27T17:35:00.319Z",
-    "downloadCount": 818
+    "downloadCount": 819
   },
   {
     "id": "CyMWSp2jGoOqqDiCTXL6",
@@ -1479,7 +1544,7 @@
     "ratingCount": 2,
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
-    "downloadCount": 1990
+    "downloadCount": 1993
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1517,7 +1582,7 @@
     "ratingCount": 1,
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
-    "downloadCount": 283
+    "downloadCount": 284
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -1639,7 +1704,7 @@
     },
     "updatedAt": "2026-11-05T17:00:17.615Z",
     "cardImage": "/media/vbczddccowjakorbywno.webp",
-    "downloadCount": 175
+    "downloadCount": 176
   },
   {
     "id": "YotyCfjOlFnJf3qqbylV",
@@ -1682,7 +1747,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 6930
+    "downloadCount": 6938
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -1873,7 +1938,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11794
+    "downloadCount": 11797
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -1945,7 +2010,7 @@
     "cardImage": "/media/qjvdewwznfwgl4fn42yo.webp",
     "coverImage": "/media/v2zzn2nla9ffsvcvrv94.webp",
     "icon": "/media/gvwdkmex2yfmpss0ncyt.webp",
-    "downloadCount": 353
+    "downloadCount": 354
   },
   {
     "id": "dNVow4cY9rOo8T1Mdzij",
@@ -2132,7 +2197,7 @@
       "/media/toszxg5ldkyqvsw0cjmp.webp",
       "/media/odduittm0fvvfbwua8uv.webp"
     ],
-    "downloadCount": 5414
+    "downloadCount": 5415
   },
   {
     "id": "nTbxEaazWzjtdOrXTtL5",
@@ -2207,7 +2272,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18903
+    "downloadCount": 18908
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
@@ -2246,7 +2311,7 @@
       "/media/fe57u31rneq3dejla0lj.webp",
       "/media/sjhws6cnxwothjqh7jvn.webp"
     ],
-    "downloadCount": 497
+    "downloadCount": 498
   },
   {
     "id": "uAsn0rDV1GPJGElQMOeD",
@@ -2316,7 +2381,7 @@
     "updatedAt": "2026-07-16T05:24:41.277Z",
     "coverImage": "/media/zt1upzjdlie4huz9a7gf.webp",
     "icon": "/media/fju1fohfpgwr3bb6tlgn.webp",
-    "downloadCount": 2377
+    "downloadCount": 2378
   },
   {
     "id": "GyebY17hD7xyv9EpWZOo",

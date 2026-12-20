@@ -231,7 +231,6 @@ const STANDALONE_3D_ACTION_IDS = new Set([
     "manhattan-web-swing-3d",
     "storm-race-3d",
     "dailylap-io",
-    "tokyo-drift-3d",
     "slow-roads-io",
     "teleoperator-nyc-3d",
     "venge-io",
@@ -242,6 +241,9 @@ const STANDALONE_3D_ACTION_IDS = new Set([
     "summit-rumble-3d",
     "bicycle-kicks-3d",
     "aegis-3d",
+    "ruin-circuit-3d",
+    "formula-racer-3d",
+    "kitewake-gp-3d",
 ]);
 
 const EMPTY_SYS_REQ = {

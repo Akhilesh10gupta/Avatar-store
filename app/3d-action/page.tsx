@@ -7,7 +7,7 @@ import ThreeDActionArcade, { type ActionGameCard } from '@/components/ThreeDActi
 export const metadata: Metadata = {
   title: 'Free Online 3D Browser Games — Play Without Download | AvatarPlay',
   description:
-    'Play 27 free online games and 3D browser games without downloading! Race, drift, fly in exo-armor, shoot, fight, skate, and explore open worlds instantly on mobile & PC at AvatarPlay.',
+    'Play 29 free online games and 3D browser games without downloading! Race Formula & sky tracks, pilot Ruin Circuit mechs, fly in exo-armor, shoot, fight, and explore open worlds instantly at AvatarPlay.',
   keywords: [
     'free online games',
     'online games',
@@ -16,6 +16,9 @@ export const metadata: Metadata = {
     'play games online without download',
     '3D racing browser games',
     'WebGL action games',
+    'Ruin Circuit game online',
+    'Formula Racer browser game',
+    'Kitewake GP Iron Skies',
     'free online games India',
     'AvatarPlay',
   ],
@@ -23,9 +26,9 @@ export const metadata: Metadata = {
     canonical: 'https://avatarplay.in/3d-action',
   },
   openGraph: {
-    title: 'Free Online 3D Browser Games — 27 Games Without Download | AvatarPlay',
+    title: 'Free Online 3D Browser Games — 29 Games Without Download | AvatarPlay',
     description:
-      'Play free online 3D racing, drift, powered-armor flight, multiplayer FPS, arcade fighting, and open-world browser games instantly with zero downloads.',
+      'Play free online 3D racing, drift, mech action, powered-armor flight, multiplayer FPS, arcade fighting, and open-world browser games instantly with zero downloads.',
     url: 'https://avatarplay.in/3d-action',
     type: 'website',
   },
@@ -35,7 +38,7 @@ const ARCADE_FAQS = [
   {
     question: 'Can I play these free online 3D browser games without downloading anything?',
     answer:
-      'Yes! All 27 games in our 3D Browser Games Arcade run directly inside Google Chrome, Safari, Edge, or mobile browsers using WebGL and WebAssembly with zero APK or EXE downloads.',
+      'Yes! All 29 games in our 3D Browser Games Arcade run directly inside Google Chrome, Safari, Edge, or mobile browsers using WebGL and WebAssembly with zero APK or EXE downloads.',
   },
   {
     question: 'Are all online games on AvatarPlay completely free to play?',
@@ -58,6 +61,52 @@ const ARCADE_FAQS = [
 export const revalidate = 3600;
 
 const ACTION_GAMES: ActionGameCard[] = [
+  {
+    id: 'ruin-circuit-3d',
+    title: 'Ruin Circuit',
+    tagline: 'Pilot Cobalt through Scarlet Quay & Glasswing Falls missions',
+    genre: '3D Sci-Fi Mech Action',
+    category: 'Action & Sports',
+    rating: 4.9,
+    plays: '18K',
+    badge: 'MECH 3D',
+    badgeColor: 'bg-sky-600',
+    cardImage: '/games/ruin-circuit-card.webp',
+    description:
+      'Escape the ambush at Scarlet Quay or drop into Glasswing Falls with your squad as Cobalt, a high-speed blue racing mech in WebAssembly 3D.',
+    features: ['2 Missions', 'Squad Combat', 'Instant Play'],
+  },
+  {
+    id: 'formula-racer-3d',
+    title: 'Formula Racer',
+    tagline: 'Floodlit Las Vegas Strip GP — 2 laps against 7 rivals',
+    genre: '3D Night Formula Racing',
+    category: 'Racing & Drift',
+    rating: 4.8,
+    plays: '24K',
+    badge: 'VEGAS GP',
+    badgeColor: 'bg-fuchsia-600',
+    cardImage: '/games/formula-racer-card.webp',
+    description:
+      'Race a Mindblown Formula car through two floodlit neon laps of the Las Vegas Strip Circuit against seven competitive AI rivals.',
+    features: ['Night Strip', '8-Car Grid', 'Desktop & Mobile'],
+    externalPlayUrl: 'https://formula.mindblown.ai/',
+  },
+  {
+    id: 'kitewake-gp-3d',
+    title: 'Kitewake GP: Iron Skies',
+    tagline: '3-lap aerial sky-pod racing & combat against 6 rivals',
+    genre: '3D Anti-Gravity Sky Racing',
+    category: 'Racing & Drift',
+    rating: 4.9,
+    plays: '15K',
+    badge: 'SKY RACER',
+    badgeColor: 'bg-orange-600',
+    cardImage: '/games/kitewake-gp-card.webp',
+    description:
+      'Pilot high-speed anti-gravity sky racers across towering steel bridges, fire weapons, hit airbrakes through turns, and win 3-lap aerial heats.',
+    features: ['6 Racers', 'Weapon Combat', 'Instant Play'],
+  },
   {
     id: 'browser-gp-3d',
     title: 'Browser GP',
@@ -212,21 +261,6 @@ const ACTION_GAMES: ActionGameCard[] = [
     description:
       'Master handbrake slides across snow passes and mountain switchbacks right in your browser with arcade rally physics.',
     features: ['Drift Physics', 'Snow & Mountain', 'Instant Play'],
-  },
-  {
-    id: 'tokyo-drift-3d',
-    title: 'Tokyo Drift 3D',
-    tagline: 'Midnight neon Shinjuku street drift challenge',
-    genre: '3D Street Drift',
-    category: 'Racing & Drift',
-    rating: 4.8,
-    plays: '72K',
-    badge: 'HOT',
-    badgeColor: 'bg-orange-500',
-    cardImage: '/games/tokyo-drift-card.webp',
-    description:
-      'Slide through rain-slicked neon Tokyo alleys, chain drift combos between glowing storefronts, and chase the midnight high score.',
-    features: ['Neon City', 'Combo Scoring', 'WebGL'],
   },
   {
     id: 'teleoperator-nyc-3d',
@@ -411,6 +445,7 @@ const ACTION_GAMES: ActionGameCard[] = [
     description:
       'Blast down midnight expressways with turbo boost, weave through traffic, and unlock custom widebody tuners.',
     features: ['Nitro Boost', 'Traffic Dodge', 'Tuner Cars'],
+    externalPlayUrl: 'https://nfsu2.xyz/',
   },
   {
     id: 'tactical-infiltrator-3d',
@@ -426,6 +461,7 @@ const ACTION_GAMES: ActionGameCard[] = [
     description:
       'Slip past searchlights, disable security terminals, and neutralize hostile guards using suppressed tactical gear.',
     features: ['Stealth Ops', 'AI Guards', 'Tactical 3D'],
+    externalPlayUrl: 'https://playigi.com/',
   },
   {
     id: 'apex-outlaw-3d',
@@ -456,6 +492,7 @@ const ACTION_GAMES: ActionGameCard[] = [
     description:
       'Command the streets in high-stakes district raids, armored getaway runs, and intense cover firefights.',
     features: ['City Missions', 'Vehicle Combat', 'Action 3D'],
+    externalPlayUrl: 'https://play.samp.directory/',
   },
   {
     id: 'librecorsa-3d-sim',
@@ -486,7 +523,7 @@ export default function ThreeDActionPage() {
         name: 'Free Online 3D Browser Games Arcade | AvatarPlay',
         url: 'https://avatarplay.in/3d-action',
         description:
-          'Curated collection of 27 free online 3D racing, drift, flight, FPS, fighting, sports, and open-world browser games playable without downloads.',
+          'Curated collection of 29 free online 3D racing, drift, mech action, flight, FPS, fighting, sports, and open-world browser games playable without downloads.',
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: ACTION_GAMES.length,
