@@ -15,6 +15,7 @@ import {
 
 export type { ActionCategory, ActionGameCard } from '@/lib/action-games';
 import type { ActionCategory, ActionGameCard } from '@/lib/action-games';
+import { recordRecentGame } from '@/lib/recent-games';
 
 const CATEGORIES: Array<'All' | ActionCategory> = [
   'All',
@@ -212,6 +213,16 @@ export default function ThreeDActionArcade({ games }: ThreeDActionArcadeProps) {
                         href={game.externalPlayUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() =>
+                          recordRecentGame({
+                            id: game.id,
+                            title: game.title,
+                            image: game.cardImage,
+                            genre: game.genre,
+                            href: `/game/${game.id}`,
+                            is3D: true,
+                          })
+                        }
                         className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-1.5 px-2.5 transition-colors"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -221,6 +232,16 @@ export default function ThreeDActionArcade({ games }: ThreeDActionArcadeProps) {
                       <Link
                         href={`/play/${game.id}`}
                         prefetch={false}
+                        onClick={() =>
+                          recordRecentGame({
+                            id: game.id,
+                            title: game.title,
+                            image: game.cardImage,
+                            genre: game.genre,
+                            href: `/game/${game.id}`,
+                            is3D: true,
+                          })
+                        }
                         className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-xs py-1.5 px-2.5 shadow-sm shadow-cyan-500/20 transition-all"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />

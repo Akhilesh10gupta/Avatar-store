@@ -2,8 +2,10 @@ import Hero from "@/components/Hero";
 import { getGames, getTopRatedGames, getMostDownloadedGames, Game } from "@/lib/firestore";
 import { getGamesAdmin, getMostDownloadedGamesAdmin, toCatalogCardGames } from "@/lib/firestore-admin";
 import FeaturedGames from "@/components/FeaturedGames";
+import RecentlyPlayedStrip from "@/components/RecentlyPlayedStrip";
 import TopRatedGames from "@/components/TopRatedGames";
 import AdsterraBanner from "@/components/AdsterraBanner";
+import { ACTION_GAMES } from "@/lib/action-games";
 import { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Gamepad2 } from "lucide-react";
@@ -77,6 +79,9 @@ export default async function Home() {
         <AdsterraBanner />
       </div>
 
+      {/* Browser-local Recently Played Strip (hidden until >= 1 game played) */}
+      <RecentlyPlayedStrip />
+
       {/* Featured Games Section */}
       <FeaturedGames games={featuredGames} />
 
@@ -92,7 +97,7 @@ export default async function Home() {
               <span>Free Browser Games • Zero Download</span>
             </div>
             <h2 className="text-base sm:text-lg font-bold text-white">
-              Play 27+ Free Online 3D Racing, Drift &amp; Action Games
+              Play {ACTION_GAMES.length} Free Online 3D Racing, Drift &amp; Action Games
             </h2>
             <p className="text-xs sm:text-sm text-slate-400">
               Jump straight into instant WebGL circuit racers, multiplayer arenas, and open-world drives right in your browser.

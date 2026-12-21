@@ -25,6 +25,7 @@ import { useAuth } from '@/components/AuthProvider';
 import { addUserXPAction, incrementUserDownloadAction } from '@/app/actions/userActions';
 import { incrementDownloadAction } from '@/app/actions/gameActions';
 import { claimActionCooldown } from '@/lib/play-cooldown';
+import { recordRecentGame } from '@/lib/recent-games';
 
 interface WebGamePlayerProps {
     game: Game;
@@ -88,7 +89,20 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
     };
 
     // Track game play in download/play count (max 1 Firestore write per game per hour per browser)
+    const saveToRecent = () => {
+        if (!game.id) return;
+        recordRecentGame({
+            id: game.id,
+            title: game.title,
+            image: game.cardImage || game.coverImage || '/logo.png',
+            genre: game.genre,
+            href: `/game/${game.id}`,
+            is3D: /3d|webgl/i.test(`${game.genre || ''} ${game.title || ''}`),
+        });
+    };
+
     const trackPlay = () => {
+        saveToRecent();
         if (game.id && !countIncremented) {
             setCountIncremented(true);
             if (claimActionCooldown(`play_${game.id}`, 60 * 60 * 1000)) {
@@ -122,6 +136,13 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
     };
 
     // Award XP and increment play count when the player starts playing
+    useEffect(() => {
+        if (autoPlay && game.id) {
+            saveToRecent();
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [autoPlay, game.id]);
+
     const handleStartPlaying = () => {
         setIsPlaying(true);
         setIsLoading(true);

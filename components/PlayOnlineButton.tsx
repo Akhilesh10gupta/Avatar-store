@@ -7,19 +7,41 @@ import { incrementDownloadAction } from "@/app/actions/gameActions";
 import { useAuth } from "@/components/AuthProvider";
 import { incrementUserDownloadAction, addUserXPAction } from "@/app/actions/userActions";
 import { claimActionCooldown } from "@/lib/play-cooldown";
+import { recordRecentGame } from "@/lib/recent-games";
 
 interface PlayOnlineButtonProps {
     gameId: string;
     webPlayUrl: string;
     webPlayUrlAlternate?: string;
     openInNewTab?: boolean;
+    title?: string;
+    image?: string;
+    genre?: string;
 }
 
-export default function PlayOnlineButton({ gameId, webPlayUrl, webPlayUrlAlternate, openInNewTab = false }: PlayOnlineButtonProps) {
+export default function PlayOnlineButton({
+    gameId,
+    webPlayUrl,
+    webPlayUrlAlternate,
+    openInNewTab = false,
+    title,
+    image,
+    genre,
+}: PlayOnlineButtonProps) {
     const { user } = useAuth();
     const [counted, setCounted] = useState(false);
 
     const trackPlay = async () => {
+        if (gameId && title) {
+            recordRecentGame({
+                id: gameId,
+                title,
+                image: image || '/logo.png',
+                genre,
+                href: `/game/${gameId}`,
+                is3D: /3d|webgl/i.test(`${genre || ''} ${title}`),
+            });
+        }
         if (!gameId || counted) return;
         setCounted(true);
         if (!claimActionCooldown(`play_${gameId}`, 60 * 60 * 1000)) return;

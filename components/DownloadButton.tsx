@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { incrementDownloadAction } from "@/app/actions/gameActions";
 import { addUserXPAction, incrementUserDownloadAction } from "@/app/actions/userActions";
 import { claimActionCooldown } from "@/lib/play-cooldown";
+import { recordRecentGame } from "@/lib/recent-games";
 import { Monitor, Smartphone, X, Download } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 import AdBanner from "./AdBanner";
@@ -13,9 +14,12 @@ interface DownloadButtonProps {
     gameId: string;
     href: string;
     platform: 'PC' | 'Android';
+    title?: string;
+    image?: string;
+    genre?: string;
 }
 
-export default function DownloadButton({ gameId, href, platform }: DownloadButtonProps) {
+export default function DownloadButton({ gameId, href, platform, title, image, genre }: DownloadButtonProps) {
     const { user } = useAuth();
     const [showAdModal, setShowAdModal] = useState(false);
 
@@ -26,6 +30,16 @@ export default function DownloadButton({ gameId, href, platform }: DownloadButto
 
     const handleFinalDownload = async () => {
         setShowAdModal(false);
+        if (gameId && title) {
+            recordRecentGame({
+                id: gameId,
+                title,
+                image: image || '/logo.png',
+                genre,
+                href: `/game/${gameId}`,
+                is3D: /3d|webgl/i.test(`${genre || ''} ${title}`),
+            });
+        }
         if (claimActionCooldown(`play_${gameId}`, 60 * 60 * 1000)) {
             await incrementDownloadAction(gameId);
 

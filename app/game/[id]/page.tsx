@@ -263,6 +263,9 @@ export default async function GameDetails({ params }: { params: Promise<{ id: st
                                 webPlayUrl={game.webPlayUrl}
                                 webPlayUrlAlternate={game.webPlayUrlAlternate}
                                 openInNewTab={game.openInNewTab}
+                                title={game.title}
+                                image={game.cardImage || game.coverImage}
+                                genre={game.genre}
                             />
                         )}
 
@@ -272,6 +275,9 @@ export default async function GameDetails({ params }: { params: Promise<{ id: st
                                 gameId={game.id!}
                                 href={game.downloadLinkPC || game.downloadLink || '#'}
                                 platform="PC"
+                                title={game.title}
+                                image={game.cardImage || game.coverImage}
+                                genre={game.genre}
                             />
                         )}
 
@@ -281,6 +287,9 @@ export default async function GameDetails({ params }: { params: Promise<{ id: st
                                 gameId={game.id!}
                                 href={game.downloadLinkAndroid || game.downloadLink || '#'}
                                 platform="Android"
+                                title={game.title}
+                                image={game.cardImage || game.coverImage}
+                                genre={game.genre}
                             />
                         )}
 
