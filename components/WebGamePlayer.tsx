@@ -155,17 +155,70 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
         awardPlayXP();
     };
 
+    // Mobile-only helpers: strictly no-op on desktop/laptop screens
+    const isMobileDevice = () => {
+        if (typeof window === 'undefined') return false;
+        const coarse = window.matchMedia?.('(pointer: coarse)')?.matches;
+        const uaMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+            navigator.userAgent
+        );
+        return Boolean(coarse || uaMobile);
+    };
+
+    const lockMobileOrientation = async (mode?: 'auto' | 'landscape' | 'portrait') => {
+        if (!isMobileDevice() || !mode || mode === 'auto') return;
+        try {
+            const orient = screen.orientation as any;
+            if (orient && typeof orient.lock === 'function') {
+                await orient.lock(mode);
+            }
+        } catch {
+            // Safe fallback on iOS Safari or browsers blocking orientation lock
+        }
+    };
+
+    const unlockMobileOrientation = () => {
+        if (!isMobileDevice()) return;
+        try {
+            const orient = screen.orientation as any;
+            if (orient && typeof orient.unlock === 'function') {
+                orient.unlock();
+            }
+        } catch {
+            // Ignore unsupported browsers
+        }
+    };
+
     // Toggle Fullscreen using HTML5 Fullscreen API
     const toggleFullscreen = async () => {
         if (!containerRef.current) return;
 
         try {
-            if (!document.fullscreenElement) {
-                await containerRef.current.requestFullscreen();
+            const doc = document as Document & {
+                webkitFullscreenElement?: Element;
+                webkitExitFullscreen?: () => Promise<void>;
+            };
+            const isCurrentlyFullscreen = Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+
+            if (!isCurrentlyFullscreen) {
+                const el = containerRef.current as HTMLDivElement & {
+                    webkitRequestFullscreen?: () => Promise<void>;
+                };
+                if (el.requestFullscreen) {
+                    await el.requestFullscreen();
+                } else if (el.webkitRequestFullscreen) {
+                    await el.webkitRequestFullscreen();
+                }
                 setIsFullscreen(true);
+                await lockMobileOrientation(game.mobileOrientation);
             } else {
-                await document.exitFullscreen();
+                if (doc.exitFullscreen) {
+                    await doc.exitFullscreen();
+                } else if (doc.webkitExitFullscreen) {
+                    await doc.webkitExitFullscreen();
+                }
                 setIsFullscreen(false);
+                unlockMobileOrientation();
             }
         } catch (err) {
             console.error("Fullscreen error:", err);
@@ -174,10 +227,21 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
 
     useEffect(() => {
         const handleFullscreenChange = () => {
-            setIsFullscreen(!!document.fullscreenElement);
+            const doc = document as Document & { webkitFullscreenElement?: Element };
+            const active = Boolean(doc.fullscreenElement || doc.webkitFullscreenElement);
+            setIsFullscreen(active);
+            if (!active) {
+                unlockMobileOrientation();
+            }
         };
         document.addEventListener('fullscreenchange', handleFullscreenChange);
-        return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+        document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+        return () => {
+            document.removeEventListener('fullscreenchange', handleFullscreenChange);
+            document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
+            unlockMobileOrientation();
+        };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const handleReload = () => {
@@ -383,6 +447,19 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
                                 <span className="text-sm font-medium text-white/80">Connecting to {activeDomain}...</span>
                                 <span className="text-xs text-white/50">Loading game files into browser</span>
                             </div>
+                        )}
+
+                        {isFullscreen && (
+                            <button
+                                type="button"
+                                onClick={toggleFullscreen}
+                                aria-label="Exit Fullscreen"
+                                title="Exit Fullscreen"
+                                className="absolute top-3 right-3 z-20 inline-flex items-center gap-1 rounded-full bg-black/70 hover:bg-black/90 text-white/90 border border-white/20 px-3 py-1.5 text-xs font-semibold backdrop-blur-sm cursor-pointer"
+                            >
+                                <Minimize className="w-3.5 h-3.5" />
+                                <span>Exit</span>
+                            </button>
                         )}
 
                         <iframe

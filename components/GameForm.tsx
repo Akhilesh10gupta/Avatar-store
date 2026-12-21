@@ -30,6 +30,7 @@ export default function GameForm({ initialData }: GameFormProps) {
         webPlayUrl: initialData?.webPlayUrl || '',
         webPlayUrlAlternate: initialData?.webPlayUrlAlternate || '',
         openInNewTab: Boolean(initialData?.openInNewTab),
+        mobileOrientation: initialData?.mobileOrientation || 'auto',
         coverImage: initialData?.coverImage || '',
         cardImage: initialData?.cardImage || '',
         icon: initialData?.icon || '',
@@ -203,6 +204,7 @@ export default function GameForm({ initialData }: GameFormProps) {
                 gameplayVideo: gameplayVideoUrl || '',
                 screenshots: screenshotUrls,
                 openInNewTab: Boolean(formData.openInNewTab),
+                mobileOrientation: formData.mobileOrientation || 'auto',
                 // Ensure legacy field is filled if needed, or rely on new fields
                 downloadLink: formData.downloadLinkPC || formData.downloadLinkAndroid || '',
                 userId: user.uid, // Save owner ID
@@ -490,6 +492,31 @@ export default function GameForm({ initialData }: GameFormProps) {
                                         </div>
                                     </label>
                                 </div>
+
+                                {!formData.openInNewTab && (
+                                    <div className="space-y-2 pt-2 border-t border-border/30">
+                                        <label className="text-sm font-medium flex items-center justify-between">
+                                            <span className="flex items-center gap-2">
+                                                <Smartphone className="w-4 h-4 text-cyan-400" />
+                                                Mobile Fullscreen Orientation
+                                            </span>
+                                            <span className="text-xs text-muted-foreground">Mobile Only</span>
+                                        </label>
+                                        <select
+                                            name="mobileOrientation"
+                                            value={formData.mobileOrientation || 'auto'}
+                                            onChange={handleChange}
+                                            className="flex h-10 w-full rounded-md border border-input bg-secondary/50 px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                                        >
+                                            <option value="auto">Auto / Responsive (Default - No forced rotate)</option>
+                                            <option value="landscape">Landscape (Auto-rotate phone on Fullscreen)</option>
+                                            <option value="portrait">Portrait (Keep vertical on Fullscreen)</option>
+                                        </select>
+                                        <p className="text-xs text-muted-foreground">
+                                            Only applies on mobile phones when the user taps Fullscreen. Exits back to Portrait on Back/Exit. Desktop is unaffected.
+                                        </p>
+                                    </div>
+                                )}
                             </>
                         )}
 
