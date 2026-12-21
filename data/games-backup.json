@@ -129,9 +129,9 @@
     "createdAt": "2026-12-21T00:28:24.866Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 2,
     "developer": "Ricky (Ricky97)",
-    "updatedAt": "2026-12-21T00:35:05.600Z"
+    "updatedAt": "2026-12-21T00:35:05.600Z",
+    "downloadCount": 3
   },
   {
     "id": "ruin-circuit-3d",
@@ -463,7 +463,7 @@
     "webPlayUrlAlternate": "",
     "openInNewTab": true,
     "updatedAt": "2026-12-18T17:16:42.367Z",
-    "downloadCount": 3821
+    "downloadCount": 3823
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -501,7 +501,7 @@
     "createdAt": "2026-12-17T10:02:39.035Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 967
+    "downloadCount": 968
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -1263,7 +1263,7 @@
     "createdAt": "2026-12-04T11:40:34.318Z",
     "rating": 3,
     "ratingCount": 2,
-    "downloadCount": 3934
+    "downloadCount": 3935
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1515,7 +1515,7 @@
     "webPlayUrl": "https://www.sankibytes.com/games/hit-machar/",
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
-    "downloadCount": 35132
+    "downloadCount": 35134
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1786,7 +1786,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 7006
+    "downloadCount": 7007
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",

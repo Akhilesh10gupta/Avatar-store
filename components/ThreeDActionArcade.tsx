@@ -13,23 +13,8 @@ import {
   Zap,
 } from 'lucide-react';
 
-export type ActionCategory = 'Racing & Drift' | 'Open World' | 'Action & Sports';
-
-export interface ActionGameCard {
-  id: string;
-  title: string;
-  tagline: string;
-  genre: string;
-  category: ActionCategory;
-  rating: number;
-  plays: string;
-  badge: string;
-  badgeColor: string;
-  cardImage: string;
-  description: string;
-  features: string[];
-  externalPlayUrl?: string;
-}
+export type { ActionCategory, ActionGameCard } from '@/lib/action-games';
+import type { ActionCategory, ActionGameCard } from '@/lib/action-games';
 
 const CATEGORIES: Array<'All' | ActionCategory> = [
   'All',

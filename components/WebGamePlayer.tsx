@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Game } from '@/lib/firestore';
 import { Button } from '@/components/ui/Button';
 import { 
@@ -17,7 +18,8 @@ import {
     Gamepad2,
     ShieldAlert,
     ArrowLeftRight,
-    Server
+    Server,
+    Dices
 } from 'lucide-react';
 import { useAuth } from '@/components/AuthProvider';
 import { addUserXPAction, incrementUserDownloadAction } from '@/app/actions/userActions';
@@ -30,7 +32,25 @@ interface WebGamePlayerProps {
     className?: string;
 }
 
+const INSTANT_PLAY_POOL = [
+    'JwufsbLqsWoQkume00YE', // Awadh Undercity
+    'E54qlj9nPpj0gQB5XSCQ', // Meter Down
+    'hZYrC0hPPgQn37v8aFof', // Sunflower Drive
+    'B5jVnWstVQzs6KiQJp11', // Gali Gali
+    'UOMftvLObo1GuTDiMfHo', // Shuto Edenfall
+    'EvHSENESyfYIWjlPY08v', // Strada: Passo Sera
+    'ruin-circuit-3d',      // Ruin Circuit
+    'kitewake-gp-3d',       // Kitewake GP: Iron Skies
+    'browser-gp-3d',        // Browser GP
+    'venge-io',             // Venge.io
+    'aegis-3d',             // AEGIS
+    'grandprem-io',         // GrandPrem.io
+    'rallyrun-io',          // RallyRun.io
+    'slow-roads-io',        // Slow Roads
+];
+
 export default function WebGamePlayer({ game, autoPlay = false, className = '' }: WebGamePlayerProps) {
+    const router = useRouter();
     const { user } = useAuth();
     const [selectedSource, setSelectedSource] = useState<'primary' | 'alternate'>('primary');
     const [isPlaying, setIsPlaying] = useState(autoPlay);
@@ -144,6 +164,13 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
         setReloadKey(prev => prev + 1);
     };
 
+    const handleNextRandomGame = () => {
+        const candidates = INSTANT_PLAY_POOL.filter((id) => id !== game.id);
+        if (candidates.length === 0) return;
+        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+        router.push(autoPlay ? `/play/${pick}` : `/game/${pick}#online-player`);
+    };
+
     if (!activeUrl) {
         return null;
     }
@@ -214,6 +241,17 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
                             <span className="hidden sm:inline">Theatre</span>
                         </Link>
                     )}
+
+                    {/* Quick Next / Random Game Switcher */}
+                    <button
+                        type="button"
+                        onClick={handleNextRandomGame}
+                        title="Jump to another random instant browser game"
+                        className="p-2 px-2.5 sm:px-3 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs transition-colors border border-amber-400/30 flex items-center gap-1.5 font-semibold cursor-pointer"
+                    >
+                        <Dices className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">Next Game</span>
+                    </button>
 
                     {/* Fullscreen Toggle */}
                     {isPlaying && (

@@ -6,8 +6,10 @@ import { useSearchParams } from "next/navigation";
 import { Calendar, Clock, ChevronRight, ArrowLeft, ArrowRight } from "lucide-react";
 import type { BlogPost } from "@/lib/blogData";
 
+type BlogCardItem = Omit<BlogPost, 'content'>;
+
 interface BlogListClientProps {
-    posts: BlogPost[];
+    posts: BlogCardItem[];
 }
 
 const POSTS_PER_PAGE = 7; // 1 featured post + 6 grid posts on page 1
@@ -45,17 +47,17 @@ export default function BlogListClient({ posts: allPosts }: BlogListClientProps)
         <>
             {/* Featured Post (Only rendered on Page 1) */}
             {featuredPost && (
-                <div className="group relative overflow-hidden rounded-2xl border border-white/5 bg-[#0a0a0a]/80 p-1 backdrop-blur-xl transition-all duration-500 hover:border-violet-500/30 hover:shadow-[0_0_30px_rgba(139,92,246,0.1)]">
-                    <div className="absolute inset-0 bg-gradient-to-r from-violet-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
-                    <Link href={`/blog/${featuredPost.slug}`} prefetch={false} className="grid md:grid-cols-[1.2fr_1fr] gap-8 p-6 md:p-8 relative z-10">
+                <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d0e14] p-1 transition-colors duration-200 hover:border-violet-500/35">
+                    <Link href={`/blog/${featuredPost.slug}`} prefetch={false} className="grid md:grid-cols-[1.2fr_1fr] gap-6 md:gap-8 p-5 md:p-8 relative">
                         {/* Image */}
-                        <div className="relative aspect-[16/10] md:aspect-auto md:h-[350px] overflow-hidden rounded-xl border border-white/5">
+                        <div className="relative aspect-[16/10] md:aspect-auto md:h-[350px] overflow-hidden rounded-xl border border-white/10 bg-slate-950">
                             <Image
                                 src={featuredPost.coverImage}
                                 alt={featuredPost.title}
                                 fill
-                                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                className="object-cover transition-transform duration-300 group-hover:scale-105"
                                 priority
+                                decoding="async"
                             />
                         </div>
                         {/* Meta & Info */}
@@ -101,22 +103,24 @@ export default function BlogListClient({ posts: allPosts }: BlogListClientProps)
             )}
 
             {/* Grid of Other Posts */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                 {gridPosts.map((post) => (
                     <div
                         key={post.slug}
-                        className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/5 bg-[#0a0a0a]/50 backdrop-blur-xl transition-all duration-300 hover:border-violet-500/20 hover:bg-[#0a0a0a]/80"
+                        className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0d0e14] transition-colors duration-200 hover:border-violet-500/30 hover:bg-[#12141c] [content-visibility:auto] [contain-intrinsic-size:auto_420px]"
                     >
                         <Link href={`/blog/${post.slug}`} prefetch={false} className="flex flex-col h-full">
                             {/* Image */}
-                            <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl border-b border-white/5">
+                            <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl border-b border-white/10 bg-slate-950">
                                 <Image
                                     src={post.coverImage}
                                     alt={post.title}
                                     fill
-                                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="object-cover transition-transform duration-300 group-hover:scale-105"
                                 />
-                                <span className={`absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold border backdrop-blur-md ${getCategoryStyles(post.category)}`}>
+                                <span className={`absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold border bg-slate-950/90 ${getCategoryStyles(post.category)}`}>
                                     {post.category}
                                 </span>
                             </div>
@@ -190,7 +194,7 @@ export default function BlogListClient({ posts: allPosts }: BlogListClientProps)
                         </span>
                     )}
 
-                    <span className="text-sm font-semibold text-white/60 bg-[#0a0a0a] border border-white/10 px-4 py-2.5 rounded-xl backdrop-blur-md">
+                    <span className="text-sm font-semibold text-white/60 bg-[#0d0e14] border border-white/10 px-4 py-2.5 rounded-xl">
                         Page <span className="text-violet-400">{currentPage}</span> of <span className="text-white">{totalPages}</span>
                     </span>
 

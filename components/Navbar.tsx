@@ -44,14 +44,15 @@ const Navbar = () => {
                 </Link>
 
                 {/* Desktop Navigation */}
-                <div className="hidden md:flex items-center gap-8 text-sm font-medium text-white/70">
+                <div className="hidden md:flex items-center gap-6 text-sm font-medium text-white/70">
                     <Link href="/" prefetch={false} className="hover:text-white transition-colors">Store</Link>
                     <Link href="/browse" prefetch={false} className="hover:text-white transition-colors">Browse</Link>
-                    <Link href="/3d-action" prefetch={false} className="hover:text-white transition-colors flex items-center gap-1.5 text-white">
+                    <Link href="/3d-action" prefetch={false} className="hover:text-white transition-colors flex items-center gap-1.5 text-white font-semibold">
                         <span>🕹️</span> 3D Action
                     </Link>
+                    <Link href="/racing-games" prefetch={false} className="hover:text-white transition-colors">Racing</Link>
+                    <Link href="/indian-games" prefetch={false} className="hover:text-white transition-colors">Indian</Link>
                     <Link href="/blog" prefetch={false} className="hover:text-white transition-colors">Blog</Link>
-                    <Link href="/about" prefetch={false} className="hover:text-white transition-colors">About</Link>
                 </div>
 
                 {/* Right Actions (Desktop) */}

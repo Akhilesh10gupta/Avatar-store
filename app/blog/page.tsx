@@ -21,8 +21,20 @@ export default async function BlogHome() {
         posts = await getBlogPostsAdmin(false);
     }
 
+    // Slim props passed to Client Component to only fields rendered in blog cards
+    const cardPosts = posts.map((post) => ({
+        slug: post.slug,
+        title: post.title,
+        description: post.description,
+        category: post.category,
+        date: post.date,
+        author: post.author,
+        readTime: post.readTime,
+        coverImage: post.coverImage,
+    }));
+
     return (
-        <div className="space-y-12 pb-12">
+        <div className="space-y-10 pb-12">
             {/* Header Section */}
             <div className="text-center md:text-left space-y-4 max-w-3xl">
                 <h1 className="text-4xl md:text-5xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
@@ -34,7 +46,7 @@ export default async function BlogHome() {
             </div>
 
             <Suspense fallback={<div className="text-sm text-muted-foreground">Loading articles...</div>}>
-                <BlogListClient posts={posts} />
+                <BlogListClient posts={cardPosts} />
             </Suspense>
         </div>
     );

@@ -13,7 +13,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const coreRoutes = [
         { route: '', priority: 1.0, freq: 'daily' as const },
         { route: '/3d-action', priority: 0.9, freq: 'daily' as const },
+        { route: '/racing-games', priority: 0.9, freq: 'daily' as const },
+        { route: '/indian-games', priority: 0.9, freq: 'daily' as const },
         { route: '/browse', priority: 0.9, freq: 'daily' as const },
+        { route: '/submit-game', priority: 0.7, freq: 'monthly' as const },
         { route: '/top-rated', priority: 0.8, freq: 'weekly' as const },
         { route: '/new-arrivals', priority: 0.8, freq: 'weekly' as const },
         { route: '/blog', priority: 0.8, freq: 'daily' as const },

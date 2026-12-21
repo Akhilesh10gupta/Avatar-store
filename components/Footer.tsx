@@ -91,12 +91,13 @@ export default function Footer() {
                         <ul className="space-y-4 text-sm text-muted-foreground">
                             {[
                                 { label: 'Store', href: '/' },
+                                { label: '3D Action Arcade', href: '/3d-action' },
+                                { label: '3D Racing Games', href: '/racing-games' },
+                                { label: 'Indian Viral Games', href: '/indian-games' },
                                 { label: 'Browse Games', href: '/browse' },
                                 { label: 'Top Rated', href: '/top-rated' },
                                 { label: 'New Arrivals', href: '/new-arrivals' },
-                                { label: 'Community Feed', href: '/community' },
                                 { label: 'Gaming Blog', href: '/blog' },
-                                { label: 'Meet the Developer', href: '/developer' },
                             ].map((link, idx) => (
                                 <li key={idx}>
                                     <Link href={link.href} prefetch={false} className="hover:text-white transition-all duration-300 flex items-center gap-2 group hover:translate-x-1">
@@ -113,6 +114,9 @@ export default function Footer() {
                         <h4 className="text-white font-bold mb-6">Support</h4>
                         <ul className="space-y-4 text-sm text-muted-foreground">
                             {[
+                                { label: 'Submit Your Game', href: '/submit-game' },
+                                { label: 'Community Feed', href: '/community' },
+                                { label: 'Meet the Developer', href: '/developer' },
                                 { label: 'Help Center', href: '/help-center' },
                                 { label: 'Terms of Service', href: '/legal/terms' },
                                 { label: 'Privacy Policy', href: '/legal/privacy' },

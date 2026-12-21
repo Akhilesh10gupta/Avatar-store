@@ -1,0 +1,120 @@
+'use server';
+
+import nodemailer from 'nodemailer';
+
+export interface GameSubmissionInput {
+  title: string;
+  gameUrl: string;
+  coverUrl?: string;
+  category: string;
+  mobileReady: string;
+  creatorName: string;
+  contactHandle: string;
+  notes?: string;
+  websiteHp?: string; // Hidden honeypot field against spam bots
+}
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function isValidHttpUrl(value: string): boolean {
+  try {
+    const parsed = new URL(value.trim());
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Emails creator game submissions directly to AvatarPlay's inbox.
+ * Uses zero Cloudinary storage and zero Firestore reads/writes.
+ */
+export async function submitIndieGameAction(
+  input: GameSubmissionInput
+): Promise<{ success: boolean; message: string }> {
+  if (input.websiteHp && input.websiteHp.trim().length > 0) {
+    return { success: true, message: 'Submission received!' };
+  }
+
+  const title = (input.title || '').trim();
+  const gameUrl = (input.gameUrl || '').trim();
+  const coverUrl = (input.coverUrl || '').trim();
+  const creatorName = (input.creatorName || '').trim();
+  const contactHandle = (input.contactHandle || '').trim();
+
+  if (!title || title.length < 2 || title.length > 100) {
+    return { success: false, message: 'Please enter a valid game title.' };
+  }
+  if (!isValidHttpUrl(gameUrl)) {
+    return { success: false, message: 'Please enter a valid https:// playable game URL.' };
+  }
+  if (coverUrl && !isValidHttpUrl(coverUrl)) {
+    return { success: false, message: 'Cover artwork URL must start with https:// or leave it blank.' };
+  }
+  if (!creatorName || !contactHandle) {
+    return { success: false, message: 'Please enter your name/studio and email or Instagram handle.' };
+  }
+
+  const emailUser = process.env.EMAIL_USER;
+  const emailPass = process.env.EMAIL_PASS;
+  if (!emailUser || !emailPass) {
+    return {
+      success: false,
+      message: 'Submission service is temporarily unavailable. Please DM @gamer__lens on Instagram or email avatarplay.in@gmail.com.',
+    };
+  }
+
+  try {
+    const transporter = nodemailer.createTransport({
+      host: 'smtp.gmail.com',
+      port: 465,
+      secure: true,
+      auth: {
+        user: emailUser,
+        pass: emailPass,
+      },
+    });
+
+    const targetEmail = emailUser || 'avatarplay.in@gmail.com';
+    const html = `
+      <div style="font-family: Arial, sans-serif; color: #111827; max-width: 620px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px;">
+        <h2 style="margin-top: 0; color: #0891b2;">🎮 New Indie Game Submission — AvatarPlay.in</h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <tr><td style="padding: 8px 0; font-weight: bold; width: 150px;">Game Title:</td><td>${escapeHtml(title)}</td></tr>
+          <tr><td style="padding: 8px 0; font-weight: bold;">Play URL:</td><td><a href="${escapeHtml(gameUrl)}">${escapeHtml(gameUrl)}</a></td></tr>
+          <tr><td style="padding: 8px 0; font-weight: bold;">Category:</td><td>${escapeHtml(input.category || 'Other')}</td></tr>
+          <tr><td style="padding: 8px 0; font-weight: bold;">Mobile Support:</td><td>${escapeHtml(input.mobileReady || 'Desktop & Mobile')}</td></tr>
+          <tr><td style="padding: 8px 0; font-weight: bold;">Cover Image Link:</td><td>${coverUrl ? `<a href="${escapeHtml(coverUrl)}">${escapeHtml(coverUrl)}</a>` : 'Not provided (can ask on reply)'}</td></tr>
+          <tr><td style="padding: 8px 0; font-weight: bold;">Creator / Studio:</td><td>${escapeHtml(creatorName)}</td></tr>
+          <tr><td style="padding: 8px 0; font-weight: bold;">Contact / IG:</td><td>${escapeHtml(contactHandle)}</td></tr>
+        </table>
+        ${input.notes ? `<div style="margin-top: 14px; padding: 12px; background: #f3f4f6; border-radius: 8px;"><strong>Notes / Controls:</strong><br/>${escapeHtml(input.notes).replace(/\n/g, '<br/>')}</div>` : ''}
+      </div>
+    `;
+
+    await transporter.sendMail({
+      from: `"Avatar Play Submissions" <${emailUser}>`,
+      to: targetEmail,
+      subject: `[Game Submission] ${title} by ${creatorName}`,
+      html,
+    });
+
+    return {
+      success: true,
+      message: 'Submitted! We will review your game for Homepage or 3D Action Arcade and contact you soon.',
+    };
+  } catch (err) {
+    console.error('Submit game email error:', err);
+    return {
+      success: false,
+      message: 'Could not deliver submission right now. Please DM @gamer__lens on Instagram or email avatarplay.in@gmail.com.',
+    };
+  }
+}
