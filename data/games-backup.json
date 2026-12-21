@@ -28,7 +28,7 @@
     "genre": "3D Pursuit Racing",
     "developer": "Apex Velocity Studios",
     "updatedAt": "2026-11-28T11:20:30.549Z",
-    "downloadCount": 897
+    "downloadCount": 904
   },
   {
     "id": "tactical-infiltrator-3d",
@@ -95,6 +95,45 @@
     "updatedAt": "2026-12-20T09:24:41.255Z"
   },
   {
+    "id": "JwufsbLqsWoQkume00YE",
+    "title": "Awadh Undercity – Play Free 3D Bike Racing & Open World Game Online",
+    "description": "Awadh Undercity – Explore Lucknow in an Open World 3D Bike Game\n\nWelcome to Awadh Undercity, an exciting 3D open-world Indian city game inspired by the streets, culture and heritage of Lucknow! 🏍️\n\nGet ready to explore the Nawabon ka Shehar, ride powerful bikes, complete challenging missions and experience an exciting virtual version of Lucknow.\n\nFrom thrilling street races to delivery missions and city exploration, Awadh Undercity brings multiple gaming experiences together in one game.\n\n🎮 Game Features\n\n- Open World City: Explore a 3D environment inspired by Lucknow.\n- Bike Riding: Ride different bikes and enjoy realistic-style driving controls.\n- Street Racing: Challenge your friends and compete in exciting races.\n- Delivery Missions: Complete delivery challenges within the given time.\n- Action Missions: Experience exciting combat and rescue missions.\n- Lucknow Darshan: Discover famous places and landmarks around the city.\n- Custom Settings: Choose your rider, bike, location, time and graphics quality.\n- Interactive Map: Explore different areas of the virtual city.\n- Radio & Sound: Enjoy in-game radio and sound effects.\n\n🏁 Available Game Modes\n\n1. Race Mode – Race against others and try to win exciting challenges.\n\n2. Delivery Mode – Complete delivery missions and reach your destination on time.\n\n3. Raat-e-Qayamat – Take on action-packed missions and challenging enemies.\n\n4. Lucknow Darshan – Explore famous locations and enjoy the beauty of Lucknow.\n\n🕹️ How to Play\n\n1. Open Awadh Undercity.\n2. Select your favourite game mode.\n3. Choose your bike and rider.\n4. Select your location and graphics settings.\n5. Start your journey through the streets of Lucknow!\n\n🌐 Play Awadh Undercity Online on AvatarPlay\n\nLooking for Awadh Undercity Game Online? Play this exciting Indian 3D bike and open-world city game on AvatarPlay.\n\nExplore Lucknow, ride bikes, complete missions and enjoy an Indian city gaming experience directly in your browser.\n\nNo traditional installation required. Just visit AvatarPlay and start playing!\n\nPlay Now: https://avatarplay.in/\n\nGame Name: Awadh Undercity\n\nGenre: Open World, Racing, Simulation, Action\n\nCategory: Driving / Simulation\n\nPlatform: Web Browser",
+    "genre": "Arcade",
+    "releaseDate": "2026",
+    "platform": "Web",
+    "downloadLinkPC": "",
+    "downloadLinkAndroid": "",
+    "webPlayUrl": "https://sssricky97.github.io/awadh-undercity/",
+    "webPlayUrlAlternate": "https://sssricky97.github.io/awadh-undercity/",
+    "openInNewTab": false,
+    "coverImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797812901/covers/hfh3csnug7stgplzzemd.png",
+    "cardImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797812903/cards/yhiqbm0ccductsnaaq6j.png",
+    "icon": "",
+    "gameplayVideo": "https://www.instagram.com/reel/DhKEbI7yn8k/?avpt=MWh6bDNib2pzbWd5dg==",
+    "screenshots": [],
+    "systemRequirements": {
+      "os": "Windows 10",
+      "processor": "",
+      "memory": "",
+      "graphics": "",
+      "storage": ""
+    },
+    "systemRequirementsAndroid": {
+      "os": "",
+      "processor": "",
+      "memory": "",
+      "storage": ""
+    },
+    "downloadLink": "",
+    "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
+    "createdAt": "2026-12-21T00:28:24.866Z",
+    "rating": 5,
+    "ratingCount": 1,
+    "downloadCount": 2,
+    "developer": "Ricky (Ricky97)",
+    "updatedAt": "2026-12-21T00:35:05.600Z"
+  },
+  {
     "id": "ruin-circuit-3d",
     "cardImage": "/games/ruin-circuit-card.webp",
     "webPlayUrl": "https://ruin-circuit.vercel.app/",
@@ -121,9 +160,9 @@
     "coverImage": "/games/ruin-circuit-cover.webp",
     "genre": "3D Sci-Fi Mech Action",
     "developer": "Ruin Circuit Indie Team",
-    "downloadCount": 18400,
     "openInNewTab": false,
-    "updatedAt": "2026-12-20T09:13:42.522Z"
+    "updatedAt": "2026-12-20T09:13:42.522Z",
+    "downloadCount": 18408
   },
   {
     "id": "kitewake-gp-3d",
@@ -131,10 +170,8 @@
     "webPlayUrl": "https://kitewake-iron-skies.vercel.app/",
     "releaseDate": "2026-12",
     "icon": "/games/kitewake-gp-card.webp",
-    "rating": 4.9,
     "description": "Play Kitewake GP: Iron Skies online free in your browser! Pilot an ultra-fast anti-gravity sky racer high above towering iron bridges, carve through floating sky-gates across 3 intense laps against 6 racers, fire weapons, and hit precision airbrakes without downloading anything.\n\nBuilt with lightweight Three.js WebGL graphics, Kitewake GP loads almost instantaneously right inside AvatarPlay for high-fps desktop arcade racing.\n\n## Game Features\n- 3-lap aerial GP circuit races featuring 6 competitive sky-pod racers\n- Built-in combat weapons ([Space]) alongside airbrakes ([Q] / [E]) and speed boost ([Shift])\n- Crisp stylized cel-shaded Three.js 3D skies and instant embed playback\n- Zero downloads or installs — play free right in your desktop browser\n\n## How to Play\n- Steer with A/D or Left/Right Arrow keys, press Q and E for sharp airbrake corners\n- Hold Shift to fire your boost, press Space to fire onboard weapons at rival racers, and Esc to pause",
     "hiddenFromHome": true,
-    "ratingCount": 59,
     "title": "Kitewake GP: Iron Skies – Play Free 3D Anti-Gravity Racing Game Online",
     "platform": "Web",
     "screenshots": [
@@ -152,9 +189,11 @@
     "coverImage": "/games/kitewake-gp-cover.webp",
     "genre": "3D Anti-Gravity Sky Racing",
     "developer": "Kitewake Indie Dev",
-    "downloadCount": 15300,
     "openInNewTab": false,
-    "updatedAt": "2026-12-20T09:13:42.522Z"
+    "updatedAt": "2026-12-20T09:13:42.522Z",
+    "rating": 4.901666666666667,
+    "ratingCount": 60,
+    "downloadCount": 15308
   },
   {
     "id": "formula-racer-3d",
@@ -223,7 +262,7 @@
     "createdAt": "2026-12-20T08:18:04.920Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 11
+    "downloadCount": 100
   },
   {
     "id": "hZYrC0hPPgQn37v8aFof",
@@ -261,7 +300,7 @@
     "createdAt": "2026-12-19T07:54:23.644Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 204
+    "downloadCount": 242
   },
   {
     "id": "aegis-3d",
@@ -292,7 +331,7 @@
     "developer": "mnimiy",
     "openInNewTab": false,
     "updatedAt": "2026-12-19T07:17:52.764Z",
-    "downloadCount": 21524
+    "downloadCount": 21540
   },
   {
     "id": "summit-rumble-3d",
@@ -424,7 +463,7 @@
     "webPlayUrlAlternate": "",
     "openInNewTab": true,
     "updatedAt": "2026-12-18T17:16:42.367Z",
-    "downloadCount": 3608
+    "downloadCount": 3821
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -462,7 +501,7 @@
     "createdAt": "2026-12-17T10:02:39.035Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 869
+    "downloadCount": 967
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -500,7 +539,7 @@
     "createdAt": "2026-12-17T07:44:26.515Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 126
+    "downloadCount": 135
   },
   {
     "id": "UOMftvLObo1GuTDiMfHo",
@@ -539,7 +578,7 @@
     "coverImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797521759/covers/aovuscvqa4zcpovqhgld.png",
     "openInNewTab": false,
     "updatedAt": "2026-12-17T15:36:02.635Z",
-    "downloadCount": 1731
+    "downloadCount": 1774
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -574,9 +613,9 @@
     "downloadLink": "",
     "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
     "createdAt": "2026-12-15T12:12:30.319Z",
-    "rating": 5,
-    "ratingCount": 1,
-    "downloadCount": 5675
+    "rating": 4.5,
+    "ratingCount": 2,
+    "downloadCount": 5845
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -615,7 +654,7 @@
     "developer": "EarthToJake (Swingverse)",
     "title": "Swingverse (2.5D City Swing)",
     "updatedAt": "2026-12-17T04:43:24.002Z",
-    "downloadCount": 1404
+    "downloadCount": 1439
   },
   {
     "id": "browser-gp-3d",
@@ -646,7 +685,7 @@
     "updatedAt": "2026-12-12T16:57:01.493Z",
     "rating": 4.900719424460432,
     "ratingCount": 139,
-    "downloadCount": 32057
+    "downloadCount": 32077
   },
   {
     "id": "venge-io",
@@ -677,7 +716,7 @@
     "updatedAt": "2026-12-12T16:15:48.809Z",
     "rating": 4.900473933649289,
     "ratingCount": 211,
-    "downloadCount": 26459
+    "downloadCount": 26460
   },
   {
     "id": "metro-city-crime-3d",
@@ -776,7 +815,7 @@
     "createdAt": "2026-12-11T12:02:28.155Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1174
+    "downloadCount": 1207
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -900,7 +939,7 @@
     "developer": "Mindblown AI",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 49319
+    "downloadCount": 49320
   },
   {
     "id": "storm-race-3d",
@@ -962,7 +1001,7 @@
     "developer": "Slow Roads",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 95461
+    "downloadCount": 95462
   },
   {
     "id": "shopify-skate-3d",
@@ -993,7 +1032,7 @@
     "developer": "Shopify Interactive",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 41625
+    "downloadCount": 41627
   },
   {
     "id": "rallyrun-io",
@@ -1024,7 +1063,7 @@
     "developer": "RallyRun.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 54249
+    "downloadCount": 54252
   },
   {
     "id": "outpost-horizon-3d",
@@ -1055,7 +1094,7 @@
     "developer": "Outpost Horizon",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 44176
+    "downloadCount": 44180
   },
   {
     "id": "grandprem-io",
@@ -1086,7 +1125,7 @@
     "developer": "GrandPrem.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 68435
+    "downloadCount": 68436
   },
   {
     "id": "dirtbound-3d",
@@ -1148,7 +1187,7 @@
     "developer": "DailyLap.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 39229
+    "downloadCount": 39230
   },
   {
     "id": "P1Om9hepxzXO7QOXBkpV",
@@ -1185,7 +1224,7 @@
     "createdAt": "2026-12-07T05:32:07.980Z",
     "rating": 4,
     "ratingCount": 1,
-    "downloadCount": 1344
+    "downloadCount": 1363
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -1224,7 +1263,7 @@
     "createdAt": "2026-12-04T11:40:34.318Z",
     "rating": 3,
     "ratingCount": 2,
-    "downloadCount": 3870
+    "downloadCount": 3934
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1261,7 +1300,7 @@
     "createdAt": "2026-12-01T10:02:22.566Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1401
+    "downloadCount": 1414
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -1298,7 +1337,7 @@
     "createdAt": "2026-12-01T09:12:01.870Z",
     "rating": 0,
     "ratingCount": 0,
-    "downloadCount": 1495
+    "downloadCount": 1514
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1368,7 +1407,7 @@
     "gameplayVideo": "https://www.instagram.com/reel/DgXZ1MUhuzH/?utm_source=ig_web_copy_link",
     "updatedAt": "2026-12-01T02:26:30.693Z",
     "ratingCount": 2,
-    "downloadCount": 563
+    "downloadCount": 568
   },
   {
     "id": "urban-syndicate-3d",
@@ -1438,7 +1477,7 @@
     "updatedAt": "2026-11-29T12:22:39.547Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 782
+    "downloadCount": 789
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -1476,7 +1515,7 @@
     "webPlayUrl": "https://www.sankibytes.com/games/hit-machar/",
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
-    "downloadCount": 34857
+    "downloadCount": 35132
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1507,7 +1546,7 @@
     "ratingCount": 169,
     "hiddenFromHome": true,
     "updatedAt": "2026-11-27T17:35:00.319Z",
-    "downloadCount": 819
+    "downloadCount": 821
   },
   {
     "id": "CyMWSp2jGoOqqDiCTXL6",
@@ -1544,7 +1583,7 @@
     "ratingCount": 2,
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
-    "downloadCount": 1993
+    "downloadCount": 2014
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1582,7 +1621,7 @@
     "ratingCount": 1,
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
-    "downloadCount": 284
+    "downloadCount": 291
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -1662,7 +1701,7 @@
       "/media/zzc2zdyiq28ryqocr9yl.webp",
       "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
-    "downloadCount": 1797
+    "downloadCount": 1806
   },
   {
     "id": "BjFDTUCHIOppFD87xcqb",
@@ -1704,7 +1743,7 @@
     },
     "updatedAt": "2026-11-05T17:00:17.615Z",
     "cardImage": "/media/vbczddccowjakorbywno.webp",
-    "downloadCount": 176
+    "downloadCount": 177
   },
   {
     "id": "YotyCfjOlFnJf3qqbylV",
@@ -1747,7 +1786,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 6938
+    "downloadCount": 7006
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -1902,7 +1941,7 @@
     "cardImage": "/media/brvzrihgoref6tfv6mnj.webp",
     "coverImage": "/media/h8fhktovoej5lclowx3y.webp",
     "icon": "/media/zyjhoz4dlwquf3uwz8ip.webp",
-    "downloadCount": 2777
+    "downloadCount": 2778
   },
   {
     "id": "GCpsTTv5MGjCpMw00zKD",
@@ -1938,7 +1977,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11797
+    "downloadCount": 11805
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -2084,7 +2123,7 @@
     "cardImage": "/media/grpisduxymc8uh6v0du3.webp",
     "coverImage": "/media/ykwg236spu42u5dwcyyk.webp",
     "icon": "/media/ni6lexka3ne0mdma0fv4.webp",
-    "downloadCount": 955
+    "downloadCount": 958
   },
   {
     "id": "v0iLnYnxGTNhALMb1kvY",
@@ -2119,7 +2158,7 @@
     "updatedAt": "2026-07-16T05:26:43.112Z",
     "coverImage": "/media/blhzt5amoekqbcsjjane.webp",
     "icon": "/media/jwtxxiiuclbrbcq8kmk7.webp",
-    "downloadCount": 674
+    "downloadCount": 676
   },
   {
     "id": "4afYRLkLvG6DmmktCg3Q",
@@ -2157,7 +2196,7 @@
       "/media/wvxjwtncdiywc1fxtje0.webp",
       "/media/g4guywww2nqcamq9pvcx.webp"
     ],
-    "downloadCount": 1151
+    "downloadCount": 1152
   },
   {
     "id": "YPa6yiIhGAFoT73KzVKF",
@@ -2197,7 +2236,7 @@
       "/media/toszxg5ldkyqvsw0cjmp.webp",
       "/media/odduittm0fvvfbwua8uv.webp"
     ],
-    "downloadCount": 5415
+    "downloadCount": 5418
   },
   {
     "id": "nTbxEaazWzjtdOrXTtL5",
@@ -2272,7 +2311,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18908
+    "downloadCount": 18924
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
@@ -2311,7 +2350,7 @@
       "/media/fe57u31rneq3dejla0lj.webp",
       "/media/sjhws6cnxwothjqh7jvn.webp"
     ],
-    "downloadCount": 498
+    "downloadCount": 499
   },
   {
     "id": "uAsn0rDV1GPJGElQMOeD",
@@ -2346,7 +2385,7 @@
     "ratingCount": 5,
     "coverImage": "/media/hdf3fvkbz9qm99tqfxtw.webp",
     "icon": "/media/gvp5qbqqzbknoav425yb.webp",
-    "downloadCount": 947
+    "downloadCount": 949
   },
   {
     "id": "9hGOLHCGUVwBzlfoqfIp",
@@ -2381,7 +2420,7 @@
     "updatedAt": "2026-07-16T05:24:41.277Z",
     "coverImage": "/media/zt1upzjdlie4huz9a7gf.webp",
     "icon": "/media/fju1fohfpgwr3bb6tlgn.webp",
-    "downloadCount": 2378
+    "downloadCount": 2379
   },
   {
     "id": "GyebY17hD7xyv9EpWZOo",

@@ -3,6 +3,7 @@ import StarRating from "@/components/StarRating";
 import ReviewSection from "@/components/ReviewSection";
 import DownloadButton from "@/components/DownloadButton";
 import PlayOnlineButton from "@/components/PlayOnlineButton";
+import ShareGameButton from "@/components/ShareGameButton";
 import AdsterraNative from "@/components/AdsterraNative";
 import { Button } from "@/components/ui/Button";
 import { Monitor, Cpu, HardDrive, MemoryStick, Image as ImageIcon, ArrowLeft, Smartphone, Download, Wrench, ShieldCheck, ShieldAlert, Globe, Play, Gamepad2, ExternalLink, Layers, FileText } from "lucide-react";
@@ -282,6 +283,12 @@ export default async function GameDetails({ params }: { params: Promise<{ id: st
                                 platform="Android"
                             />
                         )}
+
+                        <ShareGameButton
+                            gameId={game.id!}
+                            title={game.title}
+                            platform={game.platform}
+                        />
                     </div>
                 </div>
             </div>
