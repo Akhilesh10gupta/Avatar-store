@@ -457,7 +457,7 @@ export default function SuperAdminPage() {
                                                 <div className="text-xs text-muted-foreground">{m.email}</div>
                                             </td>
                                             <td className="p-4">{m.subject}</td>
-                                            <td className="p-4 text-white/70 truncate max-w-xs">{m.message}</td>
+                                            <td className="p-4 text-white/70 whitespace-pre-line break-words max-w-md text-xs leading-relaxed">{m.message}</td>
                                             <td className="p-4 text-muted-foreground text-xs">{new Date(m.createdAt).toLocaleDateString()}</td>
                                         </tr>
                                     ))}
