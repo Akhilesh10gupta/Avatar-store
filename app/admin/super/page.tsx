@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '@/components/AuthProvider';
 import {
     getAllGamesAdminAction,
+    getAdminOverviewStatsAction,
     getContactMessagesAction,
     getSubscribersAction,
     getAllUsersAction,
@@ -16,7 +17,7 @@ import { deleteGameAction } from '@/app/actions/gameActions';
 import { deletePostAction, getPostsAction } from '@/app/actions/communityActions';
 import { Game, ContactMessage, UserProfile, Post } from '@/lib/firestore';
 import { useRouter } from 'next/navigation';
-import { Monitor, Smartphone, Download, Star, Users, ArrowUpRight, ShieldAlert, Mail, User, Trash2, Pencil, BookOpen, Loader2 } from 'lucide-react';
+import { Monitor, Smartphone, Download, Star, Users, ArrowUpRight, ShieldAlert, Mail, User, Trash2, Pencil, BookOpen, Loader2, RefreshCw } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
@@ -55,6 +56,26 @@ export default function SuperAdminPage() {
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 10;
 
+    // Lazy-loading & quota-saving state
+    const [overviewLoaded, setOverviewLoaded] = useState(false);
+    const [tabLoading, setTabLoading] = useState(false);
+    const [loadedTabs, setLoadedTabs] = useState<Record<'games' | 'subscribers' | 'inbox' | 'users' | 'posts' | 'blogs', boolean>>({
+        games: false,
+        subscribers: false,
+        inbox: false,
+        users: false,
+        posts: false,
+        blogs: false
+    });
+    const [tabCounts, setTabCounts] = useState<Record<'games' | 'subscribers' | 'inbox' | 'users' | 'posts' | 'blogs', number>>({
+        games: 0,
+        subscribers: 0,
+        inbox: 0,
+        users: 0,
+        posts: 0,
+        blogs: 0
+    });
+
     // Stats
     const [stats, setStats] = useState({
         totalGames: 0,
@@ -64,57 +85,99 @@ export default function SuperAdminPage() {
         totalUsers: 0
     });
 
+    const isAdmin = Boolean(user?.email && ADMIN_EMAILS.includes(user.email));
+
     useEffect(() => {
-        if (!authLoading) {
-            if (!user || (user.email && !ADMIN_EMAILS.includes(user.email))) {
-                // Redirect unauthorized users
-                router.push('/');
-            }
+        if (!authLoading && !isAdmin) {
+            // Redirect unauthorized users before any admin DB calls
+            router.push('/');
         }
-    }, [user, authLoading, router]);
+    }, [authLoading, isAdmin, router]);
 
     useEffect(() => {
-        const load = async () => {
+        if (authLoading || !isAdmin || overviewLoaded) return;
+
+        const loadOverview = async () => {
             try {
-                // Parallel fetch
-                const [gamesData, subscribersData, messagesData, usersData, postsData, blogsData] = await Promise.all([
-                    getAllGamesAdminAction(),
-                    getSubscribersAction(),
-                    getContactMessagesAction(),
-                    getAllUsersAction(),
-                    getPostsAction(),
-                    getAllBlogPostsAdminAction()
-                ]);
+                const overview = await getAdminOverviewStatsAction(false);
+                if (overview) {
+                    setGames(overview.games);
+                    setStats({
+                        totalGames: overview.counts.games,
+                        totalDownloads: overview.counts.downloads,
+                        totalSubscribers: overview.counts.subscribers,
+                        avgRating: overview.counts.avgRating,
+                        totalUsers: overview.counts.users
+                    });
+                    setTabCounts({
+                        games: overview.counts.games,
+                        users: overview.counts.users,
+                        posts: overview.counts.posts,
+                        blogs: overview.counts.blogs,
+                        subscribers: overview.counts.subscribers,
+                        inbox: overview.counts.messages
+                    });
+                    setLoadedTabs(prev => ({ ...prev, games: true }));
+                }
+            } catch (e) {
+                console.error(e);
+            } finally {
+                setOverviewLoaded(true);
+                setLoading(false);
+            }
+        };
+        loadOverview();
+    }, [authLoading, isAdmin, overviewLoaded]);
 
+    const fetchTabData = useCallback(async (
+        tab: 'games' | 'subscribers' | 'inbox' | 'users' | 'posts' | 'blogs',
+        forceRefresh: boolean = false
+    ) => {
+        if (!isAdmin) return;
+        if (!forceRefresh && loadedTabs[tab]) return;
+
+        setTabLoading(true);
+        try {
+            if (tab === 'games') {
+                const gamesData = await getAllGamesAdminAction(forceRefresh);
                 setGames(gamesData);
-                setSubscribers(subscribersData);
-                setMessages(messagesData);
-                setUsers(usersData);
-                setPosts(postsData);
-                setBlogs(blogsData);
-
-                // Calculate Stats
                 const totalDl = gamesData.reduce((acc: number, g: any) => acc + (g.downloadCount || 0), 0);
                 const avgR = gamesData.length > 0
                     ? gamesData.reduce((acc: number, g: any) => acc + (g.rating || 0), 0) / gamesData.length
                     : 0;
-
-                setStats({
-                    totalGames: gamesData.length,
-                    totalDownloads: totalDl,
-                    totalSubscribers: subscribersData.length,
-                    avgRating: avgR,
-                    totalUsers: usersData.length
-                });
-
-            } catch (e) {
-                console.error(e);
-            } finally {
-                setLoading(false);
+                setStats(prev => ({ ...prev, totalGames: gamesData.length, totalDownloads: totalDl, avgRating: avgR }));
+                setTabCounts(prev => ({ ...prev, games: gamesData.length }));
+            } else if (tab === 'users') {
+                const usersData = await getAllUsersAction(100);
+                setUsers(usersData);
+            } else if (tab === 'posts') {
+                const postsData = await getPostsAction(1, 100);
+                setPosts(postsData);
+            } else if (tab === 'blogs') {
+                const blogsData = await getAllBlogPostsAdminAction();
+                setBlogs(blogsData);
+                setTabCounts(prev => ({ ...prev, blogs: blogsData.length }));
+            } else if (tab === 'subscribers') {
+                const subscribersData = await getSubscribersAction(100);
+                setSubscribers(subscribersData);
+            } else if (tab === 'inbox') {
+                const messagesData = await getContactMessagesAction();
+                setMessages(messagesData);
+                setTabCounts(prev => ({ ...prev, inbox: messagesData.length }));
             }
-        };
-        load();
-    }, []);
+            setLoadedTabs(prev => ({ ...prev, [tab]: true }));
+        } catch (e) {
+            console.error(`Error loading ${tab}:`, e);
+        } finally {
+            setTabLoading(false);
+        }
+    }, [isAdmin, loadedTabs]);
+
+    useEffect(() => {
+        if (!authLoading && isAdmin && overviewLoaded) {
+            fetchTabData(activeTab, false);
+        }
+    }, [activeTab, authLoading, isAdmin, overviewLoaded, fetchTabData]);
 
     // Reset page on tab change
     useEffect(() => {
@@ -126,6 +189,8 @@ export default function SuperAdminPage() {
             try {
                 await deleteGameAction(id);
                 setGames(prev => prev.filter(g => g.id !== id));
+                setTabCounts(prev => ({ ...prev, games: Math.max(0, prev.games - 1) }));
+                setStats(prev => ({ ...prev, totalGames: Math.max(0, prev.totalGames - 1) }));
                 alert("Game deleted successfully.");
             } catch (e) {
                 console.error(e);
@@ -139,6 +204,7 @@ export default function SuperAdminPage() {
             try {
                 await deletePostAction(id);
                 setPosts(prev => prev.filter(p => p.id !== id));
+                setTabCounts(prev => ({ ...prev, posts: Math.max(0, prev.posts - 1) }));
                 alert("Post deleted successfully.");
             } catch (e) {
                 console.error(e);
@@ -152,6 +218,7 @@ export default function SuperAdminPage() {
             try {
                 await deleteBlogPostAdminAction(id);
                 setBlogs(prev => prev.filter(b => b.id !== id));
+                setTabCounts(prev => ({ ...prev, blogs: Math.max(0, prev.blogs - 1) }));
                 alert("Blog post deleted successfully.");
             } catch (e) {
                 console.error(e);
@@ -194,9 +261,9 @@ export default function SuperAdminPage() {
         }
     };
 
-    if (authLoading || loading) return <div className="min-h-screen flex items-center justify-center text-white">Loading Dashboard...</div>;
+    if (authLoading || (isAdmin && loading)) return <div className="min-h-screen flex items-center justify-center text-white">Loading Dashboard...</div>;
 
-    if (!user) return <div className="min-h-screen flex items-center justify-center text-white">Please log in.</div>;
+    if (!user || !isAdmin) return <div className="min-h-screen flex items-center justify-center text-white">Access restricted.</div>;
 
     // Helper for pagination & filtered inbox
     const filteredMessages = inboxFilter === 'all'
@@ -283,21 +350,16 @@ export default function SuperAdminPage() {
 
                 {/* Tab Navigation */}
                 <div className="flex items-center gap-4 mb-8 border-b border-white/10 pb-1 overflow-x-auto">
-                    {['games', 'users', 'posts', 'blogs', 'subscribers', 'inbox'].map((tab) => (
+                    {(['games', 'users', 'posts', 'blogs', 'subscribers', 'inbox'] as const).map((tab) => (
                         <button
                             key={tab}
-                            onClick={() => setActiveTab(tab as any)}
+                            onClick={() => setActiveTab(tab)}
                             className={`px-4 py-3 text-sm font-medium border-b-2 transition-colors capitalize ${activeTab === tab ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-white'
                                 }`}
                         >
                             {tab}
                             <span className="ml-2 text-xs bg-white/10 px-2 py-0.5 rounded-full">
-                                {tab === 'games' ? games.length :
-                                    tab === 'users' ? users.length :
-                                        tab === 'posts' ? posts.length :
-                                            tab === 'blogs' ? blogs.length :
-                                                tab === 'subscribers' ? subscribers.length :
-                                                    messages.length}
+                                {tabCounts[tab]}
                             </span>
                         </button>
                     ))}
@@ -309,15 +371,34 @@ export default function SuperAdminPage() {
                     {/* Header */}
                     <div className="p-6 border-b border-white/10 flex flex-wrap justify-between items-center gap-3">
                         <h2 className="text-xl font-bold capitalize">{activeTab} List</h2>
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-3">
                             <span className="text-sm text-muted-foreground">
                                 Showing {activeListLength === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1}-{Math.min(currentPage * itemsPerPage, activeListLength)} of {activeListLength}
+                                {(activeTab === 'users' || activeTab === 'subscribers') && tabCounts[activeTab] > activeListLength ? ` (latest ${activeListLength} of ${tabCounts[activeTab]})` : ''}
                             </span>
+                            <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                disabled={tabLoading}
+                                onClick={() => fetchTabData(activeTab, true)}
+                                className="gap-1.5 text-xs"
+                            >
+                                <RefreshCw className={`w-3.5 h-3.5 ${tabLoading ? 'animate-spin' : ''}`} />
+                                Refresh
+                            </Button>
                         </div>
                     </div>
 
                     {/* Table Container */}
                     <div className="overflow-x-auto min-h-[300px]">
+                        {tabLoading && !loadedTabs[activeTab] ? (
+                            <div className="flex items-center justify-center py-20 text-muted-foreground gap-2 text-sm">
+                                <Loader2 className="w-4 h-4 animate-spin text-primary" />
+                                Loading {activeTab}...
+                            </div>
+                        ) : (
+                        <>
 
                         {/* GAMES TABLE */}
                         {activeTab === 'games' && (
@@ -377,12 +458,12 @@ export default function SuperAdminPage() {
                                         <tr key={u.id} className="hover:bg-white/5">
                                             <td className="p-4">
                                                 <div className="flex items-center gap-3">
-                                                    {u.photoURL ? (
-                                                        <Image src={u.photoURL} width={32} height={32} alt="" className="rounded-full" />
+                                                    {(u.photoURL || u.userAvatar) ? (
+                                                        <Image src={u.photoURL || u.userAvatar} width={32} height={32} alt="" className="rounded-full" />
                                                     ) : (
                                                         <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"><User className="w-4 h-4" /></div>
                                                     )}
-                                                    <span className="font-medium">{u.displayName || 'No Name'}</span>
+                                                    <span className="font-medium">{u.displayName || u.userName || 'No Name'}</span>
                                                 </div>
                                             </td>
                                             <td className="p-4 font-mono text-white/70">{u.email}</td>
@@ -656,6 +737,8 @@ export default function SuperAdminPage() {
                                     )}
                                 </tbody>
                             </table>
+                        )}
+                        </>
                         )}
                     </div>
 

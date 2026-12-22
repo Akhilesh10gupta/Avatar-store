@@ -14,19 +14,61 @@ const sanitize = (doc: any) => {
     };
 };
 
-export async function getAllGamesAdminAction() {
+export async function getAllGamesAdminAction(forceRefresh: boolean = false) {
     try {
-        const snapshot = await adminDb.collection("games").orderBy("createdAt", "desc").get();
-        return snapshot.docs.map(doc => sanitize(doc));
+        const { getAllGamesCached } = await import("@/lib/firestore-admin");
+        return await getAllGamesCached(forceRefresh);
     } catch (error) {
         console.error("Error fetching all games:", error);
         return [];
     }
 }
 
-export async function getSubscribersAction() {
+export async function getAdminOverviewStatsAction(forceRefresh: boolean = false) {
     try {
-        const snapshot = await adminDb.collection("subscribers").orderBy("createdAt", "desc").get();
+        const { getAllGamesCached } = await import("@/lib/firestore-admin");
+        const { getBlogPostsAdmin } = await import("@/lib/firestore-blog");
+
+        const [games, blogs, subscribersCountSnap, usersCountSnap, messagesCountSnap, postsCountSnap] = await Promise.all([
+            getAllGamesCached(forceRefresh),
+            getBlogPostsAdmin(false),
+            adminDb.collection("subscribers").count().get(),
+            adminDb.collection("users").count().get(),
+            adminDb.collection("contact_messages").count().get(),
+            adminDb.collection("posts").count().get(),
+        ]);
+
+        const totalDownloads = games.reduce((acc: number, g: any) => acc + (g.downloadCount || 0), 0);
+        const avgRating = games.length > 0
+            ? games.reduce((acc: number, g: any) => acc + (g.rating || 0), 0) / games.length
+            : 0;
+
+        return {
+            games,
+            counts: {
+                games: games.length,
+                downloads: totalDownloads,
+                avgRating,
+                subscribers: subscribersCountSnap.data().count,
+                users: usersCountSnap.data().count,
+                messages: messagesCountSnap.data().count,
+                posts: postsCountSnap.data().count,
+                blogs: blogs.length,
+            }
+        };
+    } catch (error) {
+        console.error("Error fetching admin overview stats:", error);
+        return null;
+    }
+}
+
+export async function getSubscribersAction(limitCount: number = 100) {
+    try {
+        const snapshot = await adminDb
+            .collection("subscribers")
+            .orderBy("createdAt", "desc")
+            .limit(limitCount)
+            .get();
         return snapshot.docs.map(doc => sanitize(doc));
     } catch (error) {
         console.error("Error fetching subscribers:", error);
@@ -70,15 +112,19 @@ export async function updateContactMessageStatusAction(
     }
 }
 
-export async function getAllUsersAction() {
+export async function getAllUsersAction(limitCount: number = 100) {
     try {
-        const snapshot = await adminDb.collection("users").get();
+        const snapshot = await adminDb
+            .collection("users")
+            .orderBy("createdAt", "desc")
+            .limit(limitCount)
+            .get();
         const users = snapshot.docs.map(doc => sanitize(doc));
 
-        // Sort in-memory: Recent login first
+        // Sort in-memory: Recent login first, fallback to createdAt
         return users.sort((a: any, b: any) => {
-            const dateA = a.lastLogin ? new Date(a.lastLogin).getTime() : 0;
-            const dateB = b.lastLogin ? new Date(b.lastLogin).getTime() : 0;
+            const dateA = a.lastLogin ? new Date(a.lastLogin).getTime() : new Date(a.createdAt || 0).getTime();
+            const dateB = b.lastLogin ? new Date(b.lastLogin).getTime() : new Date(b.createdAt || 0).getTime();
             return dateB - dateA;
         });
     } catch (error) {
