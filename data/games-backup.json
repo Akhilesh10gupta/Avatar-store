@@ -102,7 +102,6 @@
     "webPlayUrl": "https://gamegacha.com/embedded/claw-machine/?lang=en&partner=avatarplay",
     "icon": "https://gamegacha.com/embedded/claw-machine/unlimited-en.png",
     "rating": 0,
-    "description": "Play Game Gacha 3D Claw Machine online free right in your browser with zero downloads! Step up to a real-time 3D physics-powered arcade claw machine and aim carefully from multiple camera angles to catch all 21 unique plushies and drop them into the chute.\n\nBuilt with Three.js and Rapier3D physics, every grab feels genuinely tactile—rotate around the cabinet, line up depth and side alignment, and time your drop with unlimited free tries on desktop and mobile.\n\n## Game Features\n- Real 3D WebGL claw machine with Rapier3D physics and 21 collectible plushies\n- Free unlimited tries in AvatarPlay Partner Mode (no coins, login, or downloads required)\n- Smooth desktop and portrait mobile controls with touch joystick, camera rotation, and DROP button\n- Switch between Front and Side views or drag freely around the cabinet for precision grabs\n\n## How to Play\n- **Desktop:** Use Arrow keys to position the claw, drag the cabinet (or toggle Front/Side view) to check depth, and press **Space** or click **DROP**\n- **Mobile:** Use the on-screen touch joystick to move the claw, drag the screen to rotate the 3D machine, and tap **DROP**",
     "downloadLinkPC": "",
     "mobileOrientation": "portrait",
     "title": "Game Gacha 3D Claw Machine",
@@ -126,11 +125,12 @@
     "ratingCount": 0,
     "downloadLink": "",
     "developer": "Game Gacha (Nexacode)",
-    "downloadCount": 0,
     "openInNewTab": false,
-    "createdAt": "2026-12-22T14:23:49.931Z",
     "hiddenFromHome": true,
-    "updatedAt": "2026-12-22T14:23:49.931Z"
+    "createdAt": "2026-12-22T14:42:20.559Z",
+    "description": "Play Game Gacha 3D Claw Machine online free right in your browser with zero downloads! Step up to a real-time 3D physics-powered arcade claw machine and aim carefully from multiple camera angles to catch all 21 unique plushies and drop them into the chute.\n\nBuilt with Three.js and Rapier3D physics, every grab feels genuinely tactile—rotate around the cabinet, line up depth and side alignment, and time your drop with unlimited free tries on desktop and mobile.\n\n## Game Features\n- Real 3D WebGL claw machine with Rapier3D physics and 21 collectible plushies\n- Free unlimited tries in AvatarPlay Partner Mode (no coins, login, or downloads required)\n- Smooth desktop and portrait mobile controls with touch joystick, camera rotation, and DROP button\n- Switch between Front and Side views or drag freely around the cabinet for precision grabs\n\n## How to Play\n- **Desktop:** Use Arrow keys to position the claw, drag the cabinet (or toggle Front/Side view) to check depth, and press **Space** or click **DROP**\n- **Mobile:** Use the on-screen touch joystick to move the claw, drag the screen to rotate the 3D machine, and tap **DROP**\n\n## Credits\nCreated and developed by **Nexacode (게임가챠 / Game Gacha)**. Embedded officially with AvatarPlay Partner Mode from gamegacha.com.",
+    "downloadCount": 0,
+    "updatedAt": "2026-12-22T14:42:20.559Z"
   },
   {
     "id": "HaO0eEvQXKNuflaYyG2v",
@@ -169,7 +169,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 774
+    "downloadCount": 777
   },
   {
     "id": "JwufsbLqsWoQkume00YE",
@@ -209,7 +209,7 @@
     "developer": "Ricky (Ricky97)",
     "updatedAt": "2026-12-21T00:35:05.600Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 935
+    "downloadCount": 942
   },
   {
     "id": "ruin-circuit-3d",
@@ -343,7 +343,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 4018
+    "downloadCount": 4037
   },
   {
     "id": "hZYrC0hPPgQn37v8aFof",
@@ -382,7 +382,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 439
+    "downloadCount": 440
   },
   {
     "id": "aegis-3d",
@@ -546,7 +546,7 @@
     "webPlayUrlAlternate": "",
     "openInNewTab": true,
     "updatedAt": "2026-12-18T17:16:42.367Z",
-    "downloadCount": 4426
+    "downloadCount": 4435
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -663,7 +663,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-17T15:36:02.635Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 1876
+    "downloadCount": 1878
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -701,7 +701,7 @@
     "rating": 4.5,
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 6278
+    "downloadCount": 6280
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -740,7 +740,7 @@
     "developer": "EarthToJake (Swingverse)",
     "title": "Swingverse (2.5D City Swing)",
     "updatedAt": "2026-12-17T04:43:24.002Z",
-    "downloadCount": 1563
+    "downloadCount": 1567
   },
   {
     "id": "browser-gp-3d",
@@ -772,7 +772,7 @@
     "rating": 4.900719424460432,
     "ratingCount": 139,
     "mobileOrientation": "landscape",
-    "downloadCount": 32144
+    "downloadCount": 32146
   },
   {
     "id": "venge-io",
@@ -835,7 +835,7 @@
     "developer": "Metro City Web Port",
     "openInNewTab": true,
     "updatedAt": "2026-12-12T16:15:48.809Z",
-    "downloadCount": 24903
+    "downloadCount": 24905
   },
   {
     "id": "kick-mx-3d",
@@ -904,7 +904,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "portrait",
-    "downloadCount": 1327
+    "downloadCount": 1329
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -1060,8 +1060,8 @@
     "developer": "Tsuchiya Workshop",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 31509,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 31510
   },
   {
     "id": "slow-roads-io",
@@ -1322,7 +1322,7 @@
     "rating": 4,
     "ratingCount": 1,
     "mobileOrientation": "portrait",
-    "downloadCount": 1420
+    "downloadCount": 1421
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -1362,7 +1362,7 @@
     "rating": 3,
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 4203
+    "downloadCount": 4204
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1438,7 +1438,7 @@
     "rating": 0,
     "ratingCount": 0,
     "mobileOrientation": "landscape",
-    "downloadCount": 1661
+    "downloadCount": 1663
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1509,7 +1509,7 @@
     "updatedAt": "2026-12-01T02:26:30.693Z",
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 588
+    "downloadCount": 589
   },
   {
     "id": "urban-syndicate-3d",
@@ -1580,7 +1580,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 1067
+    "downloadCount": 1068
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -1619,7 +1619,7 @@
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
     "mobileOrientation": "portrait",
-    "downloadCount": 36168
+    "downloadCount": 36179
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1689,7 +1689,7 @@
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
     "mobileOrientation": "landscape",
-    "downloadCount": 2137
+    "downloadCount": 2140
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1894,7 +1894,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 7415
+    "downloadCount": 7421
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
