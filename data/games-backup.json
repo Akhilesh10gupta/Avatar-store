@@ -111,7 +111,6 @@
       "https://gamegacha.com/embedded/claw-machine/unlimited-en.png"
     ],
     "downloadLinkAndroid": "",
-    "createdAt": "2026-12-22T14:19:44.766Z",
     "systemRequirements": {
       "memory": "2 GB RAM",
       "os": "Any Modern Browser (Chrome, Safari, Edge, Firefox)",
@@ -122,15 +121,16 @@
     "price": "0",
     "coverImage": "https://gamegacha.com/embedded/claw-machine/unlimited-en.png",
     "genre": "3D Arcade & Claw Machine",
-    "updatedAt": "2026-12-22T14:19:44.766Z",
     "releaseDate": "2026-12",
     "webPlayUrlAlternate": "https://gamegacha.com/embedded/claw-machine/?lang=en&partner=avatarplay",
-    "hiddenFromHome": false,
     "ratingCount": 0,
     "downloadLink": "",
     "developer": "Game Gacha (Nexacode)",
     "downloadCount": 0,
-    "openInNewTab": false
+    "openInNewTab": false,
+    "createdAt": "2026-12-22T14:23:49.931Z",
+    "hiddenFromHome": true,
+    "updatedAt": "2026-12-22T14:23:49.931Z"
   },
   {
     "id": "HaO0eEvQXKNuflaYyG2v",
@@ -209,7 +209,7 @@
     "developer": "Ricky (Ricky97)",
     "updatedAt": "2026-12-21T00:35:05.600Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 934
+    "downloadCount": 935
   },
   {
     "id": "ruin-circuit-3d",
@@ -343,7 +343,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 4015
+    "downloadCount": 4018
   },
   {
     "id": "hZYrC0hPPgQn37v8aFof",
@@ -382,7 +382,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 437
+    "downloadCount": 439
   },
   {
     "id": "aegis-3d",
@@ -585,7 +585,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 1499
+    "downloadCount": 1502
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -701,7 +701,7 @@
     "rating": 4.5,
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 6275
+    "downloadCount": 6278
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -1400,7 +1400,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 1482
+    "downloadCount": 1483
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",

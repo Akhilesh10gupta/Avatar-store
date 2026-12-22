@@ -64,6 +64,21 @@ export const ACTION_GAMES: ActionGameCard[] = [
     features: ['6 Racers', 'Weapon Combat', 'Instant Play'],
   },
   {
+    id: 'game-gacha-3d-claw-machine',
+    title: 'Game Gacha 3D Claw Machine',
+    tagline: 'Real-time 3D physics claw machine — catch 21 plushies free',
+    genre: '3D Arcade & Claw Machine',
+    category: 'Action & Sports',
+    rating: 4.8,
+    plays: '1K',
+    badge: '3D ARCADE',
+    badgeColor: 'bg-pink-600',
+    cardImage: 'https://gamegacha.com/embedded/claw-machine/unlimited-en.png',
+    description:
+      'Line up the claw from front and side views with Rapier3D physics, rotate the 3D cabinet, and drop to collect all 21 plushies with unlimited free tries.',
+    features: ['21 Plushies', '3D Physics', 'Instant Play'],
+  },
+  {
     id: 'browser-gp-3d',
     title: 'Browser GP',
     tagline: 'Race 23 classic circuits with 11 teams & online rooms',
