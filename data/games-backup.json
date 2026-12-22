@@ -28,8 +28,8 @@
     "genre": "3D Pursuit Racing",
     "developer": "Apex Velocity Studios",
     "updatedAt": "2026-11-28T11:20:30.549Z",
-    "downloadCount": 908,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 914
   },
   {
     "id": "tactical-infiltrator-3d",
@@ -132,7 +132,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 218
+    "downloadCount": 707
   },
   {
     "id": "JwufsbLqsWoQkume00YE",
@@ -172,7 +172,7 @@
     "developer": "Ricky (Ricky97)",
     "updatedAt": "2026-12-21T00:35:05.600Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 243
+    "downloadCount": 846
   },
   {
     "id": "ruin-circuit-3d",
@@ -203,8 +203,8 @@
     "developer": "Ruin Circuit Indie Team",
     "openInNewTab": false,
     "updatedAt": "2026-12-20T09:13:42.522Z",
-    "downloadCount": 18414,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 18432
   },
   {
     "id": "kitewake-gp-3d",
@@ -235,8 +235,8 @@
     "updatedAt": "2026-12-20T09:13:42.522Z",
     "rating": 4.901666666666667,
     "ratingCount": 60,
-    "downloadCount": 15316,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 15335
   },
   {
     "id": "formula-racer-3d",
@@ -306,7 +306,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 999
+    "downloadCount": 3630
   },
   {
     "id": "hZYrC0hPPgQn37v8aFof",
@@ -344,8 +344,8 @@
     "createdAt": "2026-12-19T07:54:23.644Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 281,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 403
   },
   {
     "id": "aegis-3d",
@@ -376,8 +376,8 @@
     "developer": "mnimiy",
     "openInNewTab": false,
     "updatedAt": "2026-12-19T07:17:52.764Z",
-    "downloadCount": 21548,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 21569
   },
   {
     "id": "summit-rumble-3d",
@@ -509,7 +509,7 @@
     "webPlayUrlAlternate": "",
     "openInNewTab": true,
     "updatedAt": "2026-12-18T17:16:42.367Z",
-    "downloadCount": 3995
+    "downloadCount": 4362
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -547,8 +547,8 @@
     "createdAt": "2026-12-17T10:02:39.035Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1098,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 1431
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -586,7 +586,7 @@
     "createdAt": "2026-12-17T07:44:26.515Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 143
+    "downloadCount": 180
   },
   {
     "id": "UOMftvLObo1GuTDiMfHo",
@@ -625,8 +625,8 @@
     "coverImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1797521759/covers/aovuscvqa4zcpovqhgld.png",
     "openInNewTab": false,
     "updatedAt": "2026-12-17T15:36:02.635Z",
-    "downloadCount": 1801,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 1865
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -663,8 +663,8 @@
     "createdAt": "2026-12-15T12:12:30.319Z",
     "rating": 4.5,
     "ratingCount": 2,
-    "downloadCount": 5982,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 6224
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -703,7 +703,7 @@
     "developer": "EarthToJake (Swingverse)",
     "title": "Swingverse (2.5D City Swing)",
     "updatedAt": "2026-12-17T04:43:24.002Z",
-    "downloadCount": 1469
+    "downloadCount": 1550
   },
   {
     "id": "browser-gp-3d",
@@ -734,8 +734,8 @@
     "updatedAt": "2026-12-12T16:57:01.493Z",
     "rating": 4.900719424460432,
     "ratingCount": 139,
-    "downloadCount": 32096,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 32138
   },
   {
     "id": "venge-io",
@@ -766,8 +766,8 @@
     "updatedAt": "2026-12-12T16:15:48.809Z",
     "rating": 4.900473933649289,
     "ratingCount": 211,
-    "downloadCount": 26461,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 26463
   },
   {
     "id": "metro-city-crime-3d",
@@ -866,8 +866,8 @@
     "createdAt": "2026-12-11T12:02:28.155Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1238,
-    "mobileOrientation": "portrait"
+    "mobileOrientation": "portrait",
+    "downloadCount": 1303
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -991,8 +991,8 @@
     "developer": "Mindblown AI",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 49320,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 49321
   },
   {
     "id": "storm-race-3d",
@@ -1055,8 +1055,8 @@
     "developer": "Slow Roads",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 95462,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 95476
   },
   {
     "id": "shopify-skate-3d",
@@ -1087,8 +1087,8 @@
     "developer": "Shopify Interactive",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 41627,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 41628
   },
   {
     "id": "rallyrun-io",
@@ -1119,8 +1119,8 @@
     "developer": "RallyRun.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 54254,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 54264
   },
   {
     "id": "outpost-horizon-3d",
@@ -1151,8 +1151,8 @@
     "developer": "Outpost Horizon",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 44181,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 44182
   },
   {
     "id": "grandprem-io",
@@ -1183,8 +1183,8 @@
     "developer": "GrandPrem.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 68439,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 68445
   },
   {
     "id": "dirtbound-3d",
@@ -1246,8 +1246,8 @@
     "developer": "DailyLap.io",
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
-    "downloadCount": 39230,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 39232
   },
   {
     "id": "P1Om9hepxzXO7QOXBkpV",
@@ -1284,8 +1284,8 @@
     "createdAt": "2026-12-07T05:32:07.980Z",
     "rating": 4,
     "ratingCount": 1,
-    "downloadCount": 1380,
-    "mobileOrientation": "portrait"
+    "mobileOrientation": "portrait",
+    "downloadCount": 1411
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -1324,8 +1324,8 @@
     "createdAt": "2026-12-04T11:40:34.318Z",
     "rating": 3,
     "ratingCount": 2,
-    "downloadCount": 4011,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 4162
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1362,8 +1362,8 @@
     "createdAt": "2026-12-01T10:02:22.566Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1428,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 1471
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -1400,8 +1400,8 @@
     "createdAt": "2026-12-01T09:12:01.870Z",
     "rating": 0,
     "ratingCount": 0,
-    "downloadCount": 1546,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 1640
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1471,8 +1471,8 @@
     "gameplayVideo": "https://www.instagram.com/reel/DgXZ1MUhuzH/?utm_source=ig_web_copy_link",
     "updatedAt": "2026-12-01T02:26:30.693Z",
     "ratingCount": 2,
-    "downloadCount": 571,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 583
   },
   {
     "id": "urban-syndicate-3d",
@@ -1542,8 +1542,8 @@
     "updatedAt": "2026-11-29T12:22:39.547Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 860,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 1037
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -1582,7 +1582,7 @@
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
     "mobileOrientation": "portrait",
-    "downloadCount": 35427
+    "downloadCount": 36031
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1613,8 +1613,8 @@
     "ratingCount": 169,
     "hiddenFromHome": true,
     "updatedAt": "2026-11-27T17:35:00.319Z",
-    "downloadCount": 824,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 826
   },
   {
     "id": "CyMWSp2jGoOqqDiCTXL6",
@@ -1651,8 +1651,8 @@
     "ratingCount": 2,
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
-    "downloadCount": 2048,
-    "mobileOrientation": "landscape"
+    "mobileOrientation": "landscape",
+    "downloadCount": 2124
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1690,8 +1690,8 @@
     "ratingCount": 1,
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
-    "downloadCount": 295,
-    "mobileOrientation": "portrait"
+    "mobileOrientation": "portrait",
+    "downloadCount": 319
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -1729,8 +1729,8 @@
     "cardImage": "/media/fum8s7hfgaswayv5ezxr.webp",
     "coverImage": "/media/zlftgemokcxpceoe5zhp.webp",
     "icon": "/media/gjus6oicy42zmz0yrslh.webp",
-    "downloadCount": 114,
-    "mobileOrientation": "portrait"
+    "mobileOrientation": "portrait",
+    "downloadCount": 128
   },
   {
     "id": "1uNUytvSOSHekmB88aGp",
@@ -1772,7 +1772,7 @@
       "/media/zzc2zdyiq28ryqocr9yl.webp",
       "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
-    "downloadCount": 1807
+    "downloadCount": 1810
   },
   {
     "id": "BjFDTUCHIOppFD87xcqb",
@@ -1814,7 +1814,7 @@
     },
     "updatedAt": "2026-11-05T17:00:17.615Z",
     "cardImage": "/media/vbczddccowjakorbywno.webp",
-    "downloadCount": 177
+    "downloadCount": 181
   },
   {
     "id": "YotyCfjOlFnJf3qqbylV",
@@ -1857,7 +1857,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 7102
+    "downloadCount": 7367
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -1896,7 +1896,7 @@
       "/media/kmeoa7ddnd6i2slttedl.webp",
       "/media/gql2mmhlu4lgdsnkkpr4.webp"
     ],
-    "downloadCount": 123
+    "downloadCount": 126
   },
   {
     "id": "Bfxpkwzo4bteIXM5JVpv",
@@ -1935,7 +1935,7 @@
       "/media/hiqxrjssvrvwyukdowhb.webp",
       "/media/re3wbxnnimksldbj99p3.webp"
     ],
-    "downloadCount": 2925
+    "downloadCount": 2928
   },
   {
     "id": "tRRr9gRx9nXLvmVTE1lK",
@@ -2012,7 +2012,7 @@
     "cardImage": "/media/brvzrihgoref6tfv6mnj.webp",
     "coverImage": "/media/h8fhktovoej5lclowx3y.webp",
     "icon": "/media/zyjhoz4dlwquf3uwz8ip.webp",
-    "downloadCount": 2780
+    "downloadCount": 2781
   },
   {
     "id": "GCpsTTv5MGjCpMw00zKD",
@@ -2048,7 +2048,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11811
+    "downloadCount": 11822
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -2120,7 +2120,7 @@
     "cardImage": "/media/qjvdewwznfwgl4fn42yo.webp",
     "coverImage": "/media/v2zzn2nla9ffsvcvrv94.webp",
     "icon": "/media/gvwdkmex2yfmpss0ncyt.webp",
-    "downloadCount": 354
+    "downloadCount": 356
   },
   {
     "id": "dNVow4cY9rOo8T1Mdzij",
@@ -2158,7 +2158,7 @@
     "screenshots": [
       "/media/rp4cybim1k095bdabxx8.webp"
     ],
-    "downloadCount": 283
+    "downloadCount": 285
   },
   {
     "id": "V4mLWxzaQFGqtUwLanXi",
@@ -2194,7 +2194,7 @@
     "cardImage": "/media/grpisduxymc8uh6v0du3.webp",
     "coverImage": "/media/ykwg236spu42u5dwcyyk.webp",
     "icon": "/media/ni6lexka3ne0mdma0fv4.webp",
-    "downloadCount": 959
+    "downloadCount": 962
   },
   {
     "id": "v0iLnYnxGTNhALMb1kvY",
@@ -2229,7 +2229,7 @@
     "updatedAt": "2026-07-16T05:26:43.112Z",
     "coverImage": "/media/blhzt5amoekqbcsjjane.webp",
     "icon": "/media/jwtxxiiuclbrbcq8kmk7.webp",
-    "downloadCount": 679
+    "downloadCount": 680
   },
   {
     "id": "4afYRLkLvG6DmmktCg3Q",
@@ -2267,7 +2267,7 @@
       "/media/wvxjwtncdiywc1fxtje0.webp",
       "/media/g4guywww2nqcamq9pvcx.webp"
     ],
-    "downloadCount": 1153
+    "downloadCount": 1154
   },
   {
     "id": "YPa6yiIhGAFoT73KzVKF",
@@ -2307,7 +2307,7 @@
       "/media/toszxg5ldkyqvsw0cjmp.webp",
       "/media/odduittm0fvvfbwua8uv.webp"
     ],
-    "downloadCount": 5418
+    "downloadCount": 5423
   },
   {
     "id": "nTbxEaazWzjtdOrXTtL5",
@@ -2382,7 +2382,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18940
+    "downloadCount": 18965
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
@@ -2421,7 +2421,7 @@
       "/media/fe57u31rneq3dejla0lj.webp",
       "/media/sjhws6cnxwothjqh7jvn.webp"
     ],
-    "downloadCount": 499
+    "downloadCount": 503
   },
   {
     "id": "uAsn0rDV1GPJGElQMOeD",
@@ -2491,7 +2491,7 @@
     "updatedAt": "2026-07-16T05:24:41.277Z",
     "coverImage": "/media/zt1upzjdlie4huz9a7gf.webp",
     "icon": "/media/fju1fohfpgwr3bb6tlgn.webp",
-    "downloadCount": 2381
+    "downloadCount": 2382
   },
   {
     "id": "GyebY17hD7xyv9EpWZOo",
@@ -2528,6 +2528,6 @@
     "screenshots": [
       "/media/rxf66jem143xqull2tyy.webp"
     ],
-    "downloadCount": 1449
+    "downloadCount": 1450
   }
 ]

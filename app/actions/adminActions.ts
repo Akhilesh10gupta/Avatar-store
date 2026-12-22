@@ -51,6 +51,25 @@ export async function getContactMessagesAction() {
     }
 }
 
+export async function updateContactMessageStatusAction(
+    messageId: string,
+    status: 'new' | 'pending' | 'approved' | 'rejected' | 'read' | 'replied',
+    decisionReason: string
+) {
+    try {
+        await adminDb.collection("contact_messages").doc(messageId).update({
+            status,
+            decisionReason: decisionReason.trim(),
+            read: status !== 'new',
+            updatedAt: new Date(),
+        });
+        return { success: true };
+    } catch (error) {
+        console.error(`Error updating contact message ${messageId}:`, error);
+        return { success: false, error: String(error) };
+    }
+}
+
 export async function getAllUsersAction() {
     try {
         const snapshot = await adminDb.collection("users").get();

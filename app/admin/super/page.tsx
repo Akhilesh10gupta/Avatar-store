@@ -9,7 +9,8 @@ import {
     getAllUsersAction,
     getAllBlogPostsAdminAction,
     updateBlogPostAdminAction,
-    deleteBlogPostAdminAction
+    deleteBlogPostAdminAction,
+    updateContactMessageStatusAction
 } from '@/app/actions/adminActions';
 import { deleteGameAction } from '@/app/actions/gameActions';
 import { deletePostAction, getPostsAction } from '@/app/actions/communityActions';
@@ -48,6 +49,9 @@ export default function SuperAdminPage() {
 
     // Pagination State
     const [activeTab, setActiveTab] = useState<'games' | 'subscribers' | 'inbox' | 'users' | 'posts' | 'blogs'>('games');
+    const [inboxFilter, setInboxFilter] = useState<'all' | 'new' | 'pending' | 'approved' | 'rejected'>('all');
+    const [msgDrafts, setMsgDrafts] = useState<Record<string, { status: string; reason: string }>>({});
+    const [savingMsgId, setSavingMsgId] = useState<string | null>(null);
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 10;
 
@@ -194,7 +198,60 @@ export default function SuperAdminPage() {
 
     if (!user) return <div className="min-h-screen flex items-center justify-center text-white">Please log in.</div>;
 
-    // Helper for pagination
+    // Helper for pagination & filtered inbox
+    const filteredMessages = inboxFilter === 'all'
+        ? messages
+        : messages.filter((m) => (m.status || 'new') === inboxFilter);
+
+    const activeListLength =
+        activeTab === 'games' ? games.length :
+            activeTab === 'users' ? users.length :
+                activeTab === 'subscribers' ? subscribers.length :
+                    activeTab === 'blogs' ? blogs.length :
+                        activeTab === 'posts' ? posts.length :
+                            filteredMessages.length;
+
+    const handleSaveMessageStatus = async (m: any) => {
+        const draft = msgDrafts[m.id] || {
+            status: m.status || 'new',
+            reason: m.decisionReason || ''
+        };
+        setSavingMsgId(m.id);
+        try {
+            const res = await updateContactMessageStatusAction(
+                m.id,
+                draft.status as any,
+                draft.reason
+            );
+            if (res.success) {
+                setMessages((prev) =>
+                    prev.map((item) =>
+                        item.id === m.id
+                            ? { ...item, status: draft.status, decisionReason: draft.reason.trim(), read: draft.status !== 'new' }
+                            : item
+                    )
+                );
+            } else {
+                alert('Failed to save status.');
+            }
+        } finally {
+            setSavingMsgId(null);
+        }
+    };
+
+    const getStatusBadgeStyle = (status?: string) => {
+        switch (status) {
+            case 'rejected':
+                return 'bg-red-500/15 text-red-400 border-red-500/30';
+            case 'pending':
+                return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+            case 'approved':
+                return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+            default:
+                return 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+        }
+    };
+
     const getPaginatedData = (data: any[]) => {
         const start = (currentPage - 1) * itemsPerPage;
         const end = start + itemsPerPage;
@@ -250,23 +307,11 @@ export default function SuperAdminPage() {
                 <div className="bg-card border border-white/10 rounded-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-4">
 
                     {/* Header */}
-                    <div className="p-6 border-b border-white/10 flex justify-between items-center">
+                    <div className="p-6 border-b border-white/10 flex flex-wrap justify-between items-center gap-3">
                         <h2 className="text-xl font-bold capitalize">{activeTab} List</h2>
                         <div className="flex items-center gap-4">
                             <span className="text-sm text-muted-foreground">
-                                Showing {(currentPage - 1) * itemsPerPage + 1}-{Math.min(currentPage * itemsPerPage,
-                                    activeTab === 'games' ? games.length :
-                                        activeTab === 'users' ? users.length :
-                                            activeTab === 'subscribers' ? subscribers.length :
-                                                activeTab === 'blogs' ? blogs.length :
-                                                    activeTab === 'posts' ? posts.length : messages.length
-                                )} of {
-                                    activeTab === 'games' ? games.length :
-                                        activeTab === 'users' ? users.length :
-                                            activeTab === 'subscribers' ? subscribers.length :
-                                                activeTab === 'blogs' ? blogs.length :
-                                                    activeTab === 'posts' ? posts.length : messages.length
-                                }
+                                Showing {activeListLength === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1}-{Math.min(currentPage * itemsPerPage, activeListLength)} of {activeListLength}
                             </span>
                         </div>
                     </div>
@@ -440,36 +485,116 @@ export default function SuperAdminPage() {
 
                         {/* INBOX TABLE */}
                         {activeTab === 'inbox' && (
-                            <table className="w-full text-left text-sm">
-                                <thead className="bg-white/5 text-muted-foreground">
-                                    <tr>
-                                        <th className="p-4 uppercase">From</th>
-                                        <th className="p-4 uppercase">Subject</th>
-                                        <th className="p-4 uppercase">Message</th>
-                                        <th className="p-4 uppercase">Date</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="divide-y divide-white/5">
-                                    {getPaginatedData(messages).map((m) => (
-                                        <tr key={m.id} className="hover:bg-white/5">
-                                            <td className="p-4">
-                                                <div className="font-medium">{m.name}</div>
-                                                <div className="text-xs text-muted-foreground">{m.email}</div>
-                                            </td>
-                                            <td className="p-4">{m.subject}</td>
-                                            <td className="p-4 text-white/70 whitespace-pre-line break-words max-w-md text-xs leading-relaxed">{m.message}</td>
-                                            <td className="p-4 text-muted-foreground text-xs">{new Date(m.createdAt).toLocaleDateString()}</td>
-                                        </tr>
-                                    ))}
-                                    {messages.length === 0 && (
+                            <div className="space-y-4">
+                                <div className="px-4 pt-4 flex flex-wrap items-center gap-2">
+                                    {(['all', 'new', 'pending', 'approved', 'rejected'] as const).map((f) => {
+                                        const count = f === 'all'
+                                            ? messages.length
+                                            : messages.filter((m) => (m.status || 'new') === f).length;
+                                        return (
+                                            <button
+                                                key={f}
+                                                type="button"
+                                                onClick={() => {
+                                                    setInboxFilter(f);
+                                                    setCurrentPage(1);
+                                                }}
+                                                className={`px-3 py-1.5 rounded-full text-xs font-semibold capitalize border transition-colors cursor-pointer ${
+                                                    inboxFilter === f
+                                                        ? 'bg-primary text-white border-primary'
+                                                        : 'bg-white/5 text-white/70 border-white/10 hover:bg-white/10 hover:text-white'
+                                                }`}
+                                            >
+                                                {f} ({count})
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                                <table className="w-full text-left text-sm">
+                                    <thead className="bg-white/5 text-muted-foreground">
                                         <tr>
-                                            <td colSpan={4} className="p-8 text-center text-muted-foreground">
-                                                No support messages yet.
-                                            </td>
+                                            <th className="p-4 uppercase">From</th>
+                                            <th className="p-4 uppercase">Subject</th>
+                                            <th className="p-4 uppercase">Message</th>
+                                            <th className="p-4 uppercase">Status &amp; Reason</th>
+                                            <th className="p-4 uppercase">Date</th>
                                         </tr>
-                                    )}
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody className="divide-y divide-white/5">
+                                        {getPaginatedData(filteredMessages).map((m) => {
+                                            const draft = msgDrafts[m.id] || {
+                                                status: m.status || 'new',
+                                                reason: m.decisionReason || ''
+                                            };
+                                            const currentStatus = m.status || 'new';
+                                            return (
+                                                <tr key={m.id} className="hover:bg-white/5 align-top">
+                                                    <td className="p-4">
+                                                        <div className="font-medium">{m.name}</div>
+                                                        <div className="text-xs text-muted-foreground">{m.email}</div>
+                                                    </td>
+                                                    <td className="p-4 font-medium text-white">{m.subject}</td>
+                                                    <td className="p-4 text-white/70 whitespace-pre-line break-words max-w-md text-xs leading-relaxed">{m.message}</td>
+                                                    <td className="p-4 min-w-[260px]">
+                                                        <div className="space-y-2">
+                                                            <div className="flex items-center gap-2">
+                                                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${getStatusBadgeStyle(currentStatus)}`}>
+                                                                    {currentStatus}
+                                                                </span>
+                                                                <select
+                                                                    value={draft.status}
+                                                                    onChange={(e) =>
+                                                                        setMsgDrafts((prev) => ({
+                                                                            ...prev,
+                                                                            [m.id]: { ...draft, status: e.target.value }
+                                                                        }))
+                                                                    }
+                                                                    className="h-7 rounded border border-white/15 bg-black/50 px-2 text-xs text-white"
+                                                                >
+                                                                    <option value="new">New</option>
+                                                                    <option value="pending">Pending</option>
+                                                                    <option value="approved">Approved</option>
+                                                                    <option value="rejected">Rejected</option>
+                                                                </select>
+                                                            </div>
+                                                            <div className="flex items-center gap-1.5">
+                                                                <input
+                                                                    type="text"
+                                                                    value={draft.reason}
+                                                                    placeholder="Reason / note..."
+                                                                    onChange={(e) =>
+                                                                        setMsgDrafts((prev) => ({
+                                                                            ...prev,
+                                                                            [m.id]: { ...draft, reason: e.target.value }
+                                                                        }))
+                                                                    }
+                                                                    className="h-7 flex-1 rounded border border-white/15 bg-black/50 px-2 text-xs text-white placeholder:text-white/30"
+                                                                />
+                                                                <button
+                                                                    type="button"
+                                                                    disabled={savingMsgId === m.id}
+                                                                    onClick={() => handleSaveMessageStatus(m)}
+                                                                    className="h-7 px-2.5 rounded bg-primary hover:bg-primary/90 text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                                                                >
+                                                                    {savingMsgId === m.id ? '...' : 'Save'}
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td className="p-4 text-muted-foreground text-xs whitespace-nowrap">{new Date(m.createdAt).toLocaleDateString()}</td>
+                                                </tr>
+                                            );
+                                        })}
+                                        {filteredMessages.length === 0 && (
+                                            <tr>
+                                                <td colSpan={5} className="p-8 text-center text-muted-foreground">
+                                                    No messages found for this filter.
+                                                </td>
+                                            </tr>
+                                        )}
+                                    </tbody>
+                                </table>
+                            </div>
                         )}
 
                         {/* BLOGS TABLE */}
@@ -544,25 +669,11 @@ export default function SuperAdminPage() {
                             Previous
                         </Button>
                         <span className="text-sm text-muted-foreground">
-                            Page {currentPage} of {Math.ceil(
-                                (activeTab === 'games' ? games.length :
-                                    activeTab === 'users' ? users.length :
-                                        activeTab === 'subscribers' ? subscribers.length :
-                                            activeTab === 'blogs' ? blogs.length :
-                                                activeTab === 'posts' ? posts.length :
-                                                    messages.length) / itemsPerPage
-                            ) || 1}
+                            Page {currentPage} of {Math.ceil(activeListLength / itemsPerPage) || 1}
                         </span>
                         <Button
                             variant="outline"
-                            disabled={currentPage * itemsPerPage >= (
-                                activeTab === 'games' ? games.length :
-                                    activeTab === 'users' ? users.length :
-                                        activeTab === 'subscribers' ? subscribers.length :
-                                            activeTab === 'blogs' ? blogs.length :
-                                                activeTab === 'posts' ? posts.length :
-                                                    messages.length
-                            )}
+                            disabled={currentPage * itemsPerPage >= activeListLength}
                             onClick={() => setCurrentPage(p => p + 1)}
                         >
                             Next

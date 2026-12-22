@@ -725,7 +725,8 @@ export interface ContactMessage {
     email: string;
     subject: string;
     message: string;
-    status: 'new' | 'read' | 'replied';
+    status: 'new' | 'pending' | 'approved' | 'rejected' | 'read' | 'replied';
+    decisionReason?: string;
     createdAt: string;
 }
 
