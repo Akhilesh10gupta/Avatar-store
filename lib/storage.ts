@@ -10,10 +10,20 @@ export const uploadFile = async (file: File, folder: string = 'general', resourc
         timestamp: timestamp,
     };
 
-    // 2. Get Signature and Cloudinary credentials securely from backend
+    // 2. Get Firebase Auth ID token and Cloudinary signature securely from backend
+    const { auth } = await import('@/lib/firebase');
+    const currentUser = auth.currentUser;
+    if (!currentUser) {
+        throw new Error("You must be logged in to upload files.");
+    }
+    const idToken = await currentUser.getIdToken();
+
     const signResponse = await fetch('/api/cloudinary-sign', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${idToken}`,
+        },
         body: JSON.stringify({ paramsToSign }),
     });
 

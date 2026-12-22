@@ -76,7 +76,8 @@ export default function AdminDashboard() {
             await reauthenticateWithCredential(user, credential);
 
             // If auth successful, delete game
-            await deleteGameAction(gameToDelete.id);
+            const idToken = await user.getIdToken();
+            await deleteGameAction(gameToDelete.id, idToken);
             setGames(prev => prev.filter(g => g.id !== gameToDelete.id));
             setGameToDelete(null); // Close modal
             alert("Game deleted successfully.");

@@ -95,11 +95,12 @@ export default function SuperAdminPage() {
     }, [authLoading, isAdmin, router]);
 
     useEffect(() => {
-        if (authLoading || !isAdmin || overviewLoaded) return;
+        if (authLoading || !isAdmin || !user || overviewLoaded) return;
 
         const loadOverview = async () => {
             try {
-                const overview = await getAdminOverviewStatsAction(false);
+                const idToken = await user.getIdToken();
+                const overview = await getAdminOverviewStatsAction(idToken, false);
                 if (overview) {
                     setGames(overview.games);
                     setStats({
@@ -127,19 +128,20 @@ export default function SuperAdminPage() {
             }
         };
         loadOverview();
-    }, [authLoading, isAdmin, overviewLoaded]);
+    }, [authLoading, isAdmin, user, overviewLoaded]);
 
     const fetchTabData = useCallback(async (
         tab: 'games' | 'subscribers' | 'inbox' | 'users' | 'posts' | 'blogs',
         forceRefresh: boolean = false
     ) => {
-        if (!isAdmin) return;
+        if (!isAdmin || !user) return;
         if (!forceRefresh && loadedTabs[tab]) return;
 
         setTabLoading(true);
         try {
+            const idToken = await user.getIdToken();
             if (tab === 'games') {
-                const gamesData = await getAllGamesAdminAction(forceRefresh);
+                const gamesData = await getAllGamesAdminAction(idToken, forceRefresh);
                 setGames(gamesData);
                 const totalDl = gamesData.reduce((acc: number, g: any) => acc + (g.downloadCount || 0), 0);
                 const avgR = gamesData.length > 0
@@ -148,20 +150,20 @@ export default function SuperAdminPage() {
                 setStats(prev => ({ ...prev, totalGames: gamesData.length, totalDownloads: totalDl, avgRating: avgR }));
                 setTabCounts(prev => ({ ...prev, games: gamesData.length }));
             } else if (tab === 'users') {
-                const usersData = await getAllUsersAction(100);
+                const usersData = await getAllUsersAction(idToken, 100);
                 setUsers(usersData);
             } else if (tab === 'posts') {
                 const postsData = await getPostsAction(1, 100);
                 setPosts(postsData);
             } else if (tab === 'blogs') {
-                const blogsData = await getAllBlogPostsAdminAction();
+                const blogsData = await getAllBlogPostsAdminAction(idToken);
                 setBlogs(blogsData);
                 setTabCounts(prev => ({ ...prev, blogs: blogsData.length }));
             } else if (tab === 'subscribers') {
-                const subscribersData = await getSubscribersAction(100);
+                const subscribersData = await getSubscribersAction(idToken, 100);
                 setSubscribers(subscribersData);
             } else if (tab === 'inbox') {
-                const messagesData = await getContactMessagesAction();
+                const messagesData = await getContactMessagesAction(idToken);
                 setMessages(messagesData);
                 setTabCounts(prev => ({ ...prev, inbox: messagesData.length }));
             }
@@ -171,7 +173,7 @@ export default function SuperAdminPage() {
         } finally {
             setTabLoading(false);
         }
-    }, [isAdmin, loadedTabs]);
+    }, [isAdmin, user, loadedTabs]);
 
     useEffect(() => {
         if (!authLoading && isAdmin && overviewLoaded) {
@@ -185,9 +187,11 @@ export default function SuperAdminPage() {
     }, [activeTab]);
 
     const handleDeleteGame = async (id: string, title: string) => {
+        if (!user) return;
         if (confirm(`SUPER ADMIN ACTION:\nAre you sure you want to PERMANENTLY DELETE the game "${title}"? This cannot be undone.`)) {
             try {
-                await deleteGameAction(id);
+                const idToken = await user.getIdToken();
+                await deleteGameAction(id, idToken);
                 setGames(prev => prev.filter(g => g.id !== id));
                 setTabCounts(prev => ({ ...prev, games: Math.max(0, prev.games - 1) }));
                 setStats(prev => ({ ...prev, totalGames: Math.max(0, prev.totalGames - 1) }));
@@ -214,9 +218,11 @@ export default function SuperAdminPage() {
     };
 
     const handleDeleteBlog = async (id: string, title: string) => {
+        if (!user) return;
         if (confirm(`SUPER ADMIN ACTION:\nAre you sure you want to delete the blog post "${title}"?`)) {
             try {
-                await deleteBlogPostAdminAction(id);
+                const idToken = await user.getIdToken();
+                await deleteBlogPostAdminAction(idToken, id);
                 setBlogs(prev => prev.filter(b => b.id !== id));
                 setTabCounts(prev => ({ ...prev, blogs: Math.max(0, prev.blogs - 1) }));
                 alert("Blog post deleted successfully.");
@@ -229,7 +235,7 @@ export default function SuperAdminPage() {
 
     const handleSaveBlog = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!editingBlog) return;
+        if (!editingBlog || !user) return;
         setSavingBlog(true);
         try {
             let finalCoverUrl = editBlogForm.coverImage;
@@ -245,7 +251,8 @@ export default function SuperAdminPage() {
                 coverImage: finalCoverUrl
             };
 
-            const result = await updateBlogPostAdminAction(editingBlog.id, updatedData);
+            const idToken = await user.getIdToken();
+            const result = await updateBlogPostAdminAction(idToken, editingBlog.id, updatedData);
             if (result.success) {
                 setBlogs(prev => prev.map(b => b.id === editingBlog.id ? { ...b, ...updatedData } : b));
                 setEditingBlog(null);
@@ -279,13 +286,16 @@ export default function SuperAdminPage() {
                             filteredMessages.length;
 
     const handleSaveMessageStatus = async (m: any) => {
+        if (!user) return;
         const draft = msgDrafts[m.id] || {
             status: m.status || 'new',
             reason: m.decisionReason || ''
         };
         setSavingMsgId(m.id);
         try {
+            const idToken = await user.getIdToken();
             const res = await updateContactMessageStatusAction(
+                idToken,
                 m.id,
                 draft.status as any,
                 draft.reason

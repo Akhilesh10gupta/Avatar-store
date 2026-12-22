@@ -1,6 +1,6 @@
 "use server";
 
-import { adminDb } from "@/lib/firebase-admin";
+import { adminDb, verifySuperAdminToken } from "@/lib/firebase-admin";
 
 // Helper to sanitize data
 const sanitize = (doc: any) => {
@@ -14,8 +14,9 @@ const sanitize = (doc: any) => {
     };
 };
 
-export async function getAllGamesAdminAction(forceRefresh: boolean = false) {
+export async function getAllGamesAdminAction(idToken: string, forceRefresh: boolean = false) {
     try {
+        await verifySuperAdminToken(idToken);
         const { getAllGamesCached } = await import("@/lib/firestore-admin");
         return await getAllGamesCached(forceRefresh);
     } catch (error) {
@@ -24,8 +25,9 @@ export async function getAllGamesAdminAction(forceRefresh: boolean = false) {
     }
 }
 
-export async function getAdminOverviewStatsAction(forceRefresh: boolean = false) {
+export async function getAdminOverviewStatsAction(idToken: string, forceRefresh: boolean = false) {
     try {
+        await verifySuperAdminToken(idToken);
         const { getAllGamesCached } = await import("@/lib/firestore-admin");
         const { getBlogPostsAdmin } = await import("@/lib/firestore-blog");
 
@@ -62,8 +64,9 @@ export async function getAdminOverviewStatsAction(forceRefresh: boolean = false)
     }
 }
 
-export async function getSubscribersAction(limitCount: number = 100) {
+export async function getSubscribersAction(idToken: string, limitCount: number = 100) {
     try {
+        await verifySuperAdminToken(idToken);
         const snapshot = await adminDb
             .collection("subscribers")
             .orderBy("createdAt", "desc")
@@ -76,8 +79,9 @@ export async function getSubscribersAction(limitCount: number = 100) {
     }
 }
 
-export async function getContactMessagesAction() {
+export async function getContactMessagesAction(idToken: string) {
     try {
+        await verifySuperAdminToken(idToken);
         const snapshot = await adminDb.collection("contact_messages").get(); // Remove orderBy to avoid index errors
         const messages = snapshot.docs.map(doc => sanitize(doc));
 
@@ -94,11 +98,13 @@ export async function getContactMessagesAction() {
 }
 
 export async function updateContactMessageStatusAction(
+    idToken: string,
     messageId: string,
     status: 'new' | 'pending' | 'approved' | 'rejected' | 'read' | 'replied',
     decisionReason: string
 ) {
     try {
+        await verifySuperAdminToken(idToken);
         await adminDb.collection("contact_messages").doc(messageId).update({
             status,
             decisionReason: decisionReason.trim(),
@@ -112,8 +118,9 @@ export async function updateContactMessageStatusAction(
     }
 }
 
-export async function getAllUsersAction(limitCount: number = 100) {
+export async function getAllUsersAction(idToken: string, limitCount: number = 100) {
     try {
+        await verifySuperAdminToken(idToken);
         const snapshot = await adminDb
             .collection("users")
             .orderBy("createdAt", "desc")
@@ -134,8 +141,9 @@ export async function getAllUsersAction(limitCount: number = 100) {
 }
 
 // Blog Administration Server Actions
-export async function getAllBlogPostsAdminAction() {
+export async function getAllBlogPostsAdminAction(idToken: string) {
     try {
+        await verifySuperAdminToken(idToken);
         const { getBlogPostsAdmin } = await import("@/lib/firestore-blog");
         const posts = await getBlogPostsAdmin();
         return posts.map(p => ({
@@ -148,8 +156,9 @@ export async function getAllBlogPostsAdminAction() {
     }
 }
 
-export async function updateBlogPostAdminAction(id: string, postData: any) {
+export async function updateBlogPostAdminAction(idToken: string, id: string, postData: any) {
     try {
+        await verifySuperAdminToken(idToken);
         const { updateBlogPostAdmin } = await import("@/lib/firestore-blog");
         const { revalidatePath, updateTag } = await import("next/cache");
         const res = await updateBlogPostAdmin(id, postData);
@@ -165,8 +174,9 @@ export async function updateBlogPostAdminAction(id: string, postData: any) {
     }
 }
 
-export async function deleteBlogPostAdminAction(id: string) {
+export async function deleteBlogPostAdminAction(idToken: string, id: string) {
     try {
+        await verifySuperAdminToken(idToken);
         const { deleteBlogPostAdmin } = await import("@/lib/firestore-blog");
         const { revalidatePath, updateTag } = await import("next/cache");
         const res = await deleteBlogPostAdmin(id);

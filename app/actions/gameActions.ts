@@ -157,12 +157,14 @@ export async function submitRatingAction(gameId: string, userId: string, rating:
     }
 }
 
-export async function addGameAction(gameData: any) {
+export async function addGameAction(gameData: any, idToken: string) {
     try {
+        const { verifyFirebaseIdToken, adminDb } = await import('@/lib/firebase-admin');
+        const decoded = await verifyFirebaseIdToken(idToken);
         clearGamesCache();
-        const { adminDb } = await import('@/lib/firebase-admin');
         const docRef = await adminDb.collection('games').add({
             ...gameData,
+            userId: decoded.uid,
             createdAt: new Date(),
             rating: 0,
             ratingCount: 0,
@@ -176,12 +178,25 @@ export async function addGameAction(gameData: any) {
     }
 }
 
-export async function updateGameAction(gameId: string, gameData: any) {
+export async function updateGameAction(gameId: string, gameData: any, idToken: string) {
     try {
+        const { verifyFirebaseIdToken, isSuperAdminEmail, adminDb } = await import('@/lib/firebase-admin');
+        const decoded = await verifyFirebaseIdToken(idToken);
+        const gameRef = adminDb.collection('games').doc(gameId);
+        const existingSnap = await gameRef.get();
+        if (!existingSnap.exists) {
+            throw new Error("Game not found");
+        }
+        const existingData = existingSnap.data();
+        if (existingData?.userId !== decoded.uid && !isSuperAdminEmail(decoded.email)) {
+            throw new Error("Forbidden: You do not own this game");
+        }
+
         clearGamesCache();
-        const { adminDb } = await import('@/lib/firebase-admin');
-        await adminDb.collection('games').doc(gameId).update({
-            ...gameData,
+        const { userId: _ignoredUserId, ...safeGameData } = gameData || {};
+        await gameRef.update({
+            ...safeGameData,
+            userId: existingData?.userId || decoded.uid,
             updatedAt: new Date()
         });
         await afterGameCatalogChanged(gameId);
@@ -191,11 +206,22 @@ export async function updateGameAction(gameId: string, gameData: any) {
     }
 }
 
-export async function deleteGameAction(gameId: string) {
+export async function deleteGameAction(gameId: string, idToken: string) {
     try {
+        const { verifyFirebaseIdToken, isSuperAdminEmail, adminDb } = await import('@/lib/firebase-admin');
+        const decoded = await verifyFirebaseIdToken(idToken);
+        const gameRef = adminDb.collection('games').doc(gameId);
+        const existingSnap = await gameRef.get();
+        if (!existingSnap.exists) {
+            throw new Error("Game not found");
+        }
+        const existingData = existingSnap.data();
+        if (existingData?.userId !== decoded.uid && !isSuperAdminEmail(decoded.email)) {
+            throw new Error("Forbidden: You do not own this game");
+        }
+
         clearGamesCache();
-        const { adminDb } = await import('@/lib/firebase-admin');
-        await adminDb.collection('games').doc(gameId).delete();
+        await gameRef.delete();
         await afterGameCatalogChanged(gameId);
     } catch (error) {
         console.error("Error deleting game:", error);

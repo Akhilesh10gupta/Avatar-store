@@ -1,9 +1,35 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export async function POST(req: Request) {
     try {
-        const { to, type, subject, html } = await req.json();
+        const body = await req.json();
+        const to = typeof body?.to === 'string' ? body.to.trim() : '';
+        const type = body?.type;
+
+        // Restrict endpoint strictly to the transactional welcome email template
+        if (type !== 'welcome') {
+            return NextResponse.json(
+                { success: false, message: 'Unsupported email type' },
+                { status: 400 }
+            );
+        }
+
+        if (!to || to.length > 254 || !EMAIL_REGEX.test(to)) {
+            return NextResponse.json(
+                { success: false, message: 'Valid recipient email is required' },
+                { status: 400 }
+            );
+        }
+
+        if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+            return NextResponse.json(
+                { success: false, message: 'Email service is not configured' },
+                { status: 503 }
+            );
+        }
 
         const transporter = nodemailer.createTransport({
             host: 'smtp.gmail.com',
@@ -15,13 +41,8 @@ export async function POST(req: Request) {
             },
         });
 
-        let finalSubject = subject;
-        let finalHtml = html;
-
-        // Pre-defined templates
-        if (type === 'welcome') {
-            finalSubject = "Welcome to Avatar Play 🎮";
-            finalHtml = `
+        const finalSubject = "Welcome to Avatar Play 🎮";
+        const finalHtml = `
         <div style="font-family: sans-serif; color: #333; max-width: 600px; margin: 0 auto;">
           <div style="text-align: center; margin-bottom: 20px;">
              <!-- Replace with your actual live website URL -->
@@ -48,7 +69,6 @@ export async function POST(req: Request) {
           <p style="font-size: 12px; color: #888; margin-top: 20px; text-align: center;">© 2026 Avatar Play</p>
         </div>
       `;
-        }
 
         const mailOptions = {
             from: '"Avatar Play" <avatarplay.in@gmail.com>',

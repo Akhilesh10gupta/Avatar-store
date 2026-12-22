@@ -1,5 +1,6 @@
 import { initializeApp, getApps, cert, getApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
+import { getAuth } from 'firebase-admin/auth';
 
 const serviceAccount = {
     projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || 'gameweb-4fe8b',
@@ -25,3 +26,26 @@ export const initAdmin = () => {
 };
 
 export const adminDb = getFirestore(initAdmin());
+export const adminAuth = getAuth(initAdmin());
+
+export const SUPER_ADMIN_EMAILS = ['gakhilesh946@gmail.com'];
+
+export function isSuperAdminEmail(email?: string | null): boolean {
+    return Boolean(email && SUPER_ADMIN_EMAILS.includes(email.toLowerCase()));
+}
+
+export async function verifyFirebaseIdToken(idToken?: string | null) {
+    const cleanToken = idToken?.replace(/^Bearer\s+/i, '').trim();
+    if (!cleanToken) {
+        throw new Error('Unauthorized: Missing authentication token');
+    }
+    return await adminAuth.verifyIdToken(cleanToken);
+}
+
+export async function verifySuperAdminToken(idToken?: string | null) {
+    const decoded = await verifyFirebaseIdToken(idToken);
+    if (!isSuperAdminEmail(decoded.email)) {
+        throw new Error('Forbidden: Super admin access required');
+    }
+    return decoded;
+}

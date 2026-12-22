@@ -12,28 +12,20 @@ export async function GET(request: NextRequest) {
         const authHeader = request.headers.get("authorization");
         const cronSecret = process.env.CRON_SECRET;
         const isDev = process.env.NODE_ENV === "development";
-        const hasBypassParam = request.nextUrl.searchParams.get("bypass") === "true";
 
-        console.log(`Environment: ${process.env.NODE_ENV}`);
-        console.log(`Bypass parameter present: ${hasBypassParam}`);
-        console.log(`Cron Secret configured in env: ${!!cronSecret}`);
-        console.log(`Authorization Header present: ${!!authHeader}`);
-
-        // Only enforce auth if not in development and no bypass parameter is present
-        if (!isDev && !hasBypassParam) {
+        // Always enforce CRON_SECRET outside local development (no production query bypass)
+        if (!isDev) {
             if (!cronSecret) {
                 console.error("Authentication Error: CRON_SECRET is not set in Vercel environment variables.");
                 return new NextResponse("Unauthorized: Missing CRON_SECRET", { status: 401 });
             }
             if (authHeader !== `Bearer ${cronSecret}`) {
                 console.error("Authentication Error: Authorization header does not match CRON_SECRET.");
-                console.log(`Expected: Bearer ${cronSecret.substring(0, 5)}...`);
-                console.log(`Received: ${authHeader ? authHeader.substring(0, 15) : 'null'}...`);
                 return new NextResponse("Unauthorized: Token Mismatch", { status: 401 });
             }
             console.log("Authentication successful via Vercel Cron Secret.");
         } else {
-            console.log("Bypassing authentication (Development mode or bypass parameter used).");
+            console.log("Bypassing authentication in local development mode.");
         }
 
         // 2. Ensure Database is Seeded First (Self-Healing)

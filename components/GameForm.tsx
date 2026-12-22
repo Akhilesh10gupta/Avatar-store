@@ -210,10 +210,12 @@ export default function GameForm({ initialData }: GameFormProps) {
                 userId: user.uid, // Save owner ID
             } as Game;
 
+            const idToken = await user.getIdToken();
+
             if (initialData?.id) {
-                await updateGameAction(initialData.id, gameData);
+                await updateGameAction(initialData.id, gameData, idToken);
             } else {
-                await addGameAction(gameData);
+                await addGameAction(gameData, idToken);
             }
 
             router.push('/admin');
