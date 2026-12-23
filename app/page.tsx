@@ -35,8 +35,8 @@ export const metadata: Metadata = {
   },
 };
 
-// ISR Cache: Cache homepage for 1 hour (3600s) to keep Vercel within free limits
-export const revalidate = 3600;
+// ISR Cache: Cache homepage for 8 hours (28800s; auto-revalidated on game edits) to keep Vercel within free limits
+export const revalidate = 28800;
 
 export default async function Home() {
   // Try to fetch games from DB

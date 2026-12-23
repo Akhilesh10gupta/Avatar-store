@@ -8,7 +8,7 @@ import { getGamesAdmin, toCatalogCardGames } from '@/lib/firestore-admin';
 import type { Game } from '@/lib/firestore';
 import { isIndianViralGame } from '@/lib/game-filters';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: 'Viral Indian Meme Games & Desi Browser Games Free Online | AvatarPlay',

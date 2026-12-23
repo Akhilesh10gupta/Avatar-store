@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Calendar, User, Clock, ArrowLeft, ChevronRight } from "lucide-react";
 import AdsterraBanner from "@/components/AdsterraBanner";
+import BlogPlayGamesStrip from "@/components/BlogPlayGamesStrip";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Metadata } from "next";
 
@@ -267,6 +268,9 @@ export default async function BlogDetails({ params }: RouteParams) {
 
             {/* Sponsored Ad Unit at the end of article */}
             <AdsterraBanner />
+
+            {/* Zero-DB-read Games Discovery Strip (converts blog readers into players) */}
+            <BlogPlayGamesStrip />
 
             {/* Related Articles Divider */}
             <div className="border-t border-white/5 pt-12 mt-16 space-y-8">

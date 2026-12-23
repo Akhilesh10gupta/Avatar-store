@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 // True Next.js ISR (no server-side searchParams opt-out): cached at Vercel & Cloudflare edge for 1 hour
-export const revalidate = 3600;
+export const revalidate = 28800;
 
 export default async function BlogHome() {
     let posts = await getBlogPostsAdmin(false);

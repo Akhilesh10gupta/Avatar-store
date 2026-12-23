@@ -118,12 +118,12 @@ const nextConfig = {
         {
             source: '/',
             missing: nonRscMissing,
-            headers: buildCdnHeaders(1800, 3600),
+            headers: buildCdnHeaders(3600, 14400),
         },
         {
-            source: '/:page(browse|top-rated|new-arrivals|3d-action|blog)',
+            source: '/:page(browse|top-rated|new-arrivals|3d-action|indian-games|racing-games|horror-games|mobile-games|blog)',
             missing: nonRscMissing,
-            headers: buildCdnHeaders(1800, 3600),
+            headers: buildCdnHeaders(14400, 86400),
         },
         // Long-lived Cloudflare Edge caching for game detail, play, blog article, and legal pages
         {

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 // ISR Cache: Cache top-rated page for 1 hour (3600s) to keep Vercel within free limits
-export const revalidate = 3600;
+export const revalidate = 28800;
 
 export default async function TopRatedPage() {
     const ratedGames = await getTopRatedGamesAdmin();

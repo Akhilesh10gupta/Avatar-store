@@ -16,12 +16,26 @@ const INDIAN_VIRAL_REGEX =
 const ACTION_HORROR_REGEX =
   /horror|survival|shoot|shooting|fight|fighting|action|crime|stealth|chase|swing/i;
 
+const HORROR_REGEX =
+  /horror|survival|ghost|chudail|aatma|bhoot|dead|scary|zombie|nightmare|terror|shadow tide/i;
+
 export function isRacingGame(game: Pick<Game, 'title' | 'genre'>): boolean {
   return RACING_REGEX.test(`${game.genre || ''} ${game.title || ''}`);
 }
 
 export function isIndianViralGame(game: Pick<Game, 'title' | 'genre'>): boolean {
   return INDIAN_VIRAL_REGEX.test(`${game.title || ''} ${game.genre || ''}`);
+}
+
+export function isHorrorGame(game: Pick<Game, 'title' | 'genre'>): boolean {
+  return HORROR_REGEX.test(`${game.genre || ''} ${game.title || ''}`);
+}
+
+export function isMobileBrowserGame(game: Pick<Game, 'id' | 'platform' | 'hiddenFromHome'>): boolean {
+  return (
+    game.platform === 'Web' &&
+    (!game.hiddenFromHome || game.id === 'game-gacha-3d-claw-machine')
+  );
 }
 
 export function matchesHomepageFilter(

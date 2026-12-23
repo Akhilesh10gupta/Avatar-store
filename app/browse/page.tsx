@@ -9,8 +9,8 @@ export const metadata: Metadata = {
     keywords: ['Indian meme games', 'desi apk download', 'viral games', 'Avatar Play browse games'],
 };
 
-// ISR Cache: Cache browse page for 1 hour (3600s) to keep Vercel within free limits
-export const revalidate = 3600;
+// ISR Cache: Cache browse page for 8 hours (28800s; auto-revalidated on game edits) to keep Vercel within free limits
+export const revalidate = 28800;
 
 export default async function BrowsePage() {
     const games = await getGamesAdmin();

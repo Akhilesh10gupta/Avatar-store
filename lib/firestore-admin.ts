@@ -259,26 +259,32 @@ export const isCatalogVisibleGame = (game: Game): boolean =>
 
 /**
  * Strips heavy detail-only fields (screenshots, long descriptions, system specs, download links)
- * from catalog/listing pages so homepage/browse HTML & RSC payloads stay small for mobile & Vercel quota.
+ * from a single game so catalog/listing pages stay small for mobile & Vercel quota.
+ */
+export const stripCatalogCardGame = (g: Game): Game => ({
+    id: g.id,
+    title: g.title,
+    description: g.description ? g.description.slice(0, 180) : "",
+    coverImage: g.coverImage,
+    ...(g.cardImage ? { cardImage: g.cardImage } : {}),
+    screenshots: [],
+    genre: g.genre,
+    releaseDate: g.releaseDate || "",
+    developer: "",
+    ...(g.price !== undefined ? { price: g.price } : {}),
+    platform: g.platform,
+    ...(g.webPlayUrl ? { webPlayUrl: g.webPlayUrl } : {}),
+    ...(g.openInNewTab !== undefined ? { openInNewTab: g.openInNewTab } : {}),
+    icon: "",
+    systemRequirements: EMPTY_SYS_REQ,
+    ...(g.updatedAt ? { updatedAt: g.updatedAt } : {}),
+    ...(g.downloadCount !== undefined ? { downloadCount: g.downloadCount } : {}),
+    ...(g.rating !== undefined ? { rating: g.rating } : {}),
+    ...(g.ratingCount !== undefined ? { ratingCount: g.ratingCount } : {}),
+});
+
+/**
+ * Strips heavy detail-only fields from catalog/listing pages after filtering out standalone 3D games.
  */
 export const toCatalogCardGames = (games: Game[]): Game[] =>
-    games.filter(isCatalogVisibleGame).map((g) => ({
-        id: g.id,
-        title: g.title,
-        description: g.description ? g.description.slice(0, 180) : "",
-        coverImage: g.coverImage,
-        ...(g.cardImage ? { cardImage: g.cardImage } : {}),
-        screenshots: [],
-        genre: g.genre,
-        releaseDate: g.releaseDate || "",
-        developer: "",
-        ...(g.price !== undefined ? { price: g.price } : {}),
-        platform: g.platform,
-        ...(g.webPlayUrl ? { webPlayUrl: g.webPlayUrl } : {}),
-        icon: "",
-        systemRequirements: EMPTY_SYS_REQ,
-        ...(g.updatedAt ? { updatedAt: g.updatedAt } : {}),
-        ...(g.downloadCount !== undefined ? { downloadCount: g.downloadCount } : {}),
-        ...(g.rating !== undefined ? { rating: g.rating } : {}),
-        ...(g.ratingCount !== undefined ? { ratingCount: g.ratingCount } : {}),
-    }));
+    games.filter(isCatalogVisibleGame).map(stripCatalogCardGame);

@@ -12,6 +12,10 @@ async function afterGameCatalogChanged(gameId: string) {
     revalidatePath('/top-rated');
     revalidatePath('/new-arrivals');
     revalidatePath('/3d-action');
+    revalidatePath('/indian-games');
+    revalidatePath('/racing-games');
+    revalidatePath('/horror-games');
+    revalidatePath('/mobile-games');
     revalidatePath(`/game/${gameId}`);
     revalidatePath(`/play/${gameId}`);
     try {

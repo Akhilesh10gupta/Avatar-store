@@ -58,8 +58,8 @@ const ARCADE_FAQS = [
   },
 ];
 
-// Revalidate every hour & cache via Cloudflare CDN — zero runtime Firestore reads
-export const revalidate = 3600;
+// Revalidate every 24h (auto-revalidated on game edits) & cache via Cloudflare CDN
+export const revalidate = 86400;
 
 export default function ThreeDActionPage() {
   const totalInstant = ACTION_GAMES.filter((g) => !g.externalPlayUrl).length;
@@ -190,6 +190,20 @@ export default function ThreeDActionPage() {
             >
               <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
               <span>Indian Viral Games</span>
+            </Link>
+            <Link
+              href="/horror-games"
+              prefetch={false}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1.5 text-white font-semibold transition-colors"
+            >
+              <span>Horror Games</span>
+            </Link>
+            <Link
+              href="/mobile-games"
+              prefetch={false}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1.5 text-white font-semibold transition-colors"
+            >
+              <span>Mobile Browser</span>
             </Link>
             <Link
               href="/submit-game"

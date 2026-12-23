@@ -9,7 +9,7 @@ import { getGamesAdmin, toCatalogCardGames } from '@/lib/firestore-admin';
 import type { Game } from '@/lib/firestore';
 import { isRacingGame } from '@/lib/game-filters';
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: 'Free 3D Racing, Drift & Bike Browser Games Online (No Download) | AvatarPlay',
