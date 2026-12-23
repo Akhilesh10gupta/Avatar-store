@@ -96,6 +96,117 @@
     "updatedAt": "2026-12-20T09:24:41.255Z"
   },
   {
+    "id": "phaseblade-3d",
+    "cardImage": "https://phaseblade.prithvibtw.com/poster.jpg",
+    "gameplayVideo": "",
+    "webPlayUrl": "https://phaseblade.prithvibtw.com/",
+    "icon": "https://phaseblade.prithvibtw.com/poster.jpg",
+    "rating": 0,
+    "description": "Play PHASEBLADE online free in your browser with zero downloads! Created by Indian indie developer Prithvi Bharadwaj, PHASEBLADE is a lightning-fast 3D third-person sword-blink action and parkour speedrunner set across five flooded neon districts.\n\nThrow your blade across rooftops, teleport-blink directly to it mid-air, slow down time (**Q**), wall-run past Raiders, and race against global time-trial ghosts—**Desktop Keyboard + Mouse required**.\n\n## Game Features\n- Snappy blade-throw and teleport-blink combat across 5 flooded districts (*Lantern Market* to *Bell Road*)\n- Story/Prologue mode, Time Trials, Global Ghost Racing, and slow-motion style combos\n- Zero ads, zero paywalls, and instant Three.js WebGL play inside AvatarPlay.in\n- Built specifically for Desktop Keyboard + Mouse precision\n\n## How to Play (Desktop Required)\n- **Move / Parkour:** **WASD** to run, **Space** to jump, **W + Space** to wall-run, **Shift** to dash, **C** to slide\n- **Combat:** **Mouse** to aim, **Left Click / F** to slash, **E** to throw blade & press **E** again to blink-teleport, **Q** for slow motion, **R** quick retry\n\n## Credits\nCreated and developed by **Prithvi Bharadwaj (@PrithviBtw)** — Indian indie developer. Embedded from phaseblade.prithvibtw.com.",
+    "downloadLinkPC": "",
+    "mobileOrientation": "landscape",
+    "title": "PHASEBLADE",
+    "platform": "Web",
+    "screenshots": [
+      "https://phaseblade.prithvibtw.com/poster.jpg"
+    ],
+    "downloadLinkAndroid": "",
+    "createdAt": "2026-12-23T09:26:06.103Z",
+    "systemRequirements": {
+      "memory": "4 GB RAM",
+      "os": "Desktop PC / Mac (Chrome, Edge, Firefox, Safari) — Keyboard + Mouse Required",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Instant Browser Play)",
+      "processor": "WebGL 2.0 Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "https://phaseblade.prithvibtw.com/poster.jpg",
+    "genre": "3D Sword-Blink Action",
+    "updatedAt": "2026-12-23T09:26:06.103Z",
+    "releaseDate": "2026-12",
+    "webPlayUrlAlternate": "https://phaseblade.prithvibtw.com/",
+    "hiddenFromHome": true,
+    "ratingCount": 0,
+    "downloadLink": "",
+    "developer": "Prithvi Bharadwaj (@PrithviBtw)",
+    "downloadCount": 0,
+    "openInNewTab": false
+  },
+  {
+    "id": "mudvolt-3d",
+    "cardImage": "/games/mudvolt-card.jpg",
+    "gameplayVideo": "",
+    "webPlayUrl": "https://mudvolt.pages.dev/",
+    "icon": "/games/mudvolt-card.jpg",
+    "rating": 0,
+    "description": "Play Mudvolt: Indoor 450 SX online free in your browser with zero downloads! Throw down whips over stadium dirt doubles, race 22-rider supercross heats, and chase ghost records in Time Trial mode powered by Three.js WebGL graphics.\n\nBuilt for both desktop keyboards and mobile touchscreens, Mudvolt lets you switch between intense first-person handlebar cockpit view and third-person chase cameras right inside AvatarPlay.in.\n\n## Game Features\n- 3D indoor stadium supercross racing with 22-rider Main Event heats and Time Trial ghosts\n- First-person cockpit camera with live speed/gear HUD plus chase camera toggle\n- Assisted mode for instant pick-up-and-play or Manual mode for advanced rider control\n- Dedicated mobile touch buttons in both portrait and landscape alongside desktop keyboard support\n\n## How to Play\n- **Desktop:** Use Arrow Keys or WASD to throttle, brake, steer, and lean over jumps; choose Assisted or Manual in settings\n- **Mobile:** Use the on-screen **Gas**, **Brake**, **←/→ Steer**, and **↑/↓ Lean** touch buttons\n\n## Credits\nEmbedded from the official web release at mudvolt.pages.dev with open asset attributions documented in its credits.txt.",
+    "downloadLinkPC": "",
+    "mobileOrientation": "landscape",
+    "title": "Mudvolt: Indoor 450 SX",
+    "platform": "Web",
+    "screenshots": [
+      "/games/mudvolt-card.jpg"
+    ],
+    "downloadLinkAndroid": "",
+    "createdAt": "2026-12-23T09:26:06.103Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Safari, Edge, Firefox)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Instant Browser Play)",
+      "processor": "WebGL 2.0 Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "/games/mudvolt-card.jpg",
+    "genre": "3D Supercross Bike Racing",
+    "updatedAt": "2026-12-23T09:26:06.103Z",
+    "releaseDate": "2026-12",
+    "webPlayUrlAlternate": "https://mudvolt.pages.dev/",
+    "hiddenFromHome": true,
+    "ratingCount": 0,
+    "downloadLink": "",
+    "developer": "Mudvolt Indie Studio",
+    "downloadCount": 0,
+    "openInNewTab": false
+  },
+  {
+    "id": "low-sun-3d",
+    "cardImage": "https://low-sun-five.vercel.app/media/low-sun-cover.jpg",
+    "gameplayVideo": "",
+    "webPlayUrl": "https://low-sun-five.vercel.app/",
+    "icon": "https://low-sun-five.vercel.app/media/low-sun-cover.jpg",
+    "rating": 0,
+    "description": "Play Low Sun online free in your browser with zero downloads! Inspired by classic Burnout arcade racers, tear through golden-hour coastal highways, neon bays, red-rock mesas, and industrial docks in a custom WebGL shader engine.\n\nSwitch between Free Drive, **Crash Mode**, and **8 Crash Junctions** to earn Bronze, Silver, and Gold destruction medals—complete with *Low Sun FM* radio and sarcastic dashboard AI Murphy.\n\n## Game Features\n- 4 stylized open driving worlds: Low Sun Coast, Neon Bay, Red Mesa, and Iron Docks\n- Burnout-style **Crash Mode** (**C**) and **8 Crash Junctions** (**J**) with Gold/Silver/Bronze targets\n- Golden-hour reflections, live traffic, voiced dashboard AI Murphy, and Low Sun FM radio\n- Instant embedded WebGL browser play on desktop keyboards/gamepads and tilt-enabled phones\n\n## How to Play\n- **Desktop:** Use **Arrow Keys** to drive, **Brake + Turn** to drift, **C** for Crash Mode, **J** for Crash Junctions, **R** for Radio, and **V** for Demo view\n- **Mobile:** Tilt your phone to steer, hold **1 finger** to accelerate, and hold **2 fingers** to brake\n\n## Credits\nEmbedded from the official web release at low-sun-five.vercel.app.",
+    "downloadLinkPC": "",
+    "mobileOrientation": "landscape",
+    "title": "Low Sun",
+    "platform": "Web",
+    "screenshots": [
+      "https://low-sun-five.vercel.app/media/low-sun-cover.jpg"
+    ],
+    "downloadLinkAndroid": "",
+    "createdAt": "2026-12-23T09:26:06.103Z",
+    "systemRequirements": {
+      "memory": "4 GB RAM",
+      "os": "Desktop Chrome/Edge/Firefox or Gyroscope Mobile Browser",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Instant Browser Play)",
+      "processor": "WebGL 2.0 Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "https://low-sun-five.vercel.app/media/low-sun-cover.jpg",
+    "genre": "3D Crash & Arcade Racing",
+    "updatedAt": "2026-12-23T09:26:06.103Z",
+    "releaseDate": "2026-12",
+    "webPlayUrlAlternate": "https://low-sun-five.vercel.app/",
+    "hiddenFromHome": true,
+    "ratingCount": 0,
+    "downloadLink": "",
+    "developer": "Low Sun Indie Dev",
+    "downloadCount": 0,
+    "openInNewTab": false
+  },
+  {
     "id": "qx7dnxREad4uR7rv3oJc",
     "title": "Clear Skies",
     "description": "Play Clear Skies online free in your browser with zero downloads! Take off in a vintage biplane or switch to boat mode to explore 13 stylized 3D tropical islands, fly through dynamic day-and-night skies, catch rainbows, and snap aerial postcards in Photo Mode.\n\nBuilt with smooth WebGL 3D graphics, Clear Skies runs cleanly on both desktop keyboards and mobile touchscreens directly inside AvatarPlay.in.\n\n## Game Features\n- Switch anytime between vintage Biplane flight and Boat exploration across 13 islands\n- Dynamic weather, day/night cycles, Zen flight mode, and Pilot's Notebook postcards\n- Instant embedded 3D WebGL play with zero downloads, logins, or paywalls\n- Smooth mobile touch controls (drag-to-steer + Flip & Roll buttons) and full PC keyboard support\n\n## How to Play\n- **Desktop:** Use WASD / Arrow Keys (or mouse drag) to fly, **B** to switch Plane/Boat, **R/F** to climb/dive, **Space** for loop, **Q/E** to roll, **Z** for Zen mode, and **P** for Photo Mode\n- **Mobile:** Drag anywhere to steer, double-tap or tap **Flip** / **Roll** buttons to perform aerial stunts\n\n## Credits\nCreated and developed by **Fayaz Ahmed**. Embedded from the official web release at clear-skies.fayazahmed.com.",
@@ -132,7 +243,7 @@
     "createdAt": "2026-12-23T04:47:14.163Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1
+    "downloadCount": 46
   },
   {
     "id": "game-gacha-3d-claw-machine",
@@ -208,7 +319,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 849
+    "downloadCount": 871
   },
   {
     "id": "JwufsbLqsWoQkume00YE",
@@ -248,7 +359,7 @@
     "developer": "Ricky (Ricky97)",
     "updatedAt": "2026-12-21T00:35:05.600Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 1038
+    "downloadCount": 1076
   },
   {
     "id": "ruin-circuit-3d",
@@ -280,7 +391,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-20T09:13:42.522Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 18442
+    "downloadCount": 18443
   },
   {
     "id": "kitewake-gp-3d",
@@ -312,7 +423,7 @@
     "rating": 4.901666666666667,
     "ratingCount": 60,
     "mobileOrientation": "landscape",
-    "downloadCount": 15345
+    "downloadCount": 15348
   },
   {
     "id": "formula-racer-3d",
@@ -382,7 +493,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 4333
+    "downloadCount": 4444
   },
   {
     "id": "hZYrC0hPPgQn37v8aFof",
@@ -421,7 +532,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 466
+    "downloadCount": 482
   },
   {
     "id": "aegis-3d",
@@ -453,7 +564,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-19T07:17:52.764Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 21580
+    "downloadCount": 21582
   },
   {
     "id": "summit-rumble-3d",
@@ -585,7 +696,7 @@
     "webPlayUrlAlternate": "",
     "openInNewTab": true,
     "updatedAt": "2026-12-18T17:16:42.367Z",
-    "downloadCount": 4530
+    "downloadCount": 4583
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -624,7 +735,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 1560
+    "downloadCount": 1599
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -662,7 +773,7 @@
     "createdAt": "2026-12-17T07:44:26.515Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 191
+    "downloadCount": 195
   },
   {
     "id": "UOMftvLObo1GuTDiMfHo",
@@ -702,7 +813,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-17T15:36:02.635Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 1902
+    "downloadCount": 1909
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -740,7 +851,7 @@
     "rating": 4.5,
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 6340
+    "downloadCount": 6378
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -779,7 +890,7 @@
     "developer": "EarthToJake (Swingverse)",
     "title": "Swingverse (2.5D City Swing)",
     "updatedAt": "2026-12-17T04:43:24.002Z",
-    "downloadCount": 1593
+    "downloadCount": 1599
   },
   {
     "id": "browser-gp-3d",
@@ -811,7 +922,7 @@
     "rating": 4.900719424460432,
     "ratingCount": 139,
     "mobileOrientation": "landscape",
-    "downloadCount": 32155
+    "downloadCount": 32162
   },
   {
     "id": "venge-io",
@@ -843,7 +954,7 @@
     "rating": 4.900473933649289,
     "ratingCount": 211,
     "mobileOrientation": "landscape",
-    "downloadCount": 26464
+    "downloadCount": 26465
   },
   {
     "id": "metro-city-crime-3d",
@@ -943,7 +1054,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "portrait",
-    "downloadCount": 1348
+    "downloadCount": 1366
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -1196,7 +1307,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 54270
+    "downloadCount": 54271
   },
   {
     "id": "outpost-horizon-3d",
@@ -1361,7 +1472,7 @@
     "rating": 4,
     "ratingCount": 1,
     "mobileOrientation": "portrait",
-    "downloadCount": 1434
+    "downloadCount": 1439
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -1401,7 +1512,7 @@
     "rating": 3,
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 4241
+    "downloadCount": 4267
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1439,7 +1550,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 1490
+    "downloadCount": 1496
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -1477,7 +1588,7 @@
     "rating": 0,
     "ratingCount": 0,
     "mobileOrientation": "landscape",
-    "downloadCount": 1683
+    "downloadCount": 1692
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1548,7 +1659,7 @@
     "updatedAt": "2026-12-01T02:26:30.693Z",
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 594
+    "downloadCount": 596
   },
   {
     "id": "urban-syndicate-3d",
@@ -1619,7 +1730,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 1090
+    "downloadCount": 1109
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -1658,7 +1769,7 @@
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
     "mobileOrientation": "portrait",
-    "downloadCount": 36343
+    "downloadCount": 36448
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1690,7 +1801,7 @@
     "hiddenFromHome": true,
     "updatedAt": "2026-11-27T17:35:00.319Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 828
+    "downloadCount": 829
   },
   {
     "id": "CyMWSp2jGoOqqDiCTXL6",
@@ -1728,7 +1839,7 @@
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
     "mobileOrientation": "landscape",
-    "downloadCount": 2152
+    "downloadCount": 2169
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1767,7 +1878,7 @@
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
     "mobileOrientation": "portrait",
-    "downloadCount": 329
+    "downloadCount": 333
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -1806,7 +1917,7 @@
     "coverImage": "/media/zlftgemokcxpceoe5zhp.webp",
     "icon": "/media/gjus6oicy42zmz0yrslh.webp",
     "mobileOrientation": "portrait",
-    "downloadCount": 132
+    "downloadCount": 135
   },
   {
     "id": "1uNUytvSOSHekmB88aGp",
@@ -1933,7 +2044,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 7470
+    "downloadCount": 7501
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -2124,7 +2235,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11829
+    "downloadCount": 11830
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -2196,7 +2307,7 @@
     "cardImage": "/media/qjvdewwznfwgl4fn42yo.webp",
     "coverImage": "/media/v2zzn2nla9ffsvcvrv94.webp",
     "icon": "/media/gvwdkmex2yfmpss0ncyt.webp",
-    "downloadCount": 356
+    "downloadCount": 357
   },
   {
     "id": "dNVow4cY9rOo8T1Mdzij",
@@ -2383,7 +2494,7 @@
       "/media/toszxg5ldkyqvsw0cjmp.webp",
       "/media/odduittm0fvvfbwua8uv.webp"
     ],
-    "downloadCount": 5423
+    "downloadCount": 5424
   },
   {
     "id": "nTbxEaazWzjtdOrXTtL5",
@@ -2458,7 +2569,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18976
+    "downloadCount": 18980
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
@@ -2532,7 +2643,7 @@
     "ratingCount": 5,
     "coverImage": "/media/hdf3fvkbz9qm99tqfxtw.webp",
     "icon": "/media/gvp5qbqqzbknoav425yb.webp",
-    "downloadCount": 949
+    "downloadCount": 950
   },
   {
     "id": "9hGOLHCGUVwBzlfoqfIp",

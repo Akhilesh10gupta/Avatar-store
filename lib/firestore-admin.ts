@@ -244,6 +244,10 @@ const STANDALONE_3D_ACTION_IDS = new Set([
     "ruin-circuit-3d",
     "formula-racer-3d",
     "kitewake-gp-3d",
+    "game-gacha-3d-claw-machine",
+    "mudvolt-3d",
+    "low-sun-3d",
+    "phaseblade-3d",
 ]);
 
 const EMPTY_SYS_REQ = {
