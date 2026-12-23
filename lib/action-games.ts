@@ -526,4 +526,20 @@ export const ACTION_GAMES: ActionGameCard[] = [
     features: ['Sim Physics', 'GT Tracks', 'WebGL 3D'],
     externalPlayUrl: 'https://librecorsa.org/play',
   },
+  {
+    id: 'hanakakusen-3d',
+    title: 'Hanakakusen: Nose Blackhead Removal 3D',
+    tagline: 'Viral 3D WebGL ASMR pore extraction simulator with 7 tools',
+    genre: '3D Simulation & ASMR',
+    category: 'Action & Sports',
+    rating: 4.8,
+    plays: '1K',
+    badge: '3D VIRAL',
+    badgeColor: 'bg-rose-600',
+    cardImage: 'https://oichikonnyaku.com/hanakakusen/ogp.png',
+    description:
+      'Pick a client, warm up with a steam towel, and extract 3D pores using 7 interactive tools with realistic Three.js skin physics on desktop and mobile.',
+    features: ['3D ASMR Sim', '7 Tools', 'Desktop & Mobile'],
+    externalPlayUrl: 'https://oichikonnyaku.com/hanakakusen/',
+  },
 ];

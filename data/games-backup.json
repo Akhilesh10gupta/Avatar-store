@@ -96,6 +96,43 @@
     "updatedAt": "2026-12-20T09:24:41.255Z"
   },
   {
+    "id": "hanakakusen-3d",
+    "cardImage": "https://oichikonnyaku.com/hanakakusen/ogp.png",
+    "gameplayVideo": "",
+    "webPlayUrl": "https://oichikonnyaku.com/hanakakusen/",
+    "icon": "https://oichikonnyaku.com/favicon.png",
+    "rating": 0,
+    "description": "Play Hanakakusen: Nose Blackhead Removal 3D online free in your browser! Built with Three.js WebGL skin physics and custom shaders, choose a client, apply a warm steam towel, and clear stubborn pores using seven realistic tools in full English on desktop or mobile.\n\nOpens directly on the official creator release in a dedicated browser tab for full WebGL touch responsiveness.\n\n## Game Features\n- Real-time 3D WebGL nose and skin physics with custom deformation shaders\n- 7 interactive tools: Extractor, Tweezers, Tissue, Strip, Spatula, Suction, and Finger\n- Multiple clients (*Boss, Rookie, Senpai, Exec, Santa*) with pore density & Before/After cards\n- Full English UI with mobile touch zoom/rotate and anti-finger-overlap tool offset\n\n## How to Play\n- **Desktop:** Click and drag tools across the 3D face; drag outside the nose to rotate and scroll to zoom\n- **Mobile:** Use 1 finger to operate the active tool, 2 fingers to rotate or pinch-zoom, and toggle **Tool position** so your finger never blocks the tip\n\n## Credits\nCreated and developed by **Oichi Konnyaku (@oichi_konnyaku)**. Official release at oichikonnyaku.com/hanakakusen.",
+    "downloadLinkPC": "",
+    "mobileOrientation": "auto",
+    "title": "Hanakakusen: Nose Blackhead Removal 3D",
+    "platform": "Web",
+    "screenshots": [
+      "https://oichikonnyaku.com/hanakakusen/ogp.png"
+    ],
+    "downloadLinkAndroid": "",
+    "createdAt": "2026-12-23T13:04:06.793Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Any Modern Browser (Chrome, Safari, Edge, Firefox)",
+      "graphics": "Hardware Accelerated GPU",
+      "storage": "Zero Disk Space (Instant Browser Play)",
+      "processor": "WebGL 2.0 Compatible CPU"
+    },
+    "price": "0",
+    "coverImage": "https://oichikonnyaku.com/hanakakusen/ogp.png",
+    "genre": "3D Simulation & ASMR",
+    "updatedAt": "2026-12-23T13:04:06.793Z",
+    "releaseDate": "2026-12",
+    "webPlayUrlAlternate": "https://oichikonnyaku.com/hanakakusen/",
+    "hiddenFromHome": true,
+    "ratingCount": 0,
+    "downloadLink": "",
+    "developer": "Oichi Konnyaku (@oichi_konnyaku)",
+    "downloadCount": 0,
+    "openInNewTab": true
+  },
+  {
     "id": "phaseblade-3d",
     "cardImage": "https://phaseblade.prithvibtw.com/poster.jpg",
     "gameplayVideo": "",
@@ -166,8 +203,8 @@
     "ratingCount": 0,
     "downloadLink": "",
     "developer": "Mudvolt Indie Studio",
-    "downloadCount": 0,
-    "openInNewTab": false
+    "openInNewTab": false,
+    "downloadCount": 2
   },
   {
     "id": "low-sun-3d",
@@ -203,8 +240,8 @@
     "ratingCount": 0,
     "downloadLink": "",
     "developer": "Low Sun Indie Dev",
-    "downloadCount": 0,
-    "openInNewTab": false
+    "openInNewTab": false,
+    "downloadCount": 1
   },
   {
     "id": "qx7dnxREad4uR7rv3oJc",
@@ -243,7 +280,7 @@
     "createdAt": "2026-12-23T04:47:14.163Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 46
+    "downloadCount": 95
   },
   {
     "id": "game-gacha-3d-claw-machine",
@@ -319,7 +356,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 871
+    "downloadCount": 893
   },
   {
     "id": "JwufsbLqsWoQkume00YE",
@@ -359,7 +396,7 @@
     "developer": "Ricky (Ricky97)",
     "updatedAt": "2026-12-21T00:35:05.600Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 1076
+    "downloadCount": 1104
   },
   {
     "id": "ruin-circuit-3d",
@@ -391,7 +428,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-20T09:13:42.522Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 18443
+    "downloadCount": 18445
   },
   {
     "id": "kitewake-gp-3d",
@@ -423,7 +460,7 @@
     "rating": 4.901666666666667,
     "ratingCount": 60,
     "mobileOrientation": "landscape",
-    "downloadCount": 15348
+    "downloadCount": 15349
   },
   {
     "id": "formula-racer-3d",
@@ -493,7 +530,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 4444
+    "downloadCount": 4566
   },
   {
     "id": "hZYrC0hPPgQn37v8aFof",
@@ -532,7 +569,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 482
+    "downloadCount": 499
   },
   {
     "id": "aegis-3d",
@@ -696,7 +733,7 @@
     "webPlayUrlAlternate": "",
     "openInNewTab": true,
     "updatedAt": "2026-12-18T17:16:42.367Z",
-    "downloadCount": 4583
+    "downloadCount": 4638
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -735,7 +772,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 1599
+    "downloadCount": 1641
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -773,7 +810,7 @@
     "createdAt": "2026-12-17T07:44:26.515Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 195
+    "downloadCount": 197
   },
   {
     "id": "UOMftvLObo1GuTDiMfHo",
@@ -813,7 +850,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-17T15:36:02.635Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 1909
+    "downloadCount": 1922
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -851,7 +888,7 @@
     "rating": 4.5,
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 6378
+    "downloadCount": 6431
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -890,7 +927,7 @@
     "developer": "EarthToJake (Swingverse)",
     "title": "Swingverse (2.5D City Swing)",
     "updatedAt": "2026-12-17T04:43:24.002Z",
-    "downloadCount": 1599
+    "downloadCount": 1605
   },
   {
     "id": "browser-gp-3d",
@@ -922,7 +959,7 @@
     "rating": 4.900719424460432,
     "ratingCount": 139,
     "mobileOrientation": "landscape",
-    "downloadCount": 32162
+    "downloadCount": 32169
   },
   {
     "id": "venge-io",
@@ -954,7 +991,7 @@
     "rating": 4.900473933649289,
     "ratingCount": 211,
     "mobileOrientation": "landscape",
-    "downloadCount": 26465
+    "downloadCount": 26466
   },
   {
     "id": "metro-city-crime-3d",
@@ -1054,7 +1091,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "portrait",
-    "downloadCount": 1366
+    "downloadCount": 1383
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -1145,9 +1182,9 @@
     },
     "rating": 4.9,
     "ratingCount": 215,
-    "downloadCount": 91200,
     "createdAt": "2026-12-11T11:39:55.867Z",
-    "updatedAt": "2026-12-11T11:39:55.867Z"
+    "updatedAt": "2026-12-11T11:39:55.867Z",
+    "downloadCount": 91201
   },
   {
     "id": "teleoperator-nyc-3d",
@@ -1307,7 +1344,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 54271
+    "downloadCount": 54272
   },
   {
     "id": "outpost-horizon-3d",
@@ -1371,7 +1408,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 68447
+    "downloadCount": 68448
   },
   {
     "id": "dirtbound-3d",
@@ -1472,7 +1509,7 @@
     "rating": 4,
     "ratingCount": 1,
     "mobileOrientation": "portrait",
-    "downloadCount": 1439
+    "downloadCount": 1446
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -1512,7 +1549,7 @@
     "rating": 3,
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 4267
+    "downloadCount": 4293
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1550,7 +1587,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 1496
+    "downloadCount": 1497
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -1588,7 +1625,7 @@
     "rating": 0,
     "ratingCount": 0,
     "mobileOrientation": "landscape",
-    "downloadCount": 1692
+    "downloadCount": 1702
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1659,7 +1696,7 @@
     "updatedAt": "2026-12-01T02:26:30.693Z",
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 596
+    "downloadCount": 598
   },
   {
     "id": "urban-syndicate-3d",
@@ -1730,7 +1767,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 1109
+    "downloadCount": 1127
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -1769,7 +1806,7 @@
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
     "mobileOrientation": "portrait",
-    "downloadCount": 36448
+    "downloadCount": 36549
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1839,7 +1876,7 @@
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
     "mobileOrientation": "landscape",
-    "downloadCount": 2169
+    "downloadCount": 2175
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1878,7 +1915,7 @@
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
     "mobileOrientation": "portrait",
-    "downloadCount": 333
+    "downloadCount": 336
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -1917,7 +1954,7 @@
     "coverImage": "/media/zlftgemokcxpceoe5zhp.webp",
     "icon": "/media/gjus6oicy42zmz0yrslh.webp",
     "mobileOrientation": "portrait",
-    "downloadCount": 135
+    "downloadCount": 137
   },
   {
     "id": "1uNUytvSOSHekmB88aGp",
@@ -2001,7 +2038,7 @@
     },
     "updatedAt": "2026-11-05T17:00:17.615Z",
     "cardImage": "/media/vbczddccowjakorbywno.webp",
-    "downloadCount": 183
+    "downloadCount": 184
   },
   {
     "id": "YotyCfjOlFnJf3qqbylV",
@@ -2044,7 +2081,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 7501
+    "downloadCount": 7538
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -2235,7 +2272,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11830
+    "downloadCount": 11833
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -2345,7 +2382,7 @@
     "screenshots": [
       "/media/rp4cybim1k095bdabxx8.webp"
     ],
-    "downloadCount": 285
+    "downloadCount": 286
   },
   {
     "id": "V4mLWxzaQFGqtUwLanXi",
@@ -2416,7 +2453,7 @@
     "updatedAt": "2026-07-16T05:26:43.112Z",
     "coverImage": "/media/blhzt5amoekqbcsjjane.webp",
     "icon": "/media/jwtxxiiuclbrbcq8kmk7.webp",
-    "downloadCount": 681
+    "downloadCount": 682
   },
   {
     "id": "4afYRLkLvG6DmmktCg3Q",
@@ -2569,7 +2606,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18980
+    "downloadCount": 18985
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
@@ -2643,7 +2680,7 @@
     "ratingCount": 5,
     "coverImage": "/media/hdf3fvkbz9qm99tqfxtw.webp",
     "icon": "/media/gvp5qbqqzbknoav425yb.webp",
-    "downloadCount": 950
+    "downloadCount": 951
   },
   {
     "id": "9hGOLHCGUVwBzlfoqfIp",
@@ -2678,7 +2715,7 @@
     "updatedAt": "2026-07-16T05:24:41.277Z",
     "coverImage": "/media/zt1upzjdlie4huz9a7gf.webp",
     "icon": "/media/fju1fohfpgwr3bb6tlgn.webp",
-    "downloadCount": 2382
+    "downloadCount": 2383
   },
   {
     "id": "GyebY17hD7xyv9EpWZOo",

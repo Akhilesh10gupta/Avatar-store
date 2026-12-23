@@ -248,6 +248,7 @@ const STANDALONE_3D_ACTION_IDS = new Set([
     "mudvolt-3d",
     "low-sun-3d",
     "phaseblade-3d",
+    "hanakakusen-3d",
 ]);
 
 const EMPTY_SYS_REQ = {
