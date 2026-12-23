@@ -72,7 +72,7 @@ export const ACTION_GAMES: ActionGameCard[] = [
     rating: 4.9,
     plays: '1K',
     badge: 'MX 3D',
-    badgeColor: 'bg-lime-600',
+    badgeColor: 'bg-emerald-600',
     cardImage: '/games/mudvolt-card.jpg',
     description:
       'Race 450cc dirt bikes inside a floodlit supercross stadium across 22-rider heats and Time Trials with cockpit camera and mobile touch controls.',
