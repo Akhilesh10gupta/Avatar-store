@@ -29,7 +29,7 @@
     "developer": "Apex Velocity Studios",
     "updatedAt": "2026-11-28T11:20:30.549Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 915
+    "downloadCount": 916
   },
   {
     "id": "tactical-infiltrator-3d",
@@ -96,12 +96,50 @@
     "updatedAt": "2026-12-20T09:24:41.255Z"
   },
   {
+    "id": "qx7dnxREad4uR7rv3oJc",
+    "title": "Clear Skies",
+    "description": "Play Clear Skies online free in your browser with zero downloads! Take off in a vintage biplane or switch to boat mode to explore 13 stylized 3D tropical islands, fly through dynamic day-and-night skies, catch rainbows, and snap aerial postcards in Photo Mode.\n\nBuilt with smooth WebGL 3D graphics, Clear Skies runs cleanly on both desktop keyboards and mobile touchscreens directly inside AvatarPlay.in.\n\n## Game Features\n- Switch anytime between vintage Biplane flight and Boat exploration across 13 islands\n- Dynamic weather, day/night cycles, Zen flight mode, and Pilot's Notebook postcards\n- Instant embedded 3D WebGL play with zero downloads, logins, or paywalls\n- Smooth mobile touch controls (drag-to-steer + Flip & Roll buttons) and full PC keyboard support\n\n## How to Play\n- **Desktop:** Use WASD / Arrow Keys (or mouse drag) to fly, **B** to switch Plane/Boat, **R/F** to climb/dive, **Space** for loop, **Q/E** to roll, **Z** for Zen mode, and **P** for Photo Mode\n- **Mobile:** Drag anywhere to steer, double-tap or tap **Flip** / **Roll** buttons to perform aerial stunts\n\n## Credits\nCreated and developed by **Fayaz Ahmed**. Embedded from the official web release at clear-skies.fayazahmed.com.",
+    "genre": "3D Flight Adventure",
+    "developer": "Fayaz Ahmed",
+    "releaseDate": "2026",
+    "platform": "Web",
+    "downloadLinkPC": "",
+    "downloadLinkAndroid": "",
+    "webPlayUrl": "https://clear-skies.fayazahmed.com/",
+    "webPlayUrlAlternate": "https://little-aviator.fayazahmed.com/",
+    "openInNewTab": false,
+    "mobileOrientation": "landscape",
+    "coverImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1798001231/covers/j5szpyaiqgudl0ez9dsm.jpg",
+    "cardImage": "https://res.cloudinary.com/dizmm8x5t/image/upload/v1798001233/cards/gj8qx7qaehqb2zlqn64s.jpg",
+    "icon": "",
+    "gameplayVideo": "",
+    "screenshots": [],
+    "systemRequirements": {
+      "os": "Windows 10",
+      "processor": "",
+      "memory": "",
+      "graphics": "",
+      "storage": ""
+    },
+    "systemRequirementsAndroid": {
+      "os": "",
+      "processor": "",
+      "memory": "",
+      "storage": ""
+    },
+    "downloadLink": "",
+    "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
+    "createdAt": "2026-12-23T04:47:14.163Z",
+    "rating": 5,
+    "ratingCount": 1,
+    "downloadCount": 1
+  },
+  {
     "id": "game-gacha-3d-claw-machine",
     "cardImage": "https://gamegacha.com/embedded/claw-machine/unlimited-en.png",
     "gameplayVideo": "",
     "webPlayUrl": "https://gamegacha.com/embedded/claw-machine/?lang=en&partner=avatarplay",
     "icon": "https://gamegacha.com/embedded/claw-machine/unlimited-en.png",
-    "rating": 0,
     "downloadLinkPC": "",
     "mobileOrientation": "portrait",
     "title": "Game Gacha 3D Claw Machine",
@@ -122,15 +160,16 @@
     "genre": "3D Arcade & Claw Machine",
     "releaseDate": "2026-12",
     "webPlayUrlAlternate": "https://gamegacha.com/embedded/claw-machine/?lang=en&partner=avatarplay",
-    "ratingCount": 0,
     "downloadLink": "",
     "developer": "Game Gacha (Nexacode)",
     "openInNewTab": false,
     "hiddenFromHome": true,
     "createdAt": "2026-12-22T14:42:20.559Z",
     "description": "Play Game Gacha 3D Claw Machine online free right in your browser with zero downloads! Step up to a real-time 3D physics-powered arcade claw machine and aim carefully from multiple camera angles to catch all 21 unique plushies and drop them into the chute.\n\nBuilt with Three.js and Rapier3D physics, every grab feels genuinely tactile—rotate around the cabinet, line up depth and side alignment, and time your drop with unlimited free tries on desktop and mobile.\n\n## Game Features\n- Real 3D WebGL claw machine with Rapier3D physics and 21 collectible plushies\n- Free unlimited tries in AvatarPlay Partner Mode (no coins, login, or downloads required)\n- Smooth desktop and portrait mobile controls with touch joystick, camera rotation, and DROP button\n- Switch between Front and Side views or drag freely around the cabinet for precision grabs\n\n## How to Play\n- **Desktop:** Use Arrow keys to position the claw, drag the cabinet (or toggle Front/Side view) to check depth, and press **Space** or click **DROP**\n- **Mobile:** Use the on-screen touch joystick to move the claw, drag the screen to rotate the 3D machine, and tap **DROP**\n\n## Credits\nCreated and developed by **Nexacode (게임가챠 / Game Gacha)**. Embedded officially with AvatarPlay Partner Mode from gamegacha.com.",
-    "downloadCount": 0,
-    "updatedAt": "2026-12-22T14:42:20.559Z"
+    "updatedAt": "2026-12-22T14:42:20.559Z",
+    "rating": 5,
+    "ratingCount": 1,
+    "downloadCount": 1
   },
   {
     "id": "HaO0eEvQXKNuflaYyG2v",
@@ -169,7 +208,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 777
+    "downloadCount": 849
   },
   {
     "id": "JwufsbLqsWoQkume00YE",
@@ -209,7 +248,7 @@
     "developer": "Ricky (Ricky97)",
     "updatedAt": "2026-12-21T00:35:05.600Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 942
+    "downloadCount": 1038
   },
   {
     "id": "ruin-circuit-3d",
@@ -241,7 +280,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-20T09:13:42.522Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 18438
+    "downloadCount": 18442
   },
   {
     "id": "kitewake-gp-3d",
@@ -273,7 +312,7 @@
     "rating": 4.901666666666667,
     "ratingCount": 60,
     "mobileOrientation": "landscape",
-    "downloadCount": 15339
+    "downloadCount": 15345
   },
   {
     "id": "formula-racer-3d",
@@ -302,9 +341,9 @@
     "coverImage": "/games/formula-racer-cover.webp",
     "genre": "3D Night Formula Racing",
     "developer": "Mindblown Studio",
-    "downloadCount": 24100,
     "openInNewTab": true,
-    "updatedAt": "2026-12-20T09:13:42.522Z"
+    "updatedAt": "2026-12-20T09:13:42.522Z",
+    "downloadCount": 24101
   },
   {
     "id": "E54qlj9nPpj0gQB5XSCQ",
@@ -343,7 +382,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 4037
+    "downloadCount": 4333
   },
   {
     "id": "hZYrC0hPPgQn37v8aFof",
@@ -382,7 +421,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 440
+    "downloadCount": 466
   },
   {
     "id": "aegis-3d",
@@ -414,7 +453,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-19T07:17:52.764Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 21572
+    "downloadCount": 21580
   },
   {
     "id": "summit-rumble-3d",
@@ -546,7 +585,7 @@
     "webPlayUrlAlternate": "",
     "openInNewTab": true,
     "updatedAt": "2026-12-18T17:16:42.367Z",
-    "downloadCount": 4435
+    "downloadCount": 4530
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -585,7 +624,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 1502
+    "downloadCount": 1560
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -623,7 +662,7 @@
     "createdAt": "2026-12-17T07:44:26.515Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 184
+    "downloadCount": 191
   },
   {
     "id": "UOMftvLObo1GuTDiMfHo",
@@ -663,7 +702,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-17T15:36:02.635Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 1878
+    "downloadCount": 1902
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -701,7 +740,7 @@
     "rating": 4.5,
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 6280
+    "downloadCount": 6340
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -740,7 +779,7 @@
     "developer": "EarthToJake (Swingverse)",
     "title": "Swingverse (2.5D City Swing)",
     "updatedAt": "2026-12-17T04:43:24.002Z",
-    "downloadCount": 1567
+    "downloadCount": 1593
   },
   {
     "id": "browser-gp-3d",
@@ -772,7 +811,7 @@
     "rating": 4.900719424460432,
     "ratingCount": 139,
     "mobileOrientation": "landscape",
-    "downloadCount": 32146
+    "downloadCount": 32155
   },
   {
     "id": "venge-io",
@@ -804,7 +843,7 @@
     "rating": 4.900473933649289,
     "ratingCount": 211,
     "mobileOrientation": "landscape",
-    "downloadCount": 26463
+    "downloadCount": 26464
   },
   {
     "id": "metro-city-crime-3d",
@@ -904,7 +943,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "portrait",
-    "downloadCount": 1329
+    "downloadCount": 1348
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -1093,7 +1132,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 95476
+    "downloadCount": 95477
   },
   {
     "id": "shopify-skate-3d",
@@ -1157,7 +1196,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 54267
+    "downloadCount": 54270
   },
   {
     "id": "outpost-horizon-3d",
@@ -1189,7 +1228,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 44182
+    "downloadCount": 44184
   },
   {
     "id": "grandprem-io",
@@ -1221,7 +1260,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 68445
+    "downloadCount": 68447
   },
   {
     "id": "dirtbound-3d",
@@ -1322,7 +1361,7 @@
     "rating": 4,
     "ratingCount": 1,
     "mobileOrientation": "portrait",
-    "downloadCount": 1421
+    "downloadCount": 1434
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -1362,7 +1401,7 @@
     "rating": 3,
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 4204
+    "downloadCount": 4241
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1400,7 +1439,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 1483
+    "downloadCount": 1490
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -1438,7 +1477,7 @@
     "rating": 0,
     "ratingCount": 0,
     "mobileOrientation": "landscape",
-    "downloadCount": 1663
+    "downloadCount": 1683
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1509,7 +1548,7 @@
     "updatedAt": "2026-12-01T02:26:30.693Z",
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 589
+    "downloadCount": 594
   },
   {
     "id": "urban-syndicate-3d",
@@ -1580,7 +1619,7 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 1068
+    "downloadCount": 1090
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -1619,7 +1658,7 @@
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "updatedAt": "2026-11-30T07:49:25.354Z",
     "mobileOrientation": "portrait",
-    "downloadCount": 36179
+    "downloadCount": 36343
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1651,7 +1690,7 @@
     "hiddenFromHome": true,
     "updatedAt": "2026-11-27T17:35:00.319Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 827
+    "downloadCount": 828
   },
   {
     "id": "CyMWSp2jGoOqqDiCTXL6",
@@ -1689,7 +1728,7 @@
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
     "mobileOrientation": "landscape",
-    "downloadCount": 2140
+    "downloadCount": 2152
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1728,7 +1767,7 @@
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
     "mobileOrientation": "portrait",
-    "downloadCount": 324
+    "downloadCount": 329
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -1767,7 +1806,7 @@
     "coverImage": "/media/zlftgemokcxpceoe5zhp.webp",
     "icon": "/media/gjus6oicy42zmz0yrslh.webp",
     "mobileOrientation": "portrait",
-    "downloadCount": 130
+    "downloadCount": 132
   },
   {
     "id": "1uNUytvSOSHekmB88aGp",
@@ -1809,7 +1848,7 @@
       "/media/zzc2zdyiq28ryqocr9yl.webp",
       "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
-    "downloadCount": 1811
+    "downloadCount": 1813
   },
   {
     "id": "BjFDTUCHIOppFD87xcqb",
@@ -1894,7 +1933,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 7421
+    "downloadCount": 7470
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -2085,7 +2124,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11826
+    "downloadCount": 11829
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -2231,7 +2270,7 @@
     "cardImage": "/media/grpisduxymc8uh6v0du3.webp",
     "coverImage": "/media/ykwg236spu42u5dwcyyk.webp",
     "icon": "/media/ni6lexka3ne0mdma0fv4.webp",
-    "downloadCount": 964
+    "downloadCount": 965
   },
   {
     "id": "v0iLnYnxGTNhALMb1kvY",
@@ -2304,7 +2343,7 @@
       "/media/wvxjwtncdiywc1fxtje0.webp",
       "/media/g4guywww2nqcamq9pvcx.webp"
     ],
-    "downloadCount": 1154
+    "downloadCount": 1155
   },
   {
     "id": "YPa6yiIhGAFoT73KzVKF",
@@ -2419,7 +2458,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 18968
+    "downloadCount": 18976
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
