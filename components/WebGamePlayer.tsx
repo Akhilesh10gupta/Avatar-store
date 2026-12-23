@@ -449,19 +449,6 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
                             </div>
                         )}
 
-                        {isFullscreen && (
-                            <button
-                                type="button"
-                                onClick={toggleFullscreen}
-                                aria-label="Exit Fullscreen"
-                                title="Exit Fullscreen"
-                                className="absolute top-3 right-3 z-20 inline-flex items-center gap-1 rounded-full bg-black/70 hover:bg-black/90 text-white/90 border border-white/20 px-3 py-1.5 text-xs font-semibold backdrop-blur-sm cursor-pointer"
-                            >
-                                <Minimize className="w-3.5 h-3.5" />
-                                <span>Exit</span>
-                            </button>
-                        )}
-
                         <iframe
                             key={`${selectedSource}-${reloadKey}`}
                             src={activeUrl}
