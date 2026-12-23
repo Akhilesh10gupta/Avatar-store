@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, CheckCircle2, Flame, Globe, Rocket, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Flame, Globe, Rocket, ShieldCheck, XCircle } from 'lucide-react';
 import SubmitGameForm from '@/components/SubmitGameForm';
 
 export const metadata: Metadata = {
@@ -72,6 +72,36 @@ export default function SubmitGamePage() {
           </div>
         </div>
 
+        {/* Clear Listing Rules so devs/agents only submit right-fit games */}
+        <div className="grid md:grid-cols-2 gap-4">
+          <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4 space-y-2.5">
+            <h2 className="text-sm font-bold text-emerald-300 flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              What We Accept (High Approval Rate)
+            </h2>
+            <ul className="space-y-1.5 text-xs text-slate-300 list-disc pl-4">
+              <li><strong className="text-white">Best Genres:</strong> 3D WebGL Action, Car/Bike Racing &amp; Drift, Indian Viral / Desi Indie, Fast Arcade, Horror &amp; Survival.</li>
+              <li><strong className="text-white">Iframe Embed Ready:</strong> Allows embedding on <code className="text-cyan-300">https://avatarplay.in</code> (no <code className="text-slate-200">X-Frame-Options</code> / <code className="text-slate-200">frame-ancestors &apos;none&apos;</code>).</li>
+              <li><strong className="text-white">Mobile + Desktop:</strong> Lightweight, instant load with smooth touch controls (English or Hindi UI).</li>
+              <li><strong className="text-white">100% Free Full Play:</strong> No forced login walls, paywalls, or app-store download redirects.</li>
+            </ul>
+          </div>
+
+          <div className="rounded-xl border border-red-500/25 bg-red-500/5 p-4 space-y-2.5">
+            <h2 className="text-sm font-bold text-red-300 flex items-center gap-2">
+              <XCircle className="w-4 h-4 shrink-0" />
+              What We Do Not List (Please Skip)
+            </h2>
+            <ul className="space-y-1.5 text-xs text-slate-300 list-disc pl-4">
+              <li>App Store / Play Store promo teasers or 1-level download-gated demos.</li>
+              <li>Heavy (&gt;50 MB) desktop-only builds with no mobile touch support.</li>
+              <li>Slow text/logic puzzles, turn-based strategy games, or non-English/Hindi UIs.</li>
+              <li>Strict New-Tab-only games that block embedding (accepted only for rare viral hits).</li>
+              <li>Copyrighted third-party IP clones or pages with aggressive pop-up ads.</li>
+            </ul>
+          </div>
+        </div>
+
         <SubmitGameForm />
 
         <div className="rounded-xl border border-white/10 bg-slate-900/40 p-4 flex items-start gap-3 text-xs text-slate-400">
@@ -79,12 +109,15 @@ export default function SubmitGamePage() {
           <div className="space-y-1">
             <div className="font-semibold text-slate-200 flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-              Submission Guidelines
+              Submission &amp; Embed Guidelines
             </div>
             <p>
               Please only submit original or properly licensed games without copyrighted third-party
-              brand/character assets. If your site blocks iframe embeds (`X-Frame-Options` / CSP),
-              we can still feature it cleanly via New Tab launch mode!
+              brand/character assets. We strongly prioritize games that allow iframe embedding on{' '}
+              <code className="text-cyan-300">https://avatarplay.in</code> (via CSP{' '}
+              <code className="text-slate-200">frame-ancestors</code> or open framing) so players can
+              launch directly inside our site — New Tab listings are accepted selectively only for
+              standout titles.
             </p>
           </div>
         </div>

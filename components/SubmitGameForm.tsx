@@ -12,6 +12,7 @@ export default function SubmitGameForm() {
   const [coverUrl, setCoverUrl] = useState('');
   const [category, setCategory] = useState('3D WebGL / Action');
   const [mobileReady, setMobileReady] = useState('Both Desktop & Mobile');
+  const [embedSupport, setEmbedSupport] = useState('Iframe Embed Supported (Recommended)');
   const [creatorName, setCreatorName] = useState('');
   const [contactHandle, setContactHandle] = useState('');
   const [notes, setNotes] = useState('');
@@ -31,6 +32,7 @@ export default function SubmitGameForm() {
         coverUrl,
         category,
         mobileReady,
+        embedSupport,
         creatorName,
         contactHandle,
         notes,
@@ -154,7 +156,7 @@ export default function SubmitGameForm() {
         />
       </div>
 
-      <div className="grid sm:grid-cols-3 gap-4">
+      <div className="grid sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
           <label className="text-xs font-semibold text-slate-200">Device Support</label>
           <select
@@ -162,12 +164,27 @@ export default function SubmitGameForm() {
             onChange={(e) => setMobileReady(e.target.value)}
             className="flex h-10 w-full rounded-md border border-white/10 bg-slate-950/70 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50"
           >
-            <option value="Both Desktop & Mobile">Both Desktop & Mobile</option>
+            <option value="Both Desktop & Mobile">Both Desktop &amp; Mobile</option>
             <option value="Desktop Keyboard / Mouse">Desktop (Keyboard/Mouse)</option>
             <option value="Mobile Touch Priority">Mobile Touch Priority</option>
           </select>
         </div>
 
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold text-slate-200">Iframe Embed Status *</label>
+          <select
+            value={embedSupport}
+            onChange={(e) => setEmbedSupport(e.target.value)}
+            className="flex h-10 w-full rounded-md border border-white/10 bg-slate-950/70 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50"
+          >
+            <option value="Iframe Embed Supported (Recommended)">Iframe Embed Supported (Recommended)</option>
+            <option value="Can Whitelist avatarplay.in">Can Whitelist https://avatarplay.in</option>
+            <option value="New Tab Only (Selectively Reviewed)">New Tab Only (Selectively Reviewed)</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="grid sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
           <label className="text-xs font-semibold text-slate-200">Your Name / Studio *</label>
           <Input
@@ -199,7 +216,7 @@ export default function SubmitGameForm() {
           rows={3}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          placeholder="Tell players how to play, key features, and your social link for full developer credit..."
+          placeholder="Tell players how to play, key features, confirm iframe embedding on https://avatarplay.in, and share your social link for credit..."
           className="flex w-full rounded-md border border-white/10 bg-slate-950/70 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50"
         />
       </div>

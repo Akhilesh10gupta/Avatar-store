@@ -9,6 +9,7 @@ export interface GameSubmissionInput {
   coverUrl?: string;
   category: string;
   mobileReady: string;
+  embedSupport?: string;
   creatorName: string;
   contactHandle: string;
   notes?: string;
@@ -51,6 +52,7 @@ export async function submitIndieGameAction(
   const contactHandle = (input.contactHandle || '').trim();
   const category = (input.category || 'Other').trim();
   const mobileReady = (input.mobileReady || 'Desktop & Mobile').trim();
+  const embedSupport = (input.embedSupport || '').trim();
   const notes = (input.notes || '').trim();
 
   if (!title || title.length < 2 || title.length > 100) {
@@ -68,7 +70,7 @@ export async function submitIndieGameAction(
 
   const inboxSummary = [
     `Play URL: ${gameUrl}`,
-    `Category: ${category} | Support: ${mobileReady}`,
+    `Category: ${category} | Support: ${mobileReady}${embedSupport ? ` | Embed: ${embedSupport}` : ''}`,
     coverUrl ? `Cover URL: ${coverUrl}` : 'Cover URL: Not provided',
     notes ? `Notes: ${notes}` : null,
   ]
@@ -116,6 +118,7 @@ export async function submitIndieGameAction(
             <tr><td style="padding: 8px 0; font-weight: bold;">Play URL:</td><td><a href="${escapeHtml(gameUrl)}">${escapeHtml(gameUrl)}</a></td></tr>
             <tr><td style="padding: 8px 0; font-weight: bold;">Category:</td><td>${escapeHtml(category)}</td></tr>
             <tr><td style="padding: 8px 0; font-weight: bold;">Mobile Support:</td><td>${escapeHtml(mobileReady)}</td></tr>
+            ${embedSupport ? `<tr><td style="padding: 8px 0; font-weight: bold;">Iframe Embed:</td><td>${escapeHtml(embedSupport)}</td></tr>` : ''}
             <tr><td style="padding: 8px 0; font-weight: bold;">Cover Image Link:</td><td>${coverUrl ? `<a href="${escapeHtml(coverUrl)}">${escapeHtml(coverUrl)}</a>` : 'Not provided (can ask on reply)'}</td></tr>
             <tr><td style="padding: 8px 0; font-weight: bold;">Creator / Studio:</td><td>${escapeHtml(creatorName)}</td></tr>
             <tr><td style="padding: 8px 0; font-weight: bold;">Contact / IG:</td><td>${escapeHtml(contactHandle)}</td></tr>
