@@ -6,7 +6,7 @@ import { Play, ExternalLink } from "lucide-react";
 import { incrementDownloadAction } from "@/app/actions/gameActions";
 import { useAuth } from "@/components/AuthProvider";
 import { incrementUserDownloadAction, addUserXPAction } from "@/app/actions/userActions";
-import { claimActionCooldown } from "@/lib/play-cooldown";
+import { claimActionCooldown, PLAY_COUNT_COOLDOWN_MS } from "@/lib/play-cooldown";
 import { recordRecentGame } from "@/lib/recent-games";
 
 interface PlayOnlineButtonProps {
@@ -44,7 +44,7 @@ export default function PlayOnlineButton({
         }
         if (!gameId || counted) return;
         setCounted(true);
-        if (!claimActionCooldown(`play_${gameId}`, 60 * 60 * 1000)) return;
+        if (!claimActionCooldown(`play_${gameId}`, PLAY_COUNT_COOLDOWN_MS)) return;
         await incrementDownloadAction(gameId);
 
         if (user && claimActionCooldown(`xp_play_${gameId}`, 60 * 60 * 1000)) {

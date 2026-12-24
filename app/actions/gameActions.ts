@@ -34,14 +34,20 @@ interface CachedReviews {
 const reviewsCache = new Map<string, CachedReviews>();
 const REVIEWS_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
+const PLAY_SAMPLE_RATE = 0.2; // Persist 1 in 5 plays to save ~80% of Firestore write quota
+const PLAY_SAMPLE_WEIGHT = 5;
+
 export async function incrementDownloadAction(gameId: string) {
     if (!gameId) return;
     try {
         updateCachedGameDownload(gameId);
+        // Statistical sampling keeps aggregate play counts accurate while cutting Firestore writes by ~80%
+        if (Math.random() >= PLAY_SAMPLE_RATE) return;
+
         const { adminDb } = await import('@/lib/firebase-admin');
         const { FieldValue } = await import('firebase-admin/firestore');
         await adminDb.collection('games').doc(gameId).update({
-            downloadCount: FieldValue.increment(1)
+            downloadCount: FieldValue.increment(PLAY_SAMPLE_WEIGHT)
         });
     } catch (error) {
         console.error("Error incrementing download:", error);

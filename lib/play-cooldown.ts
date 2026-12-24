@@ -1,3 +1,5 @@
+export const PLAY_COUNT_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+
 /**
  * Client-side per-browser cooldown helper to prevent duplicate Firestore writes
  * (e.g. repeated Play/Download clicks, tab reloads, or redundant auth sync reads).

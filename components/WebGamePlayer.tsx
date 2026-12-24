@@ -24,7 +24,7 @@ import {
 import { useAuth } from '@/components/AuthProvider';
 import { addUserXPAction, incrementUserDownloadAction } from '@/app/actions/userActions';
 import { incrementDownloadAction } from '@/app/actions/gameActions';
-import { claimActionCooldown } from '@/lib/play-cooldown';
+import { claimActionCooldown, PLAY_COUNT_COOLDOWN_MS } from '@/lib/play-cooldown';
 import { recordRecentGame } from '@/lib/recent-games';
 
 interface WebGamePlayerProps {
@@ -105,7 +105,7 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
         saveToRecent();
         if (game.id && !countIncremented) {
             setCountIncremented(true);
-            if (claimActionCooldown(`play_${game.id}`, 60 * 60 * 1000)) {
+            if (claimActionCooldown(`play_${game.id}`, PLAY_COUNT_COOLDOWN_MS)) {
                 incrementDownloadAction(game.id);
                 if (user) {
                     incrementUserDownloadAction(user.uid);

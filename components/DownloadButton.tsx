@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { incrementDownloadAction } from "@/app/actions/gameActions";
 import { addUserXPAction, incrementUserDownloadAction } from "@/app/actions/userActions";
-import { claimActionCooldown } from "@/lib/play-cooldown";
+import { claimActionCooldown, PLAY_COUNT_COOLDOWN_MS } from "@/lib/play-cooldown";
 import { recordRecentGame } from "@/lib/recent-games";
 import { Monitor, Smartphone, X, Download } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
@@ -40,7 +40,7 @@ export default function DownloadButton({ gameId, href, platform, title, image, g
                 is3D: /3d|webgl/i.test(`${genre || ''} ${title}`),
             });
         }
-        if (claimActionCooldown(`play_${gameId}`, 60 * 60 * 1000)) {
+        if (claimActionCooldown(`play_${gameId}`, PLAY_COUNT_COOLDOWN_MS)) {
             await incrementDownloadAction(gameId);
 
             if (user && claimActionCooldown(`xp_play_${gameId}`, 60 * 60 * 1000)) {
