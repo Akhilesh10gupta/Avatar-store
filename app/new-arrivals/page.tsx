@@ -1,18 +1,22 @@
-import { getGamesAdmin, toCatalogCardGames } from "@/lib/firestore-admin";
+import { getGamesAdmin, stripCatalogCardGame } from "@/lib/firestore-admin";
 import NewArrivalsClient from "@/components/NewArrivalsClient";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: 'New Arrivals',
-    description: 'Discover the newest games recently published on Avatar Play.',
+    title: 'New Free Online Browser & 3D Games (Latest Drops 2026) | AvatarPlay',
+    description:
+        'Play the newest 20 free browser games, 3D racing drops, and viral Indian indie hits added on AvatarPlay — instant WebGL play with zero downloads.',
+    alternates: {
+        canonical: 'https://avatarplay.in/new-arrivals',
+    },
 };
 
-// ISR Cache: Cache new arrivals page for 1 hour (3600s) to keep Vercel within free limits
+// ISR Cache: Cache new arrivals page for 8 hours (28800s; auto-revalidated on game edits)
 export const revalidate = 28800;
 
 export default async function NewArrivalsPage() {
     const games = await getGamesAdmin();
-    // Exclude standalone 3D action games (accessible via /3d-action) and strip heavy detail fields
-    const catalogGames = toCatalogCardGames(games);
-    return <NewArrivalsClient initialGames={catalogGames} />;
+    // Show the 20 newest releases across ALL games (Homepage + 3D Action) so New Arrivals stays distinct from /browse
+    const latestDrops = games.slice(0, 20).map(stripCatalogCardGame);
+    return <NewArrivalsClient initialGames={latestDrops} />;
 }

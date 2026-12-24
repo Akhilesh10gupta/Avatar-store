@@ -3,8 +3,12 @@ import TopRatedClient from "@/components/TopRatedClient";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: 'Top Rated Games',
-    description: 'Check out the highest-rated games as voted by the Avatar Play community.',
+    title: 'Top Rated Free Browser & Indian Meme Games | AvatarPlay',
+    description:
+        'Explore the most-played and highest-rated free online browser games, 3D racers, and viral Indian meme hits on AvatarPlay.',
+    alternates: {
+        canonical: 'https://avatarplay.in/top-rated',
+    },
 };
 
 // ISR Cache: Cache top-rated page for 1 hour (3600s) to keep Vercel within free limits
