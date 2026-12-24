@@ -34,14 +34,14 @@ interface CachedReviews {
 const reviewsCache = new Map<string, CachedReviews>();
 const REVIEWS_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
-const PLAY_SAMPLE_RATE = 0.2; // Persist 1 in 5 plays to save ~80% of Firestore write quota
-const PLAY_SAMPLE_WEIGHT = 5;
+const PLAY_SAMPLE_RATE = 0.1; // Persist 1 in 10 plays to save ~90% of Firestore write quota
+const PLAY_SAMPLE_WEIGHT = 10;
 
 export async function incrementDownloadAction(gameId: string) {
     if (!gameId) return;
     try {
         updateCachedGameDownload(gameId);
-        // Statistical sampling keeps aggregate play counts accurate while cutting Firestore writes by ~80%
+        // Statistical sampling keeps aggregate play counts accurate while cutting Firestore writes by ~90%
         if (Math.random() >= PLAY_SAMPLE_RATE) return;
 
         const { adminDb } = await import('@/lib/firebase-admin');
