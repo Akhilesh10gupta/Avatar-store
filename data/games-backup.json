@@ -96,6 +96,42 @@
     "updatedAt": "2026-12-20T09:24:41.255Z"
   },
   {
+    "id": "stick-skate-riot-3d",
+    "cardImage": "https://stick-skate-riot-arcade.scholarlylark5.chatgpt.site/promo/Gameplay-bus.jpg",
+    "submittedByEmail": "kuggsgame@gmail.com",
+    "webPlayUrl": "https://stick-skate-riot-arcade.scholarlylark5.chatgpt.site/",
+    "icon": "https://stick-skate-riot-arcade.scholarlylark5.chatgpt.site/promo/Gameplay-bus.jpg",
+    "rating": 4.9,
+    "description": "# Stick Skate Riot: Ink Streets – Free Open-World 3D Skateboarding Game\n\nDrop into a hand-drawn 3D city in **Stick Skate Riot: Ink Streets**! Grind across moving city buses, overhead power lines, rooftops, and trains while chaining flips, darkslides, and massive street combos right in your browser with zero downloads, accounts, or ads.\n\n## Key Features\n- **Open-World Ink City:** Skate freely through streets, rooftops, power lines, moving buses, and elevated train tracks.\n- **Technical Trick & Combo System:** Chain kickflips, darkslides, manuals, and long rail grinds for huge combo multipliers.\n- **Instant Desktop & Mobile Play:** Click **DROP IN** and play using PC keyboard/mouse or responsive mobile touch controls.\n- **No Download or Account Needed:** Embedded arcade build runs directly in WebGL across modern desktop and mobile browsers.\n\n**Creator Credit & Official Release:** Created by **Forrest Powell / DeathWish Games** — official release on [deathwish-games.itch.io/stick-skate-riot-ink-streets](https://deathwish-games.itch.io/stick-skate-riot-ink-streets). Embedded via credited, nonexclusive arcade permission; DeathWish Games retains all rights.",
+    "moderationStatus": "approved",
+    "mobileOrientation": "auto",
+    "title": "Stick Skate Riot: Ink Streets – Play Free 3D Skateboarding Online",
+    "platform": "Web",
+    "screenshots": [
+      "https://stick-skate-riot-arcade.scholarlylark5.chatgpt.site/promo/Gameplay-bus.jpg"
+    ],
+    "createdAt": "2026-12-25T17:48:25.320Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Windows / macOS / Android / iOS Browser",
+      "graphics": "WebGL 2.0",
+      "storage": "0 MB (No Download)",
+      "processor": "Any modern CPU"
+    },
+    "price": "Free",
+    "coverImage": "https://stick-skate-riot-arcade.scholarlylark5.chatgpt.site/promo/Gameplay-bus.jpg",
+    "genre": "3D Open-World Skateboarding & Action",
+    "updatedAt": "2026-12-25T17:48:25.320Z",
+    "releaseDate": "2026-12-25",
+    "hiddenFromHome": true,
+    "ratingCount": 1,
+    "fileSize": "Instant Browser Play",
+    "developer": "DeathWish Games (Forrest Powell)",
+    "moderatedAt": "2026-12-25T17:48:25.320Z",
+    "downloadCount": 0,
+    "openInNewTab": false
+  },
+  {
     "id": "karachi-rush-3d",
     "cardImage": "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@main/cards/1798198990755_b224b5b290.webp",
     "submittedByEmail": "muhammadyousuf7465@gmail.com",
@@ -128,8 +164,8 @@
     "fileSize": "Instant Browser Play",
     "developer": "Muhammad Yousuf (karachirush.netlify.app)",
     "moderatedAt": "2026-12-25T17:20:03.170Z",
-    "downloadCount": 0,
-    "openInNewTab": false
+    "openInNewTab": false,
+    "downloadCount": 10
   },
   {
     "id": "fuji-drift-3d",
@@ -156,13 +192,13 @@
     "coverImage": "/games/fuji-drift-cover.webp",
     "genre": "3D Mountain Drift Racing",
     "developer": "Diffusion Studio (github.com/diffusionstudio/fuji-drift)",
-    "downloadCount": 0,
     "openInNewTab": false,
     "createdAt": "2026-12-25T11:19:19.059Z",
     "platform": "Web",
     "updatedAt": "2026-12-25T11:19:19.059Z",
     "rating": 4.9,
-    "ratingCount": 2
+    "ratingCount": 2,
+    "downloadCount": 10
   },
   {
     "id": "fall-line-3d",
@@ -235,7 +271,7 @@
     "cardImage": "/media/cards/UN2VHBBnuBwJuYMvryqQ.webp",
     "coverImage": "/media/covers/UN2VHBBnuBwJuYMvryqQ.webp",
     "updatedAt": "2026-12-24T11:33:09.084Z",
-    "downloadCount": 17334
+    "downloadCount": 17384
   },
   {
     "id": "hanakakusen-3d",
@@ -675,7 +711,7 @@
     "cardImage": "/media/cards/E54qlj9nPpj0gQB5XSCQ.webp",
     "coverImage": "/media/covers/E54qlj9nPpj0gQB5XSCQ.webp",
     "updatedAt": "2026-12-24T11:33:14.763Z",
-    "downloadCount": 5929
+    "downloadCount": 5949
   },
   {
     "id": "hZYrC0hPPgQn37v8aFof",
@@ -715,7 +751,7 @@
     "cardImage": "/media/cards/hZYrC0hPPgQn37v8aFof.webp",
     "coverImage": "/media/covers/hZYrC0hPPgQn37v8aFof.webp",
     "updatedAt": "2026-12-24T11:33:16.181Z",
-    "downloadCount": 713
+    "downloadCount": 723
   },
   {
     "id": "aegis-3d",
@@ -879,7 +915,7 @@
     "cardImage": "/media/cards/fmuNyDOxgIIuRUxwnu2g.webp",
     "coverImage": "/media/covers/fmuNyDOxgIIuRUxwnu2g.webp",
     "updatedAt": "2026-12-24T11:33:17.593Z",
-    "downloadCount": 6107
+    "downloadCount": 6127
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -1037,7 +1073,7 @@
     "cardImage": "/media/cards/EvHSENESyfYIWjlPY08v.webp",
     "coverImage": "/media/covers/EvHSENESyfYIWjlPY08v.webp",
     "updatedAt": "2026-12-24T11:33:24.082Z",
-    "downloadCount": 7185
+    "downloadCount": 7205
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -1779,7 +1815,7 @@
     "cardImage": "/media/cards/x6U2Q0XgzU7yNIX5CeHS.webp",
     "coverImage": "/media/covers/x6U2Q0XgzU7yNIX5CeHS.webp",
     "updatedAt": "2026-12-24T11:33:29.792Z",
-    "downloadCount": 2075
+    "downloadCount": 2085
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1960,7 +1996,7 @@
     "cardImage": "/media/cards/kVOpCNPq4GZGR2Ge59bI.webp",
     "coverImage": "/media/covers/kVOpCNPq4GZGR2Ge59bI.webp",
     "updatedAt": "2026-12-24T11:33:33.358Z",
-    "downloadCount": 39011
+    "downloadCount": 39031
   },
   {
     "id": "crt-city-80s-open-world",
@@ -2760,7 +2796,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 19212
+    "downloadCount": 19222
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",

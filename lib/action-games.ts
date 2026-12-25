@@ -542,7 +542,6 @@ export const ACTION_GAMES: ActionGameCard[] = [
       'Pick a client, warm up with a steam towel, and extract 3D pores using 7 interactive tools with realistic Three.js skin physics on desktop and mobile.',
     features: ['3D ASMR Sim', '7 Tools', 'Desktop & Mobile'],
     externalPlayUrl: 'https://oichikonnyaku.com/hanakakusen/',
-    isNew: true,
   },
   {
     id: 'fall-line-3d',
@@ -590,6 +589,22 @@ export const ACTION_GAMES: ActionGameCard[] = [
     description:
       'Weave through bustling Karachi traffic from Saddar to Sea View on a scooter! Trigger turbo boosts, dodge buses and auto-rickshaws, throw chappals, and play Delivery Race or Street Brawl on desktop and mobile.',
     features: ['Saddar to Sea View', 'Boost & Chappal', 'Desktop & Mobile'],
+    isNew: true,
+  },
+  {
+    id: 'stick-skate-riot-3d',
+    title: 'Stick Skate Riot: Ink Streets',
+    tagline: 'Free open-world 3D city skating — grind buses, power lines, rooftops & trains',
+    genre: '3D Open-World Skateboarding',
+    category: 'Action & Sports',
+    rating: 4.9,
+    plays: '1K',
+    badge: 'SKATE 3D',
+    badgeColor: 'bg-orange-600',
+    cardImage: 'https://stick-skate-riot-arcade.scholarlylark5.chatgpt.site/promo/Gameplay-bus.jpg',
+    description:
+      'Skate a hand-drawn 3D city in Stick Skate Riot: Ink Streets by DeathWish Games! Pull flips, darkslides, and massive combos across moving buses, power lines, rooftops, and trains on desktop and mobile.',
+    features: ['Bus & Rail Grinds', 'Flips & Combos', 'Desktop & Mobile'],
     isNew: true,
   },
 ];

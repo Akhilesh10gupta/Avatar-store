@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     'Fall Line 3D ski snowboard game',
     'Fuji Drift browser game',
     'Karachi Rush 3D scooter game',
+    'Stick Skate Riot Ink Streets 3D',
     'free online games India',
     'AvatarPlay',
   ],
