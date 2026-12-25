@@ -62,10 +62,18 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
     const [countIncremented, setCountIncremented] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 
+    // Normalize external play URLs so missing https:// never turns into a relative 404 path
+    const normalizeExternalUrl = (url?: string) => {
+        const trimmed = (url || '').trim();
+        if (!trimmed) return '';
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return `https://${trimmed.replace(/^\/+/, '')}`;
+    };
+
     // Active URL based on selected source (Primary vs Alternate Link)
-    const activeUrl = (selectedSource === 'alternate' && game.webPlayUrlAlternate) 
-        ? game.webPlayUrlAlternate 
-        : (game.webPlayUrl || '');
+    const activeUrl = (selectedSource === 'alternate' && game.webPlayUrlAlternate)
+        ? normalizeExternalUrl(game.webPlayUrlAlternate)
+        : normalizeExternalUrl(game.webPlayUrl);
 
     // Extract domains for attribution
     const getDomain = (url?: string) => {

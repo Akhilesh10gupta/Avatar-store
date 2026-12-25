@@ -169,7 +169,7 @@ export async function submitRatingAction(gameId: string, userId: string, rating:
 
 const MAX_PENDING_GAMES_PER_CREATOR = 3;
 
-function stripProtectedGameFields(gameData: any) {
+function stripProtectedGameFields(gameData: any, isAdmin: boolean) {
     const {
         userId: _userId,
         moderationStatus: _moderationStatus,
@@ -181,8 +181,24 @@ function stripProtectedGameFields(gameData: any) {
         rating: _rating,
         ratingCount: _ratingCount,
         downloadCount: _downloadCount,
+        hiddenFromHome: rawHiddenFromHome,
+        showIn3dAction: rawShowIn3dAction,
+        markAsNew3d: rawMarkAsNew3d,
+        actionCategory: rawActionCategory,
         ...safeData
     } = gameData || {};
+
+    // Placement toggles (Home vs /3d-action) are strictly restricted to Super Admin
+    if (isAdmin) {
+        return {
+            ...safeData,
+            ...(rawHiddenFromHome !== undefined ? { hiddenFromHome: Boolean(rawHiddenFromHome) } : {}),
+            ...(rawShowIn3dAction !== undefined ? { showIn3dAction: Boolean(rawShowIn3dAction) } : {}),
+            ...(rawMarkAsNew3d !== undefined ? { markAsNew3d: Boolean(rawMarkAsNew3d) } : {}),
+            ...(rawActionCategory !== undefined ? { actionCategory: rawActionCategory } : {}),
+        };
+    }
+
     return safeData;
 }
 
@@ -208,7 +224,7 @@ export async function addGameAction(gameData: any, idToken: string) {
             }
         }
 
-        const safeGameData = stripProtectedGameFields(gameData);
+        const safeGameData = stripProtectedGameFields(gameData, isAdmin);
         const moderationStatus: 'approved' | 'pending' = isAdmin ? 'approved' : 'pending';
         const now = new Date();
 
@@ -259,7 +275,7 @@ export async function updateGameAction(gameId: string, gameData: any, idToken: s
 
         // Non-admin edits revert the game to pending so approved listings cannot be swapped post-review
         const nextStatus: 'approved' | 'pending' = isAdmin ? 'approved' : 'pending';
-        const safeGameData = stripProtectedGameFields(gameData);
+        const safeGameData = stripProtectedGameFields(gameData, isAdmin);
         const now = new Date();
 
         await gameRef.update({

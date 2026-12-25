@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { ArrowLeft, Flame, Gamepad2, Globe, ShieldCheck, Sparkles, Zap } from 'lucide-react';
 import AdsterraBanner from '@/components/AdsterraBanner';
 import ThreeDActionArcade from '@/components/ThreeDActionArcade';
-import { ACTION_GAMES } from '@/lib/action-games';
+import { ACTION_GAMES, mergeActionGamesWithCatalog } from '@/lib/action-games';
+import { getGamesAdmin } from '@/lib/firestore-admin';
 
 export const metadata: Metadata = {
   title: 'Free Online 3D Browser Games — Play Without Download | AvatarPlay',
@@ -65,8 +66,10 @@ const ARCADE_FAQS = [
 // Revalidate every 24h (auto-revalidated on game edits) & cache via Cloudflare CDN
 export const revalidate = 86400;
 
-export default function ThreeDActionPage() {
-  const totalInstant = ACTION_GAMES.filter((g) => !g.externalPlayUrl).length;
+export default async function ThreeDActionPage() {
+  const approvedCatalog = await getGamesAdmin().catch(() => []);
+  const arcadeGames = mergeActionGamesWithCatalog(ACTION_GAMES, approvedCatalog);
+  const totalInstant = arcadeGames.filter((g) => !g.externalPlayUrl).length;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -76,11 +79,11 @@ export default function ThreeDActionPage() {
         name: 'Free Online 3D Browser Games Arcade | AvatarPlay',
         url: 'https://avatarplay.in/3d-action',
         description:
-          `Curated collection of ${ACTION_GAMES.length} free online 3D racing, drift, mech action, flight, FPS, fighting, sports, and open-world browser games playable without downloads.`,
+          `Curated collection of ${arcadeGames.length} free online 3D racing, drift, mech action, flight, FPS, fighting, sports, and open-world browser games playable without downloads.`,
         mainEntity: {
           '@type': 'ItemList',
-          numberOfItems: ACTION_GAMES.length,
-          itemListElement: ACTION_GAMES.map((game, index) => ({
+          numberOfItems: arcadeGames.length,
+          itemListElement: arcadeGames.map((game, index) => ({
             '@type': 'ListItem',
             position: index + 1,
             name: game.title,
@@ -132,7 +135,7 @@ export default function ThreeDActionPage() {
                 3D Browser Games Arcade
               </h1>
               <p className="text-xs sm:text-sm text-slate-400 max-w-2xl">
-                {ACTION_GAMES.length} curated 3D racing, open-world, drift &amp; street classics —
+                {arcadeGames.length} curated 3D racing, open-world, drift &amp; street classics —
                 instant WebGL play with zero installs.
               </p>
             </div>
@@ -141,7 +144,7 @@ export default function ThreeDActionPage() {
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <div className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900/90 border border-white/10 px-3 py-1.5">
                 <Gamepad2 className="w-3.5 h-3.5 text-cyan-400" />
-                <span className="font-bold text-white">{ACTION_GAMES.length}</span>
+                <span className="font-bold text-white">{arcadeGames.length}</span>
                 <span className="text-slate-400">3D Games</span>
               </div>
               <div className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900/90 border border-white/10 px-3 py-1.5">
@@ -164,7 +167,7 @@ export default function ThreeDActionPage() {
         <AdsterraBanner className="mx-auto" />
 
         {/* Interactive Compact Arcade Grid */}
-        <ThreeDActionArcade games={ACTION_GAMES} />
+        <ThreeDActionArcade games={arcadeGames} />
 
         {/* Bottom Adsterra Placement */}
         <AdsterraBanner className="mx-auto pt-2" />

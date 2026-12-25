@@ -10,8 +10,10 @@ export default function SubmitGameForm() {
   const [title, setTitle] = useState('');
   const [gameUrl, setGameUrl] = useState('');
   const [coverUrl, setCoverUrl] = useState('');
+  const [cardUrl, setCardUrl] = useState('');
   const [category, setCategory] = useState('3D WebGL / Action');
   const [mobileReady, setMobileReady] = useState('Both Desktop & Mobile');
+  const [mobileOrientation, setMobileOrientation] = useState('auto');
   const [embedSupport, setEmbedSupport] = useState('Iframe Embed Supported (Recommended)');
   const [creatorName, setCreatorName] = useState('');
   const [contactHandle, setContactHandle] = useState('');
@@ -30,8 +32,10 @@ export default function SubmitGameForm() {
         title,
         gameUrl,
         coverUrl,
+        cardUrl,
         category,
         mobileReady,
+        mobileOrientation,
         embedSupport,
         creatorName,
         contactHandle,
@@ -44,6 +48,7 @@ export default function SubmitGameForm() {
         setTitle('');
         setGameUrl('');
         setCoverUrl('');
+        setCardUrl('');
         setNotes('');
       } else {
         setFeedback({ type: 'error', text: res.message });
@@ -143,20 +148,35 @@ export default function SubmitGameForm() {
         />
       </div>
 
-      <div className="space-y-1.5">
-        <label className="text-xs font-semibold text-slate-200">
-          Cover Image / Press Kit Link (Optional — URL only, e.g. Imgur / Drive / OG Image)
-        </label>
-        <Input
-          type="url"
-          value={coverUrl}
-          onChange={(e) => setCoverUrl(e.target.value)}
-          placeholder="https://... (16:9 cover or Drive folder link)"
-          className="bg-slate-950/70 border-white/10 text-white"
-        />
+      <div className="grid sm:grid-cols-2 gap-4">
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold text-slate-200">
+            Cover Image 16:9 URL (Optional — OG / Promo / Drive)
+          </label>
+          <Input
+            type="url"
+            value={coverUrl}
+            onChange={(e) => setCoverUrl(e.target.value)}
+            placeholder="https://... (16:9 wide banner)"
+            className="bg-slate-950/70 border-white/10 text-white"
+          />
+        </div>
+
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold text-slate-200">
+            Store Card 3:4 URL (Optional — Vertical Poster)
+          </label>
+          <Input
+            type="url"
+            value={cardUrl}
+            onChange={(e) => setCardUrl(e.target.value)}
+            placeholder="https://... (3:4 portrait card)"
+            className="bg-slate-950/70 border-white/10 text-white"
+          />
+        </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-4">
+      <div className="grid sm:grid-cols-3 gap-4">
         <div className="space-y-1.5">
           <label className="text-xs font-semibold text-slate-200">Device Support</label>
           <select
@@ -167,6 +187,19 @@ export default function SubmitGameForm() {
             <option value="Both Desktop & Mobile">Both Desktop &amp; Mobile</option>
             <option value="Desktop Keyboard / Mouse">Desktop (Keyboard/Mouse)</option>
             <option value="Mobile Touch Priority">Mobile Touch Priority</option>
+          </select>
+        </div>
+
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold text-slate-200">Mobile Screen Orientation</label>
+          <select
+            value={mobileOrientation}
+            onChange={(e) => setMobileOrientation(e.target.value)}
+            className="flex h-10 w-full rounded-md border border-white/10 bg-slate-950/70 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50"
+          >
+            <option value="auto">Auto / Responsive</option>
+            <option value="landscape">Landscape (Racing / 3D Action)</option>
+            <option value="portrait">Portrait (Vertical)</option>
           </select>
         </div>
 

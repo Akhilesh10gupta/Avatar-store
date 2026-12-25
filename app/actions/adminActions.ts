@@ -196,14 +196,19 @@ export async function moderateGameAction(
     idToken: string,
     gameId: string,
     status: 'approved' | 'rejected',
-    reason: string = ''
+    reason: string = '',
+    options?: {
+        placement?: 'home' | '3d-action' | 'both';
+        markAsNew3d?: boolean;
+        actionCategory?: 'Racing & Drift' | 'Open World' | 'Action & Sports';
+    }
 ) {
     try {
         await verifySuperAdminToken(idToken);
         const gameRef = adminDb.collection('games').doc(gameId);
         const snap = await gameRef.get();
         if (!snap.exists) {
-            return { success: false, error: 'Game not found' };
+            return { success: false as const, error: 'Game not found' };
         }
 
         const existingData = snap.data();
@@ -211,10 +216,36 @@ export async function moderateGameAction(
             existingData?.moderationStatus !== 'pending' &&
             existingData?.moderationStatus !== 'rejected';
 
+        const placementUpdates: {
+            hiddenFromHome?: boolean;
+            showIn3dAction?: boolean;
+            markAsNew3d?: boolean;
+            actionCategory?: 'Racing & Drift' | 'Open World' | 'Action & Sports';
+        } = {};
+        if (status === 'approved' && options?.placement) {
+            if (options.placement === 'home') {
+                placementUpdates.hiddenFromHome = false;
+                placementUpdates.showIn3dAction = false;
+                placementUpdates.markAsNew3d = false;
+            } else if (options.placement === '3d-action') {
+                placementUpdates.hiddenFromHome = true;
+                placementUpdates.showIn3dAction = true;
+                placementUpdates.markAsNew3d = options.markAsNew3d ?? true;
+            } else if (options.placement === 'both') {
+                placementUpdates.hiddenFromHome = false;
+                placementUpdates.showIn3dAction = true;
+                placementUpdates.markAsNew3d = options.markAsNew3d ?? true;
+            }
+            if (options.actionCategory) {
+                placementUpdates.actionCategory = options.actionCategory;
+            }
+        }
+
         await gameRef.update({
             moderationStatus: status,
             moderationReason: status === 'rejected' ? reason.trim() : '',
-            moderatedAt: new Date()
+            moderatedAt: new Date(),
+            ...placementUpdates,
         });
 
         // Refresh public catalog & backup when publishing an approved game or unpublishing a previously live one
@@ -225,9 +256,9 @@ export async function moderateGameAction(
             await afterGameCatalogChanged(gameId);
         }
 
-        return { success: true, moderationStatus: status };
+        return { success: true as const, moderationStatus: status, ...placementUpdates };
     } catch (error) {
         console.error(`Error moderating game ${gameId}:`, error);
-        return { success: false, error: String(error) };
+        return { success: false as const, error: String(error) };
     }
 }

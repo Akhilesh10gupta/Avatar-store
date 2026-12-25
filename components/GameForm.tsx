@@ -8,8 +8,9 @@ import { fetchItchGameMetadata } from '@/app/actions/importItchAction';
 import { uploadFile, uploadMultipleFiles } from '@/lib/storage';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { Loader2, Upload, X, Image as ImageIcon, Monitor, Smartphone, Layers, Sparkles, Globe, Play, ExternalLink } from 'lucide-react';
+import { Loader2, Upload, X, Image as ImageIcon, Monitor, Smartphone, Layers, Sparkles, Globe, Play, ExternalLink, ShieldAlert } from 'lucide-react';
 import Image from 'next/image';
+import { useAuth } from '@/components/AuthProvider';
 
 interface GameFormProps {
     initialData?: Game;
@@ -17,7 +18,10 @@ interface GameFormProps {
 
 export default function GameForm({ initialData }: GameFormProps) {
     const router = useRouter();
+    const { user: currentUser } = useAuth();
+    const isSuperAdmin = currentUser?.email === 'gakhilesh946@gmail.com';
     const [loading, setLoading] = useState(false);
+    const [prefilledFromInbox, setPrefilledFromInbox] = useState(false);
     const [formData, setFormData] = useState<Partial<Game>>({
         title: initialData?.title || '',
         description: initialData?.description || '',
@@ -31,6 +35,10 @@ export default function GameForm({ initialData }: GameFormProps) {
         webPlayUrlAlternate: initialData?.webPlayUrlAlternate || '',
         openInNewTab: Boolean(initialData?.openInNewTab),
         mobileOrientation: initialData?.mobileOrientation || 'auto',
+        hiddenFromHome: Boolean(initialData?.hiddenFromHome),
+        showIn3dAction: Boolean(initialData?.showIn3dAction),
+        markAsNew3d: Boolean(initialData?.markAsNew3d),
+        actionCategory: initialData?.actionCategory || 'Action & Sports',
         coverImage: initialData?.coverImage || '',
         cardImage: initialData?.cardImage || '',
         icon: initialData?.icon || '',
@@ -61,6 +69,24 @@ export default function GameForm({ initialData }: GameFormProps) {
     const [itchUrl, setItchUrl] = useState('');
     const [importingItch, setImportingItch] = useState(false);
     const [importStatus, setImportStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+
+    // Pre-fill when Super Admin clicks "Import to Game Form" from Inbox
+    useEffect(() => {
+        if (initialData?.id || typeof window === 'undefined') return;
+        const raw = window.sessionStorage.getItem('avatarplay_inbox_import');
+        if (!raw) return;
+        try {
+            const parsed = JSON.parse(raw);
+            setFormData(prev => ({
+                ...prev,
+                ...parsed,
+            }));
+            setPrefilledFromInbox(true);
+            window.sessionStorage.removeItem('avatarplay_inbox_import');
+        } catch {
+            // Ignore malformed draft payload
+        }
+    }, [initialData?.id]);
 
     const handleItchImport = async () => {
         if (!itchUrl.trim()) return;
@@ -205,6 +231,14 @@ export default function GameForm({ initialData }: GameFormProps) {
                 screenshots: screenshotUrls,
                 openInNewTab: Boolean(formData.openInNewTab),
                 mobileOrientation: formData.mobileOrientation || 'auto',
+                ...(isSuperAdmin
+                    ? {
+                          hiddenFromHome: Boolean(formData.hiddenFromHome),
+                          showIn3dAction: Boolean(formData.showIn3dAction),
+                          markAsNew3d: Boolean(formData.markAsNew3d),
+                          actionCategory: formData.actionCategory || 'Action & Sports',
+                      }
+                    : {}),
                 // Ensure legacy field is filled if needed, or rely on new fields
                 downloadLink: formData.downloadLinkPC || formData.downloadLinkAndroid || '',
                 userId: user.uid, // Save owner ID
@@ -232,6 +266,12 @@ export default function GameForm({ initialData }: GameFormProps) {
 
     return (
         <form onSubmit={handleSubmit} className="space-y-8 max-w-4xl mx-auto pb-20">
+            {prefilledFromInbox && (
+                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300 flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 shrink-0" />
+                    <span>Pre-filled from Super Admin Inbox submission! Review placement &amp; images below, then click Create Game.</span>
+                </div>
+            )}
             {/* Quick 1-Click Import from Itch.io */}
             <div className="rounded-2xl border border-red-500/30 bg-gradient-to-r from-red-500/10 via-secondary/40 to-cyan-500/10 p-5 space-y-3 shadow-lg">
                 <div className="flex items-center gap-3">
@@ -667,6 +707,82 @@ export default function GameForm({ initialData }: GameFormProps) {
                             <label className="text-sm font-medium">Storage Space</label>
                             <Input name="android_storage" value={formData.systemRequirementsAndroid?.storage || ''} onChange={handleChange} placeholder="4 GB available space" />
                         </div>
+                    </div>
+                </div>
+            )}
+
+            {isSuperAdmin && (
+                <div className="rounded-2xl border border-cyan-500/30 bg-cyan-500/5 p-5 space-y-4">
+                    <div className="flex items-center gap-2 text-cyan-300 font-bold text-sm">
+                        <ShieldAlert className="w-4 h-4" />
+                        <span>Super Admin Placement &amp; /3d-action Controls</span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                            <label className="text-sm font-medium">Where to Show This Game</label>
+                            <select
+                                value={
+                                    formData.showIn3dAction && formData.hiddenFromHome
+                                        ? '3d-action'
+                                        : formData.showIn3dAction
+                                        ? 'both'
+                                        : 'home'
+                                }
+                                onChange={(e) => {
+                                    const mode = e.target.value;
+                                    setFormData((prev) => ({
+                                        ...prev,
+                                        hiddenFromHome: mode === '3d-action',
+                                        showIn3dAction: mode === '3d-action' || mode === 'both',
+                                        markAsNew3d: mode === 'home' ? false : (prev.markAsNew3d ?? true),
+                                    }));
+                                }}
+                                className="flex h-10 w-full rounded-md border border-input bg-secondary/50 px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                            >
+                                <option value="home">Home Page + Store (Default)</option>
+                                <option value="3d-action">3D Action Page Only (Hidden from Home)</option>
+                                <option value="both">Both Home Page + 3D Action Page</option>
+                            </select>
+                            <p className="text-xs text-muted-foreground">
+                                Choose &ldquo;3D Action Page Only&rdquo; to keep the Home Page clean while featuring the game on /3d-action.
+                            </p>
+                        </div>
+
+                        {formData.showIn3dAction && (
+                            <div className="space-y-2">
+                                <label className="text-sm font-medium">3D Action Category</label>
+                                <select
+                                    value={formData.actionCategory || 'Action & Sports'}
+                                    onChange={(e) =>
+                                        setFormData((prev) => ({
+                                            ...prev,
+                                            actionCategory: e.target.value as any,
+                                        }))
+                                    }
+                                    className="flex h-10 w-full rounded-md border border-input bg-secondary/50 px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                                >
+                                    <option value="Action & Sports">Action &amp; Sports</option>
+                                    <option value="Racing & Drift">Racing &amp; Drift</option>
+                                    <option value="Open World">Open World</option>
+                                </select>
+
+                                <label className="flex items-center gap-2 pt-2 text-xs text-slate-300 cursor-pointer">
+                                    <input
+                                        type="checkbox"
+                                        checked={Boolean(formData.markAsNew3d)}
+                                        onChange={(e) =>
+                                            setFormData((prev) => ({
+                                                ...prev,
+                                                markAsNew3d: e.target.checked,
+                                            }))
+                                        }
+                                        className="h-4 w-4 rounded accent-cyan-500"
+                                    />
+                                    <span>Feature in &ldquo;Newly Added · Fresh Drops&rdquo; spotlight</span>
+                                </label>
+                            </div>
+                        )}
                     </div>
                 </div>
             )}

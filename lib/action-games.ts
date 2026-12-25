@@ -1,3 +1,5 @@
+import type { Game } from './firestore';
+
 export type ActionCategory = 'Racing & Drift' | 'Open World' | 'Action & Sports';
 
 export interface ActionGameCard {
@@ -608,3 +610,73 @@ export const ACTION_GAMES: ActionGameCard[] = [
     isNew: true,
   },
 ];
+
+function inferActionCategory(game: Game): ActionCategory {
+  if (
+    game.actionCategory === 'Racing & Drift' ||
+    game.actionCategory === 'Open World' ||
+    game.actionCategory === 'Action & Sports'
+  ) {
+    return game.actionCategory;
+  }
+  const text = `${game.genre || ''} ${game.title || ''}`.toLowerCase();
+  if (/racing|drift|car|bike|scooter|kart|formula|rally|moto|auto/.test(text)) {
+    return 'Racing & Drift';
+  }
+  if (/open[- ]world|city|explore|sandbox|roam/.test(text)) {
+    return 'Open World';
+  }
+  return 'Action & Sports';
+}
+
+function formatCompactPlays(count?: number): string {
+  const n = Number(count || 0);
+  if (n >= 1000) return `${Math.max(1, Math.round(n / 1000))}K`;
+  if (n > 0) return `${n}`;
+  return '1K';
+}
+
+/**
+ * Merges static curated 3D games with approved Firestore games marked `showIn3dAction: true`
+ * so Super Admin approvals appear on /3d-action without requiring code edits.
+ */
+export function mergeActionGamesWithCatalog(
+  staticGames: ActionGameCard[],
+  catalogGames: Game[]
+): ActionGameCard[] {
+  const staticIds = new Set(staticGames.map((g) => g.id));
+  const dynamicEntries: ActionGameCard[] = [];
+
+  for (const game of catalogGames) {
+    if (!game?.id || !game.showIn3dAction || staticIds.has(game.id)) continue;
+    const cleanSnippet = (game.description || '')
+      .replace(/^#+\s.*$/gm, '')
+      .replace(/[*_`>#-]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    dynamicEntries.push({
+      id: game.id,
+      title: game.title,
+      tagline: cleanSnippet.slice(0, 105) || `${game.genre || '3D Browser Game'} by ${game.developer || 'Indie Creator'}`,
+      genre: game.genre || '3D Browser Game',
+      category: inferActionCategory(game),
+      rating: typeof game.rating === 'number' && game.rating > 0 ? game.rating : 4.8,
+      plays: formatCompactPlays(game.downloadCount),
+      badge: game.openInNewTab ? 'NEW TAB' : 'WEBGL 3D',
+      badgeColor: game.openInNewTab ? 'bg-amber-600' : 'bg-cyan-600',
+      cardImage: game.cardImage || game.coverImage || '/logo.png',
+      description: cleanSnippet.slice(0, 220) || game.genre || 'Play free online in browser.',
+      features: [
+        game.openInNewTab ? 'New Tab Play' : 'Instant Embed',
+        game.mobileOrientation === 'landscape' ? 'Landscape Ready' : 'Browser 3D',
+        'No Download',
+      ],
+      ...(game.openInNewTab && game.webPlayUrl ? { externalPlayUrl: game.webPlayUrl } : {}),
+      isNew: Boolean(game.markAsNew3d),
+    });
+  }
+
+  // Catalog comes newest-first; reversing appends newest dynamic entries at end so spotlight .reverse() shows newest #1
+  return [...staticGames, ...dynamicEntries.reverse()];
+}

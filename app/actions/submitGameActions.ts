@@ -7,8 +7,10 @@ export interface GameSubmissionInput {
   title: string;
   gameUrl: string;
   coverUrl?: string;
+  cardUrl?: string;
   category: string;
   mobileReady: string;
+  mobileOrientation?: string;
   embedSupport?: string;
   creatorName: string;
   contactHandle: string;
@@ -48,10 +50,12 @@ export async function submitIndieGameAction(
   const title = (input.title || '').trim();
   const gameUrl = (input.gameUrl || '').trim();
   const coverUrl = (input.coverUrl || '').trim();
+  const cardUrl = (input.cardUrl || '').trim();
   const creatorName = (input.creatorName || '').trim();
   const contactHandle = (input.contactHandle || '').trim();
   const category = (input.category || 'Other').trim();
   const mobileReady = (input.mobileReady || 'Desktop & Mobile').trim();
+  const mobileOrientation = (input.mobileOrientation || '').trim();
   const embedSupport = (input.embedSupport || '').trim();
   const notes = (input.notes || '').trim();
 
@@ -64,14 +68,18 @@ export async function submitIndieGameAction(
   if (coverUrl && !isValidHttpUrl(coverUrl)) {
     return { success: false, message: 'Cover artwork URL must start with https:// or leave it blank.' };
   }
+  if (cardUrl && !isValidHttpUrl(cardUrl)) {
+    return { success: false, message: 'Card 3:4 URL must start with https:// or leave it blank.' };
+  }
   if (!creatorName || !contactHandle) {
     return { success: false, message: 'Please enter your name/studio and email or Instagram handle.' };
   }
 
   const inboxSummary = [
     `Play URL: ${gameUrl}`,
-    `Category: ${category} | Support: ${mobileReady}${embedSupport ? ` | Embed: ${embedSupport}` : ''}`,
+    `Category: ${category} | Support: ${mobileReady}${mobileOrientation ? ` | Orientation: ${mobileOrientation}` : ''}${embedSupport ? ` | Embed: ${embedSupport}` : ''}`,
     coverUrl ? `Cover URL: ${coverUrl}` : 'Cover URL: Not provided',
+    cardUrl ? `Card 3:4 URL: ${cardUrl}` : null,
     notes ? `Notes: ${notes}` : null,
   ]
     .filter(Boolean)

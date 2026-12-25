@@ -18,7 +18,7 @@ import { deleteGameAction } from '@/app/actions/gameActions';
 import { deletePostAction, getPostsAction } from '@/app/actions/communityActions';
 import { Game, ContactMessage, UserProfile, Post } from '@/lib/firestore';
 import { useRouter } from 'next/navigation';
-import { Monitor, Smartphone, Download, Star, Users, ArrowUpRight, ShieldAlert, Mail, User, Trash2, Pencil, BookOpen, Loader2, RefreshCw, Check, X, Clock } from 'lucide-react';
+import { Monitor, Smartphone, Download, Star, Users, ArrowUpRight, ShieldAlert, Mail, User, Trash2, Pencil, BookOpen, Loader2, RefreshCw, Check, X, Clock, Flame, Copy, FilePlus2 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
@@ -53,6 +53,7 @@ export default function SuperAdminPage() {
     const [activeTab, setActiveTab] = useState<'games' | 'subscribers' | 'inbox' | 'users' | 'posts' | 'blogs'>('games');
     const [gameFilter, setGameFilter] = useState<'all' | 'pending' | 'approved' | 'rejected'>('all');
     const [moderatingGameId, setModeratingGameId] = useState<string | null>(null);
+    const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
     const [inboxFilter, setInboxFilter] = useState<'all' | 'new' | 'pending' | 'approved' | 'rejected'>('all');
     const [msgDrafts, setMsgDrafts] = useState<Record<string, { status: string; reason: string }>>({});
     const [savingMsgId, setSavingMsgId] = useState<string | null>(null);
@@ -300,7 +301,11 @@ export default function SuperAdminPage() {
                         activeTab === 'posts' ? posts.length :
                             filteredMessages.length;
 
-    const handleModerateGame = async (game: any, status: 'approved' | 'rejected') => {
+    const handleModerateGame = async (
+        game: any,
+        status: 'approved' | 'rejected',
+        placement?: 'home' | '3d-action' | 'both'
+    ) => {
         if (!user || !game?.id) return;
         let reason = '';
         if (status === 'rejected') {
@@ -311,12 +316,25 @@ export default function SuperAdminPage() {
         setModeratingGameId(game.id);
         try {
             const idToken = await user.getIdToken();
-            const res = await moderateGameAction(idToken, game.id, status, reason);
+            const res = await moderateGameAction(
+                idToken,
+                game.id,
+                status,
+                reason,
+                placement ? { placement, markAsNew3d: placement !== 'home' } : undefined
+            );
             if (res.success) {
                 setGames((prev) =>
                     prev.map((item) =>
                         item.id === game.id
-                            ? { ...item, moderationStatus: status, moderationReason: reason }
+                            ? {
+                                  ...item,
+                                  moderationStatus: status,
+                                  moderationReason: reason,
+                                  ...(res.hiddenFromHome !== undefined ? { hiddenFromHome: res.hiddenFromHome } : {}),
+                                  ...(res.showIn3dAction !== undefined ? { showIn3dAction: res.showIn3dAction } : {}),
+                                  ...(res.markAsNew3d !== undefined ? { markAsNew3d: res.markAsNew3d } : {}),
+                              }
                             : item
                     )
                 );
@@ -328,6 +346,97 @@ export default function SuperAdminPage() {
             alert('Error updating moderation status.');
         } finally {
             setModeratingGameId(null);
+        }
+    };
+
+    const parseSubmissionMessage = (m: any) => {
+        const subject = String(m.subject || '');
+        const rawMsg = String(m.message || '');
+        const title = subject.replace(/^\[Game Submission\]\s*/i, '').trim() || 'Untitled Game';
+        const playUrlMatch = rawMsg.match(/Play URL:\s*(\S+)/i);
+        const coverMatch = rawMsg.match(/Cover URL:\s*([^\n]+)/i);
+        const cardMatch = rawMsg.match(/Card 3:4 URL:\s*([^\n]+)/i);
+        const catMatch = rawMsg.match(/Category:\s*([^|\n]+)/i);
+        const orientMatch = rawMsg.match(/Orientation:\s*([^|\n]+)/i);
+        const notesMatch = rawMsg.match(/Notes:\s*([\s\S]+)/i);
+
+        const rawCover = (coverMatch?.[1] || '').trim();
+        const coverUrl = /^https?:\/\//i.test(rawCover) ? rawCover : '';
+        const rawCard = (cardMatch?.[1] || '').trim();
+        const cardUrl = /^https?:\/\//i.test(rawCard) ? rawCard : '';
+        const rawCategory = (catMatch?.[1] || '3D WebGL / Action').trim();
+        const rawOrient = (orientMatch?.[1] || '').trim().toLowerCase();
+        const mobileOrientation: 'auto' | 'landscape' | 'portrait' =
+            rawOrient.includes('landscape')
+                ? 'landscape'
+                : rawOrient.includes('portrait')
+                ? 'portrait'
+                : 'auto';
+        const isNewTab = /New Tab Only/i.test(rawMsg);
+        const notes = (notesMatch?.[1] || '').trim();
+        const actionCategory = /racing|drift|car|bike|auto/i.test(rawCategory)
+            ? 'Racing & Drift'
+            : 'Action & Sports';
+
+        return {
+            title,
+            playUrl: (playUrlMatch?.[1] || '').trim(),
+            coverUrl,
+            cardUrl,
+            rawCategory,
+            mobileOrientation,
+            isNewTab,
+            notes,
+            actionCategory,
+        };
+    };
+
+    const handleImportInboxGame = (m: any) => {
+        if (typeof window === 'undefined') return;
+        const parsed = parseSubmissionMessage(m);
+        const draft = {
+            title: parsed.title,
+            platform: 'Web',
+            genre: parsed.rawCategory,
+            developer: m.name || 'Indie Creator',
+            webPlayUrl: parsed.playUrl,
+            openInNewTab: parsed.isNewTab,
+            mobileOrientation: parsed.mobileOrientation,
+            coverImage: parsed.coverUrl,
+            cardImage: parsed.cardUrl || parsed.coverUrl,
+            icon: parsed.cardUrl || parsed.coverUrl,
+            hiddenFromHome: true,
+            showIn3dAction: true,
+            markAsNew3d: true,
+            actionCategory: parsed.actionCategory,
+            description: `# ${parsed.title}\n\n${parsed.notes || `Play ${parsed.title} online for free on AvatarPlay with zero downloads.`}\n\n**Creator Credit:** ${m.name || 'Indie Developer'}`,
+        };
+        window.sessionStorage.setItem('avatarplay_inbox_import', JSON.stringify(draft));
+        router.push('/admin/add?import=1');
+    };
+
+    const handleCopySubmissionReply = async (m: any, mode: 'live' | 'embed_request') => {
+        const parsed = parseSubmissionMessage(m);
+        const matchedGame = games.find(
+            (g) =>
+                (parsed.playUrl && g.webPlayUrl === parsed.playUrl) ||
+                String(g.title || '').toLowerCase().includes(parsed.title.toLowerCase())
+        );
+        const liveUrl = matchedGame?.id
+            ? `https://avatarplay.in/game/${matchedGame.id}`
+            : 'https://avatarplay.in/3d-action';
+
+        const text =
+            mode === 'live'
+                ? `Subject: ${parsed.title} is Now Live on AvatarPlay!\n\nHi ${m.name || 'there'},\n\nThanks for submitting ${parsed.title}! Your game has been approved and is now live on AvatarPlay with full creator credit:\n\n- Game Page: ${liveUrl}\n- 3D Arcade: https://avatarplay.in/3d-action\n\nFeel free to share your game link with your community. Thanks for building for browser gamers!\n\nBest regards,\nAvatarPlay Team\nhttps://avatarplay.in`
+                : `Subject: Re: ${parsed.title} Submission on AvatarPlay\n\nHi ${m.name || 'there'},\n\nThanks for submitting ${parsed.title}! We tested your link, and it looks like iframe embedding is currently blocked (or restricted to new tab only).\n\nIf you can allow iframe embedding for https://avatarplay.in (or share an embed-friendly URL), we would love to feature ${parsed.title} in our Newly Added Spotlight on our 3D Browser Games Arcade.\n\nBest regards,\nAvatarPlay Team\nhttps://avatarplay.in`;
+
+        try {
+            await navigator.clipboard.writeText(text);
+            setCopiedMsgId(`${m.id}_${mode}`);
+            setTimeout(() => setCopiedMsgId(null), 2000);
+        } catch {
+            window.prompt('Copy reply email:', text);
         }
     };
 
@@ -483,9 +592,9 @@ export default function SuperAdminPage() {
                                                             <span>Platform: {game.platform || 'N/A'}</span>
                                                             {game.submittedByEmail && <span>User: {game.submittedByEmail}</span>}
                                                         </div>
-                                                        {(game.gameUrl || game.downloadLinkPC || game.downloadLinkAndroid) && (
+                                                        {(game.webPlayUrl || game.gameUrl || game.downloadLinkPC || game.downloadLinkAndroid) && (
                                                             <div className="text-xs text-cyan-400 truncate">
-                                                                URL: {game.gameUrl || game.downloadLinkPC || game.downloadLinkAndroid}
+                                                                URL: {game.webPlayUrl || game.gameUrl || game.downloadLinkPC || game.downloadLinkAndroid}
                                                             </div>
                                                         )}
                                                     </div>
@@ -494,11 +603,23 @@ export default function SuperAdminPage() {
                                                             size="sm"
                                                             variant="primary"
                                                             disabled={moderatingGameId === game.id}
-                                                            onClick={() => handleModerateGame(game, 'approved')}
+                                                            onClick={() => handleModerateGame(game, 'approved', 'home')}
                                                             className="bg-emerald-600 hover:bg-emerald-500 text-white gap-1"
+                                                            title="Approve for Home Page + Store"
                                                         >
                                                             <Check className="w-3.5 h-3.5" />
-                                                            Approve & Live
+                                                            Approve → Home
+                                                        </Button>
+                                                        <Button
+                                                            size="sm"
+                                                            variant="primary"
+                                                            disabled={moderatingGameId === game.id}
+                                                            onClick={() => handleModerateGame(game, 'approved', '3d-action')}
+                                                            className="bg-cyan-600 hover:bg-cyan-500 text-white gap-1"
+                                                            title="Hide from Home, feature on /3d-action Newly Added"
+                                                        >
+                                                            <Flame className="w-3.5 h-3.5" />
+                                                            Approve → 3D Action
                                                         </Button>
                                                         <Button
                                                             size="sm"
@@ -563,9 +684,20 @@ export default function SuperAdminPage() {
                                             <tr key={game.id} className="hover:bg-white/5">
                                                 <td className="p-4">
                                                     <div className="font-semibold">{game.title}</div>
-                                                    {game.submittedByEmail && status !== 'approved' && (
-                                                        <div className="text-xs text-muted-foreground">{game.submittedByEmail}</div>
-                                                    )}
+                                                    <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                                                        {game.showIn3dAction ? (
+                                                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                                                                {game.hiddenFromHome ? '3D Action Only' : 'Home + 3D Action'}
+                                                            </span>
+                                                        ) : game.hiddenFromHome ? (
+                                                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300 border border-white/15">
+                                                                Hidden from Home
+                                                            </span>
+                                                        ) : null}
+                                                        {game.submittedByEmail && status !== 'approved' && (
+                                                            <span className="text-xs text-muted-foreground">{game.submittedByEmail}</span>
+                                                        )}
+                                                    </div>
                                                 </td>
                                                 <td className="p-4">
                                                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border capitalize ${getStatusBadgeStyle(status)}`}>
@@ -577,16 +709,28 @@ export default function SuperAdminPage() {
                                                 <td className="p-4 text-emerald-400 font-mono">{game.downloadCount}</td>
                                                 <td className="p-4 flex flex-wrap gap-2">
                                                     {status !== 'approved' && (
-                                                        <Button
-                                                            size="sm"
-                                                            variant="primary"
-                                                            disabled={moderatingGameId === game.id}
-                                                            onClick={() => handleModerateGame(game, 'approved')}
-                                                            className="bg-emerald-600 hover:bg-emerald-500 text-white"
-                                                            title="Approve & Publish"
-                                                        >
-                                                            <Check className="w-4 h-4" />
-                                                        </Button>
+                                                        <>
+                                                            <Button
+                                                                size="sm"
+                                                                variant="primary"
+                                                                disabled={moderatingGameId === game.id}
+                                                                onClick={() => handleModerateGame(game, 'approved', 'home')}
+                                                                className="bg-emerald-600 hover:bg-emerald-500 text-white"
+                                                                title="Approve for Home Page + Store"
+                                                            >
+                                                                <Check className="w-4 h-4" />
+                                                            </Button>
+                                                            <Button
+                                                                size="sm"
+                                                                variant="primary"
+                                                                disabled={moderatingGameId === game.id}
+                                                                onClick={() => handleModerateGame(game, 'approved', '3d-action')}
+                                                                className="bg-cyan-600 hover:bg-cyan-500 text-white"
+                                                                title="Approve for 3D Action Page Only"
+                                                            >
+                                                                <Flame className="w-4 h-4" />
+                                                            </Button>
+                                                        </>
                                                     )}
                                                     {status === 'approved' && (
                                                         <Link href={`/game/${game.id}`} target="_blank">
@@ -803,7 +947,37 @@ export default function SuperAdminPage() {
                                                         <div className="font-medium">{m.name}</div>
                                                         <div className="text-xs text-muted-foreground">{m.email}</div>
                                                     </td>
-                                                    <td className="p-4 font-medium text-white">{m.subject}</td>
+                                                    <td className="p-4">
+                                                        <div className="font-medium text-white">{m.subject}</div>
+                                                        {String(m.subject || '').includes('[Game Submission]') && (
+                                                            <div className="flex flex-wrap gap-1.5 mt-2">
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={() => handleImportInboxGame(m)}
+                                                                    className="inline-flex items-center gap-1 rounded bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 px-2 py-1 text-[11px] font-semibold text-cyan-300 cursor-pointer"
+                                                                >
+                                                                    <FilePlus2 className="w-3 h-3" />
+                                                                    Import to Form
+                                                                </button>
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={() => handleCopySubmissionReply(m, 'live')}
+                                                                    className="inline-flex items-center gap-1 rounded bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 px-2 py-1 text-[11px] font-semibold text-emerald-300 cursor-pointer"
+                                                                >
+                                                                    <Copy className="w-3 h-3" />
+                                                                    {copiedMsgId === `${m.id}_live` ? 'Copied!' : 'Copy Live Mail'}
+                                                                </button>
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={() => handleCopySubmissionReply(m, 'embed_request')}
+                                                                    className="inline-flex items-center gap-1 rounded bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 px-2 py-1 text-[11px] font-semibold text-amber-300 cursor-pointer"
+                                                                >
+                                                                    <Copy className="w-3 h-3" />
+                                                                    {copiedMsgId === `${m.id}_embed_request` ? 'Copied!' : 'Copy Embed Req'}
+                                                                </button>
+                                                            </div>
+                                                        )}
+                                                    </td>
                                                     <td className="p-4 text-white/70 whitespace-pre-line break-words max-w-md text-xs leading-relaxed">{m.message}</td>
                                                     <td className="p-4 min-w-[260px]">
                                                         <div className="space-y-2">
