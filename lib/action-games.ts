@@ -14,6 +14,7 @@ export interface ActionGameCard {
   description: string;
   features: string[];
   externalPlayUrl?: string;
+  isNew?: boolean;
 }
 
 export const ACTION_GAMES: ActionGameCard[] = [
@@ -541,6 +542,7 @@ export const ACTION_GAMES: ActionGameCard[] = [
       'Pick a client, warm up with a steam towel, and extract 3D pores using 7 interactive tools with realistic Three.js skin physics on desktop and mobile.',
     features: ['3D ASMR Sim', '7 Tools', 'Desktop & Mobile'],
     externalPlayUrl: 'https://oichikonnyaku.com/hanakakusen/',
+    isNew: true,
   },
   {
     id: 'fall-line-3d',
@@ -556,6 +558,7 @@ export const ACTION_GAMES: ActionGameCard[] = [
     description:
       'Carve deep powder down Himalayan peak Tsering Ri at 6,230m on skis or a snowboard, clear 47 slalom gates, and race your own ghost run on desktop or mobile.',
     features: ['Ski & Snowboard', '47 Slalom Gates', 'Desktop & Mobile'],
+    isNew: true,
   },
   {
     id: 'fuji-drift-3d',
@@ -571,6 +574,7 @@ export const ACTION_GAMES: ActionGameCard[] = [
     description:
       'Push a retro Japanese drift coupe sideways through cedar switchbacks and lakeside bends along a 3.56 km Mount Fuji circuit with nitro boosts & leaderboards. (Desktop Only)',
     features: ['3.56 km Loop', 'Nitro & Handbrake', 'Desktop Only'],
+    isNew: true,
   },
   {
     id: 'karachi-rush-3d',
@@ -586,5 +590,6 @@ export const ACTION_GAMES: ActionGameCard[] = [
     description:
       'Weave through bustling Karachi traffic from Saddar to Sea View on a scooter! Trigger turbo boosts, dodge buses and auto-rickshaws, throw chappals, and play Delivery Race or Street Brawl on desktop and mobile.',
     features: ['Saddar to Sea View', 'Boost & Chappal', 'Desktop & Mobile'],
+    isNew: true,
   },
 ];
