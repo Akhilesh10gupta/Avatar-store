@@ -143,11 +143,20 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [autoPlay, game.id]);
 
+    const canNativeFullscreen = (el: HTMLDivElement | null) => {
+        if (!el) return false;
+        const fsEl = el as HTMLDivElement & { webkitRequestFullscreen?: unknown };
+        return typeof el.requestFullscreen === 'function' || typeof fsEl.webkitRequestFullscreen === 'function';
+    };
+
     const handleStartPlaying = () => {
         setIsPlaying(true);
         setIsLoading(true);
         trackPlay();
         awardPlayXP();
+        if (isMobileDevice() && canNativeFullscreen(containerRef.current)) {
+            void toggleFullscreen();
+        }
     };
 
     const handleLaunchNewTab = () => {
