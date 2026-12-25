@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { verifyFirebaseIdToken } from '@/lib/firebase-admin';
+import { isSuperAdminEmail, verifyFirebaseIdToken } from '@/lib/firebase-admin';
 
 const ALLOWED_FOLDERS = new Set([
     'covers',
@@ -71,8 +71,9 @@ async function commitToGitHubWithRetry(
 }
 
 export async function POST(request: Request) {
+    let decodedToken;
     try {
-        await verifyFirebaseIdToken(request.headers.get('authorization'));
+        decodedToken = await verifyFirebaseIdToken(request.headers.get('authorization'));
     } catch {
         return NextResponse.json({ error: 'Unauthorized: Login required' }, { status: 401 });
     }
@@ -101,6 +102,9 @@ export async function POST(request: Request) {
             typeof rawFolder === 'string' && rawFolder.trim() ? rawFolder.trim() : 'general';
         if (!ALLOWED_FOLDERS.has(folder)) {
             return NextResponse.json({ error: 'Invalid upload folder' }, { status: 400 });
+        }
+        if (folder === 'blog_covers' && !isSuperAdminEmail(decodedToken.email)) {
+            return NextResponse.json({ error: 'Forbidden: Admin folder only' }, { status: 403 });
         }
 
         if (file.size === 0 || file.size > MAX_FILE_BYTES) {

@@ -191,3 +191,43 @@ export async function deleteBlogPostAdminAction(idToken: string, id: string) {
         return { success: false, error: String(error) };
     }
 }
+
+export async function moderateGameAction(
+    idToken: string,
+    gameId: string,
+    status: 'approved' | 'rejected',
+    reason: string = ''
+) {
+    try {
+        await verifySuperAdminToken(idToken);
+        const gameRef = adminDb.collection('games').doc(gameId);
+        const snap = await gameRef.get();
+        if (!snap.exists) {
+            return { success: false, error: 'Game not found' };
+        }
+
+        const existingData = snap.data();
+        const wasPubliclyApproved =
+            existingData?.moderationStatus !== 'pending' &&
+            existingData?.moderationStatus !== 'rejected';
+
+        await gameRef.update({
+            moderationStatus: status,
+            moderationReason: status === 'rejected' ? reason.trim() : '',
+            moderatedAt: new Date()
+        });
+
+        // Refresh public catalog & backup when publishing an approved game or unpublishing a previously live one
+        if (status === 'approved' || wasPubliclyApproved) {
+            const { clearGamesCache } = await import('@/lib/firestore-admin');
+            const { afterGameCatalogChanged } = await import('@/app/actions/gameActions');
+            clearGamesCache();
+            await afterGameCatalogChanged(gameId);
+        }
+
+        return { success: true, moderationStatus: status };
+    } catch (error) {
+        console.error(`Error moderating game ${gameId}:`, error);
+        return { success: false, error: String(error) };
+    }
+}

@@ -101,11 +101,9 @@
     "webPlayUrl": "https://fuji-drift.diffusion-0070.chatgpt.site/",
     "releaseDate": "2026-12-25",
     "icon": "/games/fuji-drift-card.webp",
-    "rating": 4.8,
     "description": "# Fuji Drift: North Shore – Free 3D Mountain Circuit Drift Game\n\nSlide a retro Japanese sports coupe through scenic cedar switchbacks and cherry-blossom lakeside bends on a **3.56 km Mount Fuji circuit** in **Fuji Drift: North Shore**!\n\n## Key Features\n- **3.56 km Loop Track:** High-speed touge hairpins, gravel shoulders, and Mount Fuji lakeside views.\n- **Tuned Drift Physics & Nitro:** Feather throttle, kick the handbrake, and fire nitro boosts out of tight exits.\n- **Live Leaderboard:** Set your fastest lap time right inside your desktop browser with zero installs.\n\n**Desktop Keyboard Controls:**\n- `W` / `↑`: Accelerate | `S` / `↓`: Brake / Reverse\n- `A` / `D` or `←` / `→`: Steer\n- `Space`: Handbrake | `Shift`: Nitro | `Z + W`: 70% Throttle | `R`: Reset Car\n\n**Creator Credit:** Developed by **Diffusion Studio** — open-source project at [github.com/diffusionstudio/fuji-drift](https://github.com/diffusionstudio/fuji-drift).",
     "hiddenFromHome": true,
     "mobileOrientation": "landscape",
-    "ratingCount": 1,
     "title": "Fuji Drift: North Shore – Play Free 3D Drift Game Online",
     "screenshots": [
       "/games/fuji-drift-cover.webp"
@@ -126,7 +124,9 @@
     "openInNewTab": false,
     "createdAt": "2026-12-25T11:19:19.059Z",
     "platform": "Web",
-    "updatedAt": "2026-12-25T11:19:19.059Z"
+    "updatedAt": "2026-12-25T11:19:19.059Z",
+    "rating": 4.9,
+    "ratingCount": 2
   },
   {
     "id": "fall-line-3d",
@@ -199,7 +199,7 @@
     "cardImage": "/media/cards/UN2VHBBnuBwJuYMvryqQ.webp",
     "coverImage": "/media/covers/UN2VHBBnuBwJuYMvryqQ.webp",
     "updatedAt": "2026-12-24T11:33:09.084Z",
-    "downloadCount": 15544
+    "downloadCount": 17144
   },
   {
     "id": "hanakakusen-3d",
@@ -281,7 +281,6 @@
     "gameplayVideo": "",
     "webPlayUrl": "https://mudvolt.pages.dev/",
     "icon": "/games/mudvolt-card.jpg",
-    "rating": 0,
     "description": "Play Mudvolt: Indoor 450 SX online free in your browser with zero downloads! Throw down whips over stadium dirt doubles, race 22-rider supercross heats, and chase ghost records in Time Trial mode powered by Three.js WebGL graphics.\n\nBuilt for both desktop keyboards and mobile touchscreens, Mudvolt lets you switch between intense first-person handlebar cockpit view and third-person chase cameras right inside AvatarPlay.in.\n\n## Game Features\n- 3D indoor stadium supercross racing with 22-rider Main Event heats and Time Trial ghosts\n- First-person cockpit camera with live speed/gear HUD plus chase camera toggle\n- Assisted mode for instant pick-up-and-play or Manual mode for advanced rider control\n- Dedicated mobile touch buttons in both portrait and landscape alongside desktop keyboard support\n\n## How to Play\n- **Desktop:** Use Arrow Keys or WASD to throttle, brake, steer, and lean over jumps; choose Assisted or Manual in settings\n- **Mobile:** Use the on-screen **Gas**, **Brake**, **←/→ Steer**, and **↑/↓ Lean** touch buttons\n\n## Credits\nEmbedded from the official web release at mudvolt.pages.dev with open asset attributions documented in its credits.txt.",
     "downloadLinkPC": "",
     "mobileOrientation": "landscape",
@@ -306,11 +305,12 @@
     "releaseDate": "2026-12",
     "webPlayUrlAlternate": "https://mudvolt.pages.dev/",
     "hiddenFromHome": true,
-    "ratingCount": 0,
     "downloadLink": "",
     "developer": "Mudvolt Indie Studio",
     "openInNewTab": false,
-    "downloadCount": 35
+    "rating": 5,
+    "ratingCount": 1,
+    "downloadCount": 45
   },
   {
     "id": "low-sun-3d",
@@ -347,7 +347,7 @@
     "downloadLink": "",
     "developer": "Low Sun Indie Dev",
     "openInNewTab": false,
-    "downloadCount": 27
+    "downloadCount": 37
   },
   {
     "id": "qx7dnxREad4uR7rv3oJc",
@@ -387,7 +387,7 @@
     "cardImage": "/media/cards/qx7dnxREad4uR7rv3oJc.webp",
     "coverImage": "/media/covers/qx7dnxREad4uR7rv3oJc.webp",
     "updatedAt": "2026-12-24T11:33:10.475Z",
-    "downloadCount": 655
+    "downloadCount": 785
   },
   {
     "id": "game-gacha-3d-claw-machine",
@@ -464,7 +464,7 @@
     "cardImage": "/media/cards/HaO0eEvQXKNuflaYyG2v.webp",
     "coverImage": "/media/covers/HaO0eEvQXKNuflaYyG2v.webp",
     "updatedAt": "2026-12-24T11:33:11.892Z",
-    "downloadCount": 1331
+    "downloadCount": 1471
   },
   {
     "id": "JwufsbLqsWoQkume00YE",
@@ -504,7 +504,7 @@
     "cardImage": "/media/cards/JwufsbLqsWoQkume00YE.webp",
     "coverImage": "/media/covers/JwufsbLqsWoQkume00YE.webp",
     "updatedAt": "2026-12-24T11:33:13.316Z",
-    "downloadCount": 1438
+    "downloadCount": 1538
   },
   {
     "id": "ruin-circuit-3d",
@@ -568,7 +568,7 @@
     "rating": 4.901666666666667,
     "ratingCount": 60,
     "mobileOrientation": "landscape",
-    "downloadCount": 15445
+    "downloadCount": 15455
   },
   {
     "id": "formula-racer-3d",
@@ -639,7 +639,7 @@
     "cardImage": "/media/cards/E54qlj9nPpj0gQB5XSCQ.webp",
     "coverImage": "/media/covers/E54qlj9nPpj0gQB5XSCQ.webp",
     "updatedAt": "2026-12-24T11:33:14.763Z",
-    "downloadCount": 5699
+    "downloadCount": 5929
   },
   {
     "id": "hZYrC0hPPgQn37v8aFof",
@@ -679,7 +679,7 @@
     "cardImage": "/media/cards/hZYrC0hPPgQn37v8aFof.webp",
     "coverImage": "/media/covers/hZYrC0hPPgQn37v8aFof.webp",
     "updatedAt": "2026-12-24T11:33:16.181Z",
-    "downloadCount": 683
+    "downloadCount": 713
   },
   {
     "id": "aegis-3d",
@@ -711,7 +711,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-19T07:17:52.764Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 21626
+    "downloadCount": 21636
   },
   {
     "id": "summit-rumble-3d",
@@ -843,7 +843,7 @@
     "cardImage": "/media/cards/fmuNyDOxgIIuRUxwnu2g.webp",
     "coverImage": "/media/covers/fmuNyDOxgIIuRUxwnu2g.webp",
     "updatedAt": "2026-12-24T11:33:17.593Z",
-    "downloadCount": 5767
+    "downloadCount": 6067
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -883,7 +883,7 @@
     "cardImage": "/media/cards/B5jVnWstVQzs6KiQJp11.webp",
     "coverImage": "/media/covers/B5jVnWstVQzs6KiQJp11.webp",
     "updatedAt": "2026-12-24T11:33:19.070Z",
-    "downloadCount": 2131
+    "downloadCount": 2241
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -922,7 +922,7 @@
     "cardImage": "/media/cards/94SBd2U4JYEJVLaZRSuj.webp",
     "coverImage": "/media/covers/94SBd2U4JYEJVLaZRSuj.webp",
     "updatedAt": "2026-12-24T11:33:20.556Z",
-    "downloadCount": 247
+    "downloadCount": 267
   },
   {
     "id": "UOMftvLObo1GuTDiMfHo",
@@ -962,7 +962,7 @@
     "cardImage": "/media/cards/UOMftvLObo1GuTDiMfHo.webp",
     "coverImage": "/media/covers/UOMftvLObo1GuTDiMfHo.webp",
     "updatedAt": "2026-12-24T11:33:22.016Z",
-    "downloadCount": 2160
+    "downloadCount": 2200
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -1001,7 +1001,7 @@
     "cardImage": "/media/cards/EvHSENESyfYIWjlPY08v.webp",
     "coverImage": "/media/covers/EvHSENESyfYIWjlPY08v.webp",
     "updatedAt": "2026-12-24T11:33:24.082Z",
-    "downloadCount": 7065
+    "downloadCount": 7175
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -1040,7 +1040,7 @@
     "cardImage": "/media/cards/7LKg2ml1XavPRdfC2KFl.webp",
     "coverImage": "/media/covers/7LKg2ml1XavPRdfC2KFl.webp",
     "updatedAt": "2026-12-24T11:33:25.531Z",
-    "downloadCount": 1741
+    "downloadCount": 1801
   },
   {
     "id": "browser-gp-3d",
@@ -1072,7 +1072,7 @@
     "rating": 4.900719424460432,
     "ratingCount": 139,
     "mobileOrientation": "landscape",
-    "downloadCount": 32218
+    "downloadCount": 32238
   },
   {
     "id": "venge-io",
@@ -1205,7 +1205,7 @@
     "cardImage": "/media/cards/pfwTG4AXZeXta5S9nvBz.webp",
     "coverImage": "/media/covers/pfwTG4AXZeXta5S9nvBz.webp",
     "updatedAt": "2026-12-24T11:33:31.951Z",
-    "downloadCount": 1705
+    "downloadCount": 1815
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -1394,7 +1394,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 95498
+    "downloadCount": 95508
   },
   {
     "id": "shopify-skate-3d",
@@ -1458,7 +1458,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 54291
+    "downloadCount": 54301
   },
   {
     "id": "outpost-horizon-3d",
@@ -1624,7 +1624,7 @@
     "cardImage": "/media/cards/P1Om9hepxzXO7QOXBkpV.webp",
     "coverImage": "/media/covers/P1Om9hepxzXO7QOXBkpV.webp",
     "updatedAt": "2026-12-24T11:33:31.231Z",
-    "downloadCount": 1683
+    "downloadCount": 1753
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -1665,7 +1665,7 @@
       "/media/screenshots/oknEptGv2ee4u1xv1h9y_1.webp"
     ],
     "updatedAt": "2026-12-24T11:33:26.945Z",
-    "downloadCount": 5048
+    "downloadCount": 5188
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1743,7 +1743,7 @@
     "cardImage": "/media/cards/x6U2Q0XgzU7yNIX5CeHS.webp",
     "coverImage": "/media/covers/x6U2Q0XgzU7yNIX5CeHS.webp",
     "updatedAt": "2026-12-24T11:33:29.792Z",
-    "downloadCount": 1975
+    "downloadCount": 2065
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1814,7 +1814,7 @@
     "cardImage": "/media/cards/ocoPWLq4tQMWnWMJNFcn.webp",
     "coverImage": "/media/covers/ocoPWLq4tQMWnWMJNFcn.webp",
     "updatedAt": "2026-12-24T11:33:30.521Z",
-    "downloadCount": 736
+    "downloadCount": 786
   },
   {
     "id": "urban-syndicate-3d",
@@ -1885,7 +1885,7 @@
     "cardImage": "/media/cards/gpfgei86yVVsKgMMQ8z2.webp",
     "coverImage": "/media/covers/gpfgei86yVVsKgMMQ8z2.webp",
     "updatedAt": "2026-12-24T11:33:32.642Z",
-    "downloadCount": 1423
+    "downloadCount": 1483
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -1924,7 +1924,7 @@
     "cardImage": "/media/cards/kVOpCNPq4GZGR2Ge59bI.webp",
     "coverImage": "/media/covers/kVOpCNPq4GZGR2Ge59bI.webp",
     "updatedAt": "2026-12-24T11:33:33.358Z",
-    "downloadCount": 38621
+    "downloadCount": 39001
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1994,7 +1994,7 @@
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
     "mobileOrientation": "landscape",
-    "downloadCount": 2445
+    "downloadCount": 2495
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -2033,7 +2033,7 @@
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
     "mobileOrientation": "portrait",
-    "downloadCount": 400
+    "downloadCount": 410
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -2072,7 +2072,7 @@
     "coverImage": "/media/zlftgemokcxpceoe5zhp.webp",
     "icon": "/media/gjus6oicy42zmz0yrslh.webp",
     "mobileOrientation": "portrait",
-    "downloadCount": 151
+    "downloadCount": 161
   },
   {
     "id": "1uNUytvSOSHekmB88aGp",
@@ -2199,7 +2199,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 8625
+    "downloadCount": 8765
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -2277,7 +2277,7 @@
       "/media/hiqxrjssvrvwyukdowhb.webp",
       "/media/re3wbxnnimksldbj99p3.webp"
     ],
-    "downloadCount": 2944
+    "downloadCount": 2964
   },
   {
     "id": "tRRr9gRx9nXLvmVTE1lK",
@@ -2390,7 +2390,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11938
+    "downloadCount": 11968
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -2649,7 +2649,7 @@
       "/media/toszxg5ldkyqvsw0cjmp.webp",
       "/media/odduittm0fvvfbwua8uv.webp"
     ],
-    "downloadCount": 5447
+    "downloadCount": 5457
   },
   {
     "id": "nTbxEaazWzjtdOrXTtL5",
@@ -2724,7 +2724,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 19172
+    "downloadCount": 19202
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
@@ -2763,7 +2763,7 @@
       "/media/fe57u31rneq3dejla0lj.webp",
       "/media/sjhws6cnxwothjqh7jvn.webp"
     ],
-    "downloadCount": 516
+    "downloadCount": 526
   },
   {
     "id": "uAsn0rDV1GPJGElQMOeD",

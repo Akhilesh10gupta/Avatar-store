@@ -1,11 +1,11 @@
 "use server";
 
 import { revalidatePath, updateTag } from "next/cache";
-import { getGamesAdmin, getTopRatedGamesAdmin, getMostDownloadedGamesAdmin, getGameReviewsCached, getAllGamesCached, updateCachedGameDownload, clearGamesCache } from "@/lib/firestore-admin";
+import { getGamesAdmin, getTopRatedGamesAdmin, getMostDownloadedGamesAdmin, getGameReviewsCached, getAllGamesCached, isPublicApprovedGame, updateCachedGameDownload, clearGamesCache } from "@/lib/firestore-admin";
 import { syncGamesBackup } from "@/lib/games-backup-sync";
 import { Review } from "@/lib/firestore";
 
-async function afterGameCatalogChanged(gameId: string) {
+export async function afterGameCatalogChanged(gameId: string) {
     updateTag('games');
     revalidatePath('/');
     revalidatePath('/browse');
@@ -20,7 +20,7 @@ async function afterGameCatalogChanged(gameId: string) {
     revalidatePath(`/play/${gameId}`);
     try {
         const latestGames = await getAllGamesCached(true);
-        await syncGamesBackup(latestGames);
+        await syncGamesBackup(latestGames.filter(isPublicApprovedGame));
     } catch (err) {
         console.warn("Non-fatal games backup sync error:", err);
     }
@@ -167,24 +167,74 @@ export async function submitRatingAction(gameId: string, userId: string, rating:
     }
 }
 
+const MAX_PENDING_GAMES_PER_CREATOR = 3;
+
+function stripProtectedGameFields(gameData: any) {
+    const {
+        userId: _userId,
+        moderationStatus: _moderationStatus,
+        moderationReason: _moderationReason,
+        moderatedAt: _moderatedAt,
+        submittedByEmail: _submittedByEmail,
+        createdAt: _createdAt,
+        updatedAt: _updatedAt,
+        rating: _rating,
+        ratingCount: _ratingCount,
+        downloadCount: _downloadCount,
+        ...safeData
+    } = gameData || {};
+    return safeData;
+}
+
 export async function addGameAction(gameData: any, idToken: string) {
     try {
-        const { verifyFirebaseIdToken, adminDb } = await import('@/lib/firebase-admin');
+        const { verifyFirebaseIdToken, isSuperAdminEmail, adminDb } = await import('@/lib/firebase-admin');
         const decoded = await verifyFirebaseIdToken(idToken);
-        clearGamesCache();
+        const isAdmin = isSuperAdminEmail(decoded.email);
+
+        if (!isAdmin) {
+            // Single-field query avoids composite index errors while capping pending spam per creator
+            const existingSnap = await adminDb
+                .collection('games')
+                .where('userId', '==', decoded.uid)
+                .get();
+            const pendingCount = existingSnap.docs.filter(
+                (d) => d.data().moderationStatus === 'pending'
+            ).length;
+            if (pendingCount >= MAX_PENDING_GAMES_PER_CREATOR) {
+                throw new Error(
+                    `You already have ${MAX_PENDING_GAMES_PER_CREATOR} games pending approval. Please wait for Super Admin review.`
+                );
+            }
+        }
+
+        const safeGameData = stripProtectedGameFields(gameData);
+        const moderationStatus: 'approved' | 'pending' = isAdmin ? 'approved' : 'pending';
+        const now = new Date();
+
         const docRef = await adminDb.collection('games').add({
-            ...gameData,
+            ...safeGameData,
             userId: decoded.uid,
-            createdAt: new Date(),
+            submittedByEmail: decoded.email || '',
+            moderationStatus,
+            moderationReason: '',
+            ...(isAdmin ? { moderatedAt: now } : {}),
+            createdAt: now,
             rating: 0,
             ratingCount: 0,
             downloadCount: 0
         });
-        await afterGameCatalogChanged(docRef.id);
-        return docRef.id;
-    } catch (error) {
+
+        // Only refresh public catalog/ISR/backup when Super Admin publishes directly (zero load on pending uploads)
+        if (isAdmin) {
+            clearGamesCache();
+            await afterGameCatalogChanged(docRef.id);
+        }
+
+        return { id: docRef.id, moderationStatus };
+    } catch (error: any) {
         console.error("Error adding game:", error);
-        throw new Error("Failed to add game");
+        throw new Error(error?.message || "Failed to add game");
     }
 }
 
@@ -192,27 +242,44 @@ export async function updateGameAction(gameId: string, gameData: any, idToken: s
     try {
         const { verifyFirebaseIdToken, isSuperAdminEmail, adminDb } = await import('@/lib/firebase-admin');
         const decoded = await verifyFirebaseIdToken(idToken);
+        const isAdmin = isSuperAdminEmail(decoded.email);
         const gameRef = adminDb.collection('games').doc(gameId);
         const existingSnap = await gameRef.get();
         if (!existingSnap.exists) {
             throw new Error("Game not found");
         }
         const existingData = existingSnap.data();
-        if (existingData?.userId !== decoded.uid && !isSuperAdminEmail(decoded.email)) {
+        if (existingData?.userId !== decoded.uid && !isAdmin) {
             throw new Error("Forbidden: You do not own this game");
         }
 
-        clearGamesCache();
-        const { userId: _ignoredUserId, ...safeGameData } = gameData || {};
+        const wasPubliclyApproved =
+            existingData?.moderationStatus !== 'pending' &&
+            existingData?.moderationStatus !== 'rejected';
+
+        // Non-admin edits revert the game to pending so approved listings cannot be swapped post-review
+        const nextStatus: 'approved' | 'pending' = isAdmin ? 'approved' : 'pending';
+        const safeGameData = stripProtectedGameFields(gameData);
+        const now = new Date();
+
         await gameRef.update({
             ...safeGameData,
             userId: existingData?.userId || decoded.uid,
-            updatedAt: new Date()
+            moderationStatus: nextStatus,
+            moderationReason: '',
+            ...(isAdmin ? { moderatedAt: now } : {}),
+            updatedAt: now
         });
-        await afterGameCatalogChanged(gameId);
-    } catch (error) {
+
+        if (isAdmin || wasPubliclyApproved) {
+            clearGamesCache();
+            await afterGameCatalogChanged(gameId);
+        }
+
+        return { id: gameId, moderationStatus: nextStatus };
+    } catch (error: any) {
         console.error("Error updating game:", error);
-        throw new Error("Failed to update game");
+        throw new Error(error?.message || "Failed to update game");
     }
 }
 
@@ -230,9 +297,16 @@ export async function deleteGameAction(gameId: string, idToken: string) {
             throw new Error("Forbidden: You do not own this game");
         }
 
-        clearGamesCache();
+        const wasPubliclyApproved =
+            existingData?.moderationStatus !== 'pending' &&
+            existingData?.moderationStatus !== 'rejected';
+
         await gameRef.delete();
-        await afterGameCatalogChanged(gameId);
+
+        if (wasPubliclyApproved) {
+            clearGamesCache();
+            await afterGameCatalogChanged(gameId);
+        }
     } catch (error) {
         console.error("Error deleting game:", error);
         throw new Error("Failed to delete game");

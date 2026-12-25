@@ -74,10 +74,12 @@ async function run() {
         return;
     }
 
-    const games = gamesSnap.docs.map((doc) => ({
-        id: doc.id,
-        ...convertTimestamps(doc.data()),
-    }));
+    const games = gamesSnap.docs
+        .map((doc) => ({
+            id: doc.id,
+            ...convertTimestamps(doc.data()),
+        }))
+        .filter((game) => game.moderationStatus !== 'pending' && game.moderationStatus !== 'rejected');
 
     const dataDir = path.resolve(__dirname, '../data');
     if (!fs.existsSync(dataDir)) {

@@ -212,17 +212,19 @@ export default function GameForm({ initialData }: GameFormProps) {
 
             const idToken = await user.getIdToken();
 
-            if (initialData?.id) {
-                await updateGameAction(initialData.id, gameData, idToken);
-            } else {
-                await addGameAction(gameData, idToken);
+            const result = initialData?.id
+                ? await updateGameAction(initialData.id, gameData, idToken)
+                : await addGameAction(gameData, idToken);
+
+            if (result?.moderationStatus === 'pending') {
+                alert("Game submitted for review! It will go live on Avatar Play once approved by Super Admin.");
             }
 
             router.push('/admin');
             router.refresh();
-        } catch (error) {
+        } catch (error: any) {
             console.error("Error saving game:", error);
-            alert("Failed to save game. Check console for details.");
+            alert(error?.message || "Failed to save game. Check console for details.");
         } finally {
             setLoading(false);
         }

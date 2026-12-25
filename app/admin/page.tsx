@@ -279,16 +279,19 @@ export default function AdminDashboard() {
                     {/* Games Table (Desktop) */}
                     <div className="hidden md:block bg-card rounded-xl border border-border shadow-sm overflow-hidden">
                         <table className="w-full text-left text-sm">
-                            <thead className="bg-secondary/50 border-b border-border">
+                                <thead className="bg-secondary/50 border-b border-border">
                                 <tr>
                                     <th className="p-4 font-medium text-muted-foreground text-xs uppercase tracking-wider">Game</th>
+                                    <th className="p-4 font-medium text-muted-foreground text-xs uppercase tracking-wider">Status</th>
                                     <th className="p-4 font-medium text-muted-foreground text-xs uppercase tracking-wider">Genre</th>
                                     <th className="p-4 font-medium text-muted-foreground text-xs uppercase tracking-wider">Downloads</th>
                                     <th className="p-4 font-medium text-muted-foreground text-xs uppercase tracking-wider text-right">Actions</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-border/50">
-                                {games.map((game) => (
+                                {games.map((game) => {
+                                    const status = game.moderationStatus || 'approved';
+                                    return (
                                     <tr key={game.id} className="hover:bg-secondary/20 transition-colors">
                                         <td className="p-4">
                                             <div className="flex items-center gap-3">
@@ -299,18 +302,40 @@ export default function AdminDashboard() {
                                                         <div className="w-full h-full flex items-center justify-center text-xs">No Icon</div>
                                                     )}
                                                 </div>
-                                                <div className="font-medium text-foreground">{game.title}</div>
+                                                <div>
+                                                    <div className="font-medium text-foreground">{game.title}</div>
+                                                    {status === 'rejected' && game.moderationReason && (
+                                                        <div className="text-xs text-red-400 line-clamp-1">Reason: {game.moderationReason}</div>
+                                                    )}
+                                                </div>
                                             </div>
+                                        </td>
+                                        <td className="p-4">
+                                            {status === 'pending' ? (
+                                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                                                    Pending Approval
+                                                </span>
+                                            ) : status === 'rejected' ? (
+                                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-500/15 text-red-400 border border-red-500/30">
+                                                    Rejected
+                                                </span>
+                                            ) : (
+                                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                                    Live
+                                                </span>
+                                            )}
                                         </td>
                                         <td className="p-4 text-muted-foreground">{game.genre}</td>
                                         <td className="p-4 text-emerald-400 font-mono">{game.downloadCount || 0}</td>
                                         <td className="p-4 text-right">
                                             <div className="flex items-center justify-end gap-2">
-                                                <Link href={`/game/${game.id}`} target="_blank">
-                                                    <Button size="sm" variant="ghost" title="View Page">
-                                                        <ExternalLink className="w-4 h-4" />
-                                                    </Button>
-                                                </Link>
+                                                {status === 'approved' && (
+                                                    <Link href={`/game/${game.id}`} target="_blank">
+                                                        <Button size="sm" variant="ghost" title="View Page">
+                                                            <ExternalLink className="w-4 h-4" />
+                                                        </Button>
+                                                    </Link>
+                                                )}
                                                 <Link href={`/admin/edit/${game.id}`}>
                                                     <Button size="sm" variant="secondary">
                                                         <Pencil className="w-4 h-4" />
@@ -322,14 +347,17 @@ export default function AdminDashboard() {
                                             </div>
                                         </td>
                                     </tr>
-                                ))}
+                                    );
+                                })}
                             </tbody>
                         </table>
                     </div>
 
                     {/* Games Cards (Mobile) */}
                     <div className="md:hidden grid gap-4">
-                        {games.map((game) => (
+                        {games.map((game) => {
+                            const status = game.moderationStatus || 'approved';
+                            return (
                             <div key={game.id} className="bg-card p-4 rounded-xl border border-border shadow-sm space-y-4">
                                 <div className="flex items-start justify-between gap-4">
                                     <div className="flex items-center gap-3">
@@ -343,6 +371,21 @@ export default function AdminDashboard() {
                                         <div>
                                             <h3 className="font-bold text-foreground line-clamp-1">{game.title}</h3>
                                             <div className="text-xs text-muted-foreground">{game.genre}</div>
+                                            <div className="mt-1">
+                                                {status === 'pending' ? (
+                                                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                                                        Pending Approval
+                                                    </span>
+                                                ) : status === 'rejected' ? (
+                                                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-red-500/15 text-red-400 border border-red-500/30">
+                                                        Rejected
+                                                    </span>
+                                                ) : (
+                                                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                                                        Live
+                                                    </span>
+                                                )}
+                                            </div>
                                         </div>
                                     </div>
                                     <span className="text-emerald-400 font-mono text-sm">{game.downloadCount || 0} DLs</span>
@@ -354,7 +397,8 @@ export default function AdminDashboard() {
                                     <Button size="sm" variant="danger" onClick={() => handleDelete(game.id!, game.title)}>Delete</Button>
                                 </div>
                             </div>
-                        ))}
+                            );
+                        })}
                     </div>
 
                     {games.length === 0 && (

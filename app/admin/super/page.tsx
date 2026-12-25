@@ -11,13 +11,14 @@ import {
     getAllBlogPostsAdminAction,
     updateBlogPostAdminAction,
     deleteBlogPostAdminAction,
-    updateContactMessageStatusAction
+    updateContactMessageStatusAction,
+    moderateGameAction
 } from '@/app/actions/adminActions';
 import { deleteGameAction } from '@/app/actions/gameActions';
 import { deletePostAction, getPostsAction } from '@/app/actions/communityActions';
 import { Game, ContactMessage, UserProfile, Post } from '@/lib/firestore';
 import { useRouter } from 'next/navigation';
-import { Monitor, Smartphone, Download, Star, Users, ArrowUpRight, ShieldAlert, Mail, User, Trash2, Pencil, BookOpen, Loader2, RefreshCw } from 'lucide-react';
+import { Monitor, Smartphone, Download, Star, Users, ArrowUpRight, ShieldAlert, Mail, User, Trash2, Pencil, BookOpen, Loader2, RefreshCw, Check, X, Clock } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
@@ -50,6 +51,8 @@ export default function SuperAdminPage() {
 
     // Pagination State
     const [activeTab, setActiveTab] = useState<'games' | 'subscribers' | 'inbox' | 'users' | 'posts' | 'blogs'>('games');
+    const [gameFilter, setGameFilter] = useState<'all' | 'pending' | 'approved' | 'rejected'>('all');
+    const [moderatingGameId, setModeratingGameId] = useState<string | null>(null);
     const [inboxFilter, setInboxFilter] = useState<'all' | 'new' | 'pending' | 'approved' | 'rejected'>('all');
     const [msgDrafts, setMsgDrafts] = useState<Record<string, { status: string; reason: string }>>({});
     const [savingMsgId, setSavingMsgId] = useState<string | null>(null);
@@ -100,7 +103,7 @@ export default function SuperAdminPage() {
         const loadOverview = async () => {
             try {
                 const idToken = await user.getIdToken();
-                const overview = await getAdminOverviewStatsAction(idToken, false);
+                const overview = await getAdminOverviewStatsAction(idToken, true);
                 if (overview) {
                     setGames(overview.games);
                     setStats({
@@ -277,13 +280,56 @@ export default function SuperAdminPage() {
         ? messages
         : messages.filter((m) => (m.status || 'new') === inboxFilter);
 
+    const pendingGames = games.filter((g) => g.moderationStatus === 'pending');
+    const filteredGames = games
+        .filter((g) => {
+            const status = g.moderationStatus || 'approved';
+            return gameFilter === 'all' ? true : status === gameFilter;
+        })
+        .sort((a, b) => {
+            const aPending = a.moderationStatus === 'pending' ? 0 : 1;
+            const bPending = b.moderationStatus === 'pending' ? 0 : 1;
+            return aPending - bPending;
+        });
+
     const activeListLength =
-        activeTab === 'games' ? games.length :
+        activeTab === 'games' ? filteredGames.length :
             activeTab === 'users' ? users.length :
                 activeTab === 'subscribers' ? subscribers.length :
                     activeTab === 'blogs' ? blogs.length :
                         activeTab === 'posts' ? posts.length :
                             filteredMessages.length;
+
+    const handleModerateGame = async (game: any, status: 'approved' | 'rejected') => {
+        if (!user || !game?.id) return;
+        let reason = '';
+        if (status === 'rejected') {
+            const input = window.prompt(`Optional rejection reason for "${game.title}":`, game.moderationReason || '');
+            if (input === null) return;
+            reason = input.trim();
+        }
+        setModeratingGameId(game.id);
+        try {
+            const idToken = await user.getIdToken();
+            const res = await moderateGameAction(idToken, game.id, status, reason);
+            if (res.success) {
+                setGames((prev) =>
+                    prev.map((item) =>
+                        item.id === game.id
+                            ? { ...item, moderationStatus: status, moderationReason: reason }
+                            : item
+                    )
+                );
+            } else {
+                alert(res.error || 'Failed to update game moderation status.');
+            }
+        } catch (err) {
+            console.error(err);
+            alert('Error updating moderation status.');
+        } finally {
+            setModeratingGameId(null);
+        }
+    };
 
     const handleSaveMessageStatus = async (m: any) => {
         if (!user) return;
@@ -371,6 +417,11 @@ export default function SuperAdminPage() {
                             <span className="ml-2 text-xs bg-white/10 px-2 py-0.5 rounded-full">
                                 {tabCounts[tab]}
                             </span>
+                            {tab === 'games' && pendingGames.length > 0 && (
+                                <span className="ml-1.5 text-[11px] bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-full font-semibold">
+                                    {pendingGames.length} pending
+                                </span>
+                            )}
                         </button>
                     ))}
                 </div>
@@ -412,44 +463,172 @@ export default function SuperAdminPage() {
 
                         {/* GAMES TABLE */}
                         {activeTab === 'games' && (
-                            <table className="w-full text-left text-sm">
-                                <thead className="bg-white/5 text-muted-foreground">
-                                    <tr>
-                                        <th className="p-4 uppercase">Game</th>
-                                        <th className="p-4 uppercase">Platform</th>
-                                        <th className="p-4 uppercase">Dev</th>
-                                        <th className="p-4 uppercase">Downloads</th>
-                                        <th className="p-4 uppercase">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="divide-y divide-white/5">
-                                    {getPaginatedData(games).map((game) => (
-                                        <tr key={game.id} className="hover:bg-white/5">
-                                            <td className="p-4 font-semibold">{game.title}</td>
-                                            <td className="p-4">{game.platform}</td>
-                                            <td className="p-4 text-white/70">{game.developer}</td>
-                                            <td className="p-4 text-emerald-400 font-mono">{game.downloadCount}</td>
-                                            <td className="p-4 flex gap-2">
-                                                <Link href={`/game/${game.id}`} target="_blank">
-                                                    <Button size="sm" variant="ghost">
-                                                        <ArrowUpRight className="w-4 h-4" />
-                                                    </Button>
-                                                </Link>
-                                                <Button size="sm" variant="danger" onClick={() => handleDeleteGame(game.id!, game.title)}>
-                                                    <Trash2 className="w-4 h-4" />
-                                                </Button>
-                                            </td>
-                                        </tr>
+                            <div className="space-y-4">
+                                {pendingGames.length > 0 && (
+                                    <div className="m-4 p-4 rounded-xl border border-amber-500/30 bg-amber-500/5 space-y-3">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <div className="flex items-center gap-2 text-amber-300 font-semibold text-sm">
+                                                <Clock className="w-4 h-4" />
+                                                Pending Creator Submissions ({pendingGames.length})
+                                            </div>
+                                            <span className="text-xs text-muted-foreground">Hidden from public until approved</span>
+                                        </div>
+                                        <div className="grid gap-3">
+                                            {pendingGames.map((game) => (
+                                                <div key={game.id} className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-3 rounded-lg bg-black/40 border border-white/10">
+                                                    <div className="space-y-1 min-w-0">
+                                                        <div className="font-semibold text-white truncate">{game.title}</div>
+                                                        <div className="text-xs text-muted-foreground flex flex-wrap gap-x-3 gap-y-1">
+                                                            <span>Dev: {game.developer || 'Unknown'}</span>
+                                                            <span>Platform: {game.platform || 'N/A'}</span>
+                                                            {game.submittedByEmail && <span>User: {game.submittedByEmail}</span>}
+                                                        </div>
+                                                        {(game.gameUrl || game.downloadLinkPC || game.downloadLinkAndroid) && (
+                                                            <div className="text-xs text-cyan-400 truncate">
+                                                                URL: {game.gameUrl || game.downloadLinkPC || game.downloadLinkAndroid}
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                                                        <Button
+                                                            size="sm"
+                                                            variant="primary"
+                                                            disabled={moderatingGameId === game.id}
+                                                            onClick={() => handleModerateGame(game, 'approved')}
+                                                            className="bg-emerald-600 hover:bg-emerald-500 text-white gap-1"
+                                                        >
+                                                            <Check className="w-3.5 h-3.5" />
+                                                            Approve & Live
+                                                        </Button>
+                                                        <Button
+                                                            size="sm"
+                                                            variant="outline"
+                                                            disabled={moderatingGameId === game.id}
+                                                            onClick={() => handleModerateGame(game, 'rejected')}
+                                                            className="border-red-500/40 text-red-400 hover:bg-red-500/10 gap-1"
+                                                        >
+                                                            <X className="w-3.5 h-3.5" />
+                                                            Reject
+                                                        </Button>
+                                                        <Link href={`/admin/edit/${game.id}`}>
+                                                            <Button size="sm" variant="secondary" title="Edit / Inspect">
+                                                                <Pencil className="w-3.5 h-3.5" />
+                                                            </Button>
+                                                        </Link>
+                                                        <Button size="sm" variant="danger" onClick={() => handleDeleteGame(game.id!, game.title)}>
+                                                            <Trash2 className="w-3.5 h-3.5" />
+                                                        </Button>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+
+                                <div className="px-4 pt-2 flex flex-wrap items-center gap-2">
+                                    {(['all', 'pending', 'approved', 'rejected'] as const).map((filterKey) => (
+                                        <button
+                                            key={filterKey}
+                                            type="button"
+                                            onClick={() => {
+                                                setGameFilter(filterKey);
+                                                setCurrentPage(1);
+                                            }}
+                                            className={`px-3 py-1.5 rounded-full text-xs font-medium capitalize border transition-colors ${
+                                                gameFilter === filterKey
+                                                    ? 'bg-primary/20 text-primary border-primary/40'
+                                                    : 'bg-white/5 text-muted-foreground border-white/10 hover:text-white'
+                                            }`}
+                                        >
+                                            {filterKey === 'pending' ? `pending (${pendingGames.length})` : filterKey}
+                                        </button>
                                     ))}
-                                    {games.length === 0 && (
+                                </div>
+
+                                <table className="w-full text-left text-sm">
+                                    <thead className="bg-white/5 text-muted-foreground">
                                         <tr>
-                                            <td colSpan={5} className="p-8 text-center text-muted-foreground">
-                                                No games found.
-                                            </td>
+                                            <th className="p-4 uppercase">Game</th>
+                                            <th className="p-4 uppercase">Status</th>
+                                            <th className="p-4 uppercase">Platform</th>
+                                            <th className="p-4 uppercase">Dev</th>
+                                            <th className="p-4 uppercase">Downloads</th>
+                                            <th className="p-4 uppercase">Action</th>
                                         </tr>
-                                    )}
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody className="divide-y divide-white/5">
+                                        {getPaginatedData(filteredGames).map((game) => {
+                                            const status = game.moderationStatus || 'approved';
+                                            return (
+                                            <tr key={game.id} className="hover:bg-white/5">
+                                                <td className="p-4">
+                                                    <div className="font-semibold">{game.title}</div>
+                                                    {game.submittedByEmail && status !== 'approved' && (
+                                                        <div className="text-xs text-muted-foreground">{game.submittedByEmail}</div>
+                                                    )}
+                                                </td>
+                                                <td className="p-4">
+                                                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border capitalize ${getStatusBadgeStyle(status)}`}>
+                                                        {status}
+                                                    </span>
+                                                </td>
+                                                <td className="p-4">{game.platform}</td>
+                                                <td className="p-4 text-white/70">{game.developer}</td>
+                                                <td className="p-4 text-emerald-400 font-mono">{game.downloadCount}</td>
+                                                <td className="p-4 flex flex-wrap gap-2">
+                                                    {status !== 'approved' && (
+                                                        <Button
+                                                            size="sm"
+                                                            variant="primary"
+                                                            disabled={moderatingGameId === game.id}
+                                                            onClick={() => handleModerateGame(game, 'approved')}
+                                                            className="bg-emerald-600 hover:bg-emerald-500 text-white"
+                                                            title="Approve & Publish"
+                                                        >
+                                                            <Check className="w-4 h-4" />
+                                                        </Button>
+                                                    )}
+                                                    {status === 'approved' && (
+                                                        <Link href={`/game/${game.id}`} target="_blank">
+                                                            <Button size="sm" variant="ghost" title="View Live Page">
+                                                                <ArrowUpRight className="w-4 h-4" />
+                                                            </Button>
+                                                        </Link>
+                                                    )}
+                                                    {status !== 'rejected' && (
+                                                        <Button
+                                                            size="sm"
+                                                            variant="outline"
+                                                            disabled={moderatingGameId === game.id}
+                                                            onClick={() => handleModerateGame(game, 'rejected')}
+                                                            className="border-amber-500/40 text-amber-300 hover:bg-amber-500/10"
+                                                            title="Unpublish / Reject"
+                                                        >
+                                                            <X className="w-4 h-4" />
+                                                        </Button>
+                                                    )}
+                                                    <Link href={`/admin/edit/${game.id}`}>
+                                                        <Button size="sm" variant="secondary" title="Edit Game">
+                                                            <Pencil className="w-4 h-4" />
+                                                        </Button>
+                                                    </Link>
+                                                    <Button size="sm" variant="danger" onClick={() => handleDeleteGame(game.id!, game.title)}>
+                                                        <Trash2 className="w-4 h-4" />
+                                                    </Button>
+                                                </td>
+                                            </tr>
+                                            );
+                                        })}
+                                        {filteredGames.length === 0 && (
+                                            <tr>
+                                                <td colSpan={6} className="p-8 text-center text-muted-foreground">
+                                                    No games found for this filter.
+                                                </td>
+                                            </tr>
+                                        )}
+                                    </tbody>
+                                </table>
+                            </div>
                         )}
 
                         {/* USERS TABLE */}

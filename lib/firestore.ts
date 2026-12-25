@@ -141,6 +141,12 @@ export interface Game {
     userId?: string; // Owner of the game
     updatedAt?: string;
 
+    // Moderation
+    moderationStatus?: 'approved' | 'pending' | 'rejected';
+    moderationReason?: string;
+    submittedByEmail?: string;
+    moderatedAt?: string;
+
     // Stats
     downloadCount?: number;
     rating?: number; // Average rating (0-5)

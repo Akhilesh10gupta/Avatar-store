@@ -136,24 +136,30 @@ export const getGameReviewsCached = async (gameId: string): Promise<Review[]> =>
     }
 };
 
-// Fetch all games (served from smart cache / fallback, always newest-first)
+// Legacy games without moderationStatus stay public/approved with zero DB migration
+export const isPublicApprovedGame = (game: Game | null | undefined): boolean =>
+    Boolean(game) && game!.moderationStatus !== 'pending' && game!.moderationStatus !== 'rejected';
+
+// Fetch all approved games (served from smart cache / fallback, always newest-first)
 export const getGamesAdmin = async (): Promise<Game[]> => {
     const games = await getAllGamesCached();
-    return sortGamesNewestFirst(games);
+    return sortGamesNewestFirst(games.filter(isPublicApprovedGame));
 };
 
-// Fetch top rated games (sorted in-memory, saves separate Firestore query)
+// Fetch top rated approved games (sorted in-memory, saves separate Firestore query)
 export const getTopRatedGamesAdmin = async (): Promise<Game[]> => {
     const games = await getAllGamesCached();
-    return [...games].sort((a, b) => {
-        const ratingA = a.rating || 0;
-        const ratingB = b.rating || 0;
-        if (ratingB !== ratingA) return ratingB - ratingA;
-        return (b.ratingCount || 0) - (a.ratingCount || 0);
-    });
+    return games
+        .filter(isPublicApprovedGame)
+        .sort((a, b) => {
+            const ratingA = a.rating || 0;
+            const ratingB = b.rating || 0;
+            if (ratingB !== ratingA) return ratingB - ratingA;
+            return (b.ratingCount || 0) - (a.ratingCount || 0);
+        });
 };
 
-// Fetch most downloaded catalog-visible games (filter hidden 3D games BEFORE slicing top 10)
+// Fetch most downloaded catalog-visible approved games (filter BEFORE slicing top 10)
 export const getMostDownloadedGamesAdmin = async (): Promise<Game[]> => {
     const games = await getAllGamesCached();
     return games
@@ -162,14 +168,14 @@ export const getMostDownloadedGamesAdmin = async (): Promise<Game[]> => {
         .slice(0, 10);
 };
 
-// Fetch single game by ID (finds in memory first; falls back to single doc or JSON backup)
+// Fetch single approved game by ID (finds in memory first; falls back to single doc or JSON backup)
 export const getGameByIdAdmin = cache(async (id: string): Promise<Game | null> => {
     if (!id) return null;
 
     // 1. Check in-memory cached list (Instant, 0 Firestore reads)
     const games = await getAllGamesCached();
     const found = games.find(g => g.id === id);
-    if (found) return found;
+    if (found) return isPublicApprovedGame(found) ? found : null;
 
     // 2. If not in cache (e.g. brand new game), query single doc
     try {
@@ -179,6 +185,9 @@ export const getGameByIdAdmin = cache(async (id: string): Promise<Game | null> =
                 id: doc.id,
                 ...convertTimestamps(doc.data())
             } as Game;
+            if (!isPublicApprovedGame(game)) {
+                return null;
+            }
             if (cachedGames && !cachedGames.some(g => g.id === game.id)) {
                 // Prepend newly discovered game & expire lambda RAM cache so next listing uses shared cache
                 cachedGames = [game, ...cachedGames];
@@ -262,7 +271,9 @@ const EMPTY_SYS_REQ = {
 };
 
 export const isCatalogVisibleGame = (game: Game): boolean =>
-    !game.hiddenFromHome && (!game.id || !STANDALONE_3D_ACTION_IDS.has(game.id));
+    isPublicApprovedGame(game) &&
+    !game.hiddenFromHome &&
+    (!game.id || !STANDALONE_3D_ACTION_IDS.has(game.id));
 
 /**
  * Strips heavy detail-only fields (screenshots, long descriptions, system specs, download links)
