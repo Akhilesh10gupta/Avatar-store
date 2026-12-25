@@ -56,7 +56,7 @@ export default function ShareGameButton({ gameId, title, platform }: ShareGameBu
             variant="outline"
             onClick={handleShare}
             aria-label={`Share ${title}`}
-            className="px-6 border-white/15 bg-white/5 hover:bg-white/10 text-white font-semibold flex items-center gap-2 cursor-pointer transition-colors"
+            className="px-4 sm:px-6 shrink-0 border-white/15 bg-white/5 hover:bg-white/10 text-white font-semibold flex items-center gap-2 cursor-pointer transition-colors"
         >
             {copied ? (
                 <>

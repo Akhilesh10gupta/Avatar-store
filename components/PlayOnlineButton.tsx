@@ -113,13 +113,13 @@ export default function PlayOnlineButton({
     }
 
     return (
-        <div className="flex flex-wrap gap-4">
+        <div className="contents sm:flex sm:flex-wrap sm:gap-4">
             <Button
                 size="lg"
                 onClick={handleScrollToPlayer}
-                className="px-8 shadow-lg shadow-cyan-500/25 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold border-none flex items-center gap-2 group animate-pulse hover:animate-none cursor-pointer"
+                className="flex-1 sm:flex-initial justify-center px-5 sm:px-8 shadow-lg shadow-cyan-500/25 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold border-none flex items-center gap-2 group animate-pulse hover:animate-none cursor-pointer"
             >
-                <Play className="w-5 h-5 fill-current" />
+                <Play className="w-5 h-5 fill-current shrink-0" />
                 Play Online (Instant)
             </Button>
 
@@ -128,6 +128,7 @@ export default function PlayOnlineButton({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={trackPlay}
+                className="hidden sm:inline-block"
             >
                 <Button
                     size="lg"

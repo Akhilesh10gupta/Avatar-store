@@ -255,7 +255,7 @@ export default async function GameDetails({ params }: { params: Promise<{ id: st
                         </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-4">
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-4">
                         {/* Instant Online Play Button - ONLY for Web Games or if explicitly enabled */}
                         {(game.platform === 'Web' || (game.webPlayUrl && game.platform !== 'Android' && game.platform !== 'PC')) && game.webPlayUrl && (
                             <PlayOnlineButton

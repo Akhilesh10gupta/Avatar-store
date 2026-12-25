@@ -332,7 +332,7 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
                             title="Theatre Mode"
                         >
                             <Gamepad2 className="w-3.5 h-3.5 text-primary" />
-                            <span className="hidden sm:inline">Theatre</span>
+                            <span>Theatre</span>
                         </Link>
                     )}
 
@@ -344,7 +344,7 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
                         className="p-2 px-2.5 sm:px-3 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs transition-colors border border-amber-400/30 flex items-center gap-1.5 font-semibold cursor-pointer"
                     >
                         <Dices className="w-3.5 h-3.5" />
-                        <span className="hidden sm:inline">Next Game</span>
+                        <span>Next<span className="hidden sm:inline"> Game</span></span>
                     </button>
 
                     {/* Fullscreen Toggle */}
