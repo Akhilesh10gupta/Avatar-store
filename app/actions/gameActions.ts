@@ -3,7 +3,7 @@
 import { revalidatePath, updateTag } from "next/cache";
 import { getGamesAdmin, getTopRatedGamesAdmin, getMostDownloadedGamesAdmin, getGameReviewsCached, getAllGamesCached, isPublicApprovedGame, updateCachedGameDownload, clearGamesCache } from "@/lib/firestore-admin";
 import { syncGamesBackup } from "@/lib/games-backup-sync";
-import { Review } from "@/lib/firestore";
+import { Game, Review } from "@/lib/firestore";
 
 export async function afterGameCatalogChanged(gameId: string) {
     updateTag('games');
@@ -313,6 +313,19 @@ export async function deleteGameAction(gameId: string, idToken: string) {
     }
 }
 
+function serializeGameDoc(id: string, data: Record<string, any> | undefined): Game {
+    const result: Record<string, any> = { id, ...(data || {}) };
+    for (const [key, val] of Object.entries(result)) {
+        if (val && typeof val.toDate === "function") {
+            result[key] = val.toDate().toISOString();
+        }
+    }
+    if (!result.createdAt) {
+        result.createdAt = new Date().toISOString();
+    }
+    return result as Game;
+}
+
 export async function getUserGamesAction(userId: string) {
     try {
         const { adminDb } = await import('@/lib/firebase-admin');
@@ -320,14 +333,9 @@ export async function getUserGamesAction(userId: string) {
             .where("userId", "==", userId)
             .get();
 
-        const games = snapshot.docs.map(doc => ({
-            id: doc.id,
-            ...doc.data(),
-            createdAt: (doc.data().createdAt?.toDate ? doc.data().createdAt.toDate().toISOString() : doc.data().createdAt) || new Date().toISOString(),
-            updatedAt: (doc.data().updatedAt?.toDate ? doc.data().updatedAt.toDate().toISOString() : doc.data().updatedAt),
-        } as any));
+        const games = snapshot.docs.map(doc => serializeGameDoc(doc.id, doc.data()));
 
-        return games.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        return games.sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
     } catch (error) {
         console.error("Error fetching user games:", error);
         return [];
@@ -353,13 +361,7 @@ export async function getGameByIdAction(gameId: string) {
         const doc = await adminDb.collection('games').doc(gameId).get();
         if (!doc.exists) return null;
 
-        const data = doc.data();
-        return {
-            id: doc.id,
-            ...data,
-            createdAt: (data?.createdAt?.toDate ? data.createdAt.toDate().toISOString() : data?.createdAt) || new Date().toISOString(),
-            updatedAt: (data?.updatedAt?.toDate ? data.updatedAt.toDate().toISOString() : data?.updatedAt)
-        } as any;
+        return serializeGameDoc(doc.id, doc.data());
     } catch (error) {
         console.error("Error fetching game by ID:", error);
         return null;

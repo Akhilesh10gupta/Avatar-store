@@ -44,11 +44,10 @@ const privateKey = process.env.FIREBASE_PRIVATE_KEY
 const convertTimestamps = (data) => {
     if (!data) return data;
     const result = { ...data };
-    if (result.createdAt && result.createdAt.toDate) {
-        result.createdAt = result.createdAt.toDate().toISOString();
-    }
-    if (result.updatedAt && result.updatedAt.toDate) {
-        result.updatedAt = result.updatedAt.toDate().toISOString();
+    for (const [key, val] of Object.entries(result)) {
+        if (val && typeof val.toDate === 'function') {
+            result[key] = val.toDate().toISOString();
+        }
     }
     return result;
 };

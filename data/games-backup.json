@@ -127,10 +127,7 @@
     "ratingCount": 1,
     "fileSize": "Instant Browser Play",
     "developer": "Muhammad Yousuf (karachirush.netlify.app)",
-    "moderatedAt": {
-      "_seconds": 1798219203,
-      "_nanoseconds": 170000000
-    },
+    "moderatedAt": "2026-12-25T17:20:03.170Z",
     "downloadCount": 0,
     "openInNewTab": false
   },
@@ -238,7 +235,7 @@
     "cardImage": "/media/cards/UN2VHBBnuBwJuYMvryqQ.webp",
     "coverImage": "/media/covers/UN2VHBBnuBwJuYMvryqQ.webp",
     "updatedAt": "2026-12-24T11:33:09.084Z",
-    "downloadCount": 17284
+    "downloadCount": 17334
   },
   {
     "id": "hanakakusen-3d",
@@ -503,7 +500,7 @@
     "cardImage": "/media/cards/HaO0eEvQXKNuflaYyG2v.webp",
     "coverImage": "/media/covers/HaO0eEvQXKNuflaYyG2v.webp",
     "updatedAt": "2026-12-24T11:33:11.892Z",
-    "downloadCount": 1471
+    "downloadCount": 1481
   },
   {
     "id": "JwufsbLqsWoQkume00YE",
@@ -882,7 +879,7 @@
     "cardImage": "/media/cards/fmuNyDOxgIIuRUxwnu2g.webp",
     "coverImage": "/media/covers/fmuNyDOxgIIuRUxwnu2g.webp",
     "updatedAt": "2026-12-24T11:33:17.593Z",
-    "downloadCount": 6087
+    "downloadCount": 6107
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -1040,7 +1037,7 @@
     "cardImage": "/media/cards/EvHSENESyfYIWjlPY08v.webp",
     "coverImage": "/media/covers/EvHSENESyfYIWjlPY08v.webp",
     "updatedAt": "2026-12-24T11:33:24.082Z",
-    "downloadCount": 7175
+    "downloadCount": 7185
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -1663,7 +1660,7 @@
     "cardImage": "/media/cards/P1Om9hepxzXO7QOXBkpV.webp",
     "coverImage": "/media/covers/P1Om9hepxzXO7QOXBkpV.webp",
     "updatedAt": "2026-12-24T11:33:31.231Z",
-    "downloadCount": 1753
+    "downloadCount": 1773
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -1704,7 +1701,7 @@
       "/media/screenshots/oknEptGv2ee4u1xv1h9y_1.webp"
     ],
     "updatedAt": "2026-12-24T11:33:26.945Z",
-    "downloadCount": 5198
+    "downloadCount": 5218
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1782,7 +1779,7 @@
     "cardImage": "/media/cards/x6U2Q0XgzU7yNIX5CeHS.webp",
     "coverImage": "/media/covers/x6U2Q0XgzU7yNIX5CeHS.webp",
     "updatedAt": "2026-12-24T11:33:29.792Z",
-    "downloadCount": 2065
+    "downloadCount": 2075
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1963,7 +1960,7 @@
     "cardImage": "/media/cards/kVOpCNPq4GZGR2Ge59bI.webp",
     "coverImage": "/media/covers/kVOpCNPq4GZGR2Ge59bI.webp",
     "updatedAt": "2026-12-24T11:33:33.358Z",
-    "downloadCount": 39001
+    "downloadCount": 39011
   },
   {
     "id": "crt-city-80s-open-world",
@@ -2238,7 +2235,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 8765
+    "downloadCount": 8775
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -2763,7 +2760,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 19202
+    "downloadCount": 19212
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",

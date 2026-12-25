@@ -10,15 +10,14 @@ const GAMES_COLLECTION = "games";
 // Fallback games loaded from offline JSON backup
 const fallbackGames: Game[] = (fallbackGamesRaw as unknown as Game[]);
 
-// Helper to convert Firestore timestamp to ISO string
+// Helper to convert all Firestore Timestamp fields to plain ISO strings for Server -> Client serialization
 const convertTimestamps = (data: any) => {
     if (!data) return data;
-    const result = { ...data };
-    if (result.createdAt && result.createdAt.toDate) {
-        result.createdAt = result.createdAt.toDate().toISOString();
-    }
-    if (result.updatedAt && result.updatedAt.toDate) {
-        result.updatedAt = result.updatedAt.toDate().toISOString();
+    const result: Record<string, any> = { ...data };
+    for (const [key, val] of Object.entries(result)) {
+        if (val && typeof (val as any).toDate === "function") {
+            result[key] = (val as any).toDate().toISOString();
+        }
     }
     return result;
 };
