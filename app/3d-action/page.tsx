@@ -20,6 +20,8 @@ export const metadata: Metadata = {
     'Ruin Circuit game online',
     'Formula Racer browser game',
     'Kitewake GP Iron Skies',
+    'Fall Line 3D ski snowboard game',
+    'Fuji Drift browser game',
     'free online games India',
     'AvatarPlay',
   ],

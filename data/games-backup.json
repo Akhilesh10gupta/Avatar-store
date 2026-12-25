@@ -29,7 +29,7 @@
     "developer": "Apex Velocity Studios",
     "updatedAt": "2026-11-28T11:20:30.549Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 921
+    "downloadCount": 931
   },
   {
     "id": "tactical-infiltrator-3d",
@@ -96,6 +96,72 @@
     "updatedAt": "2026-12-20T09:24:41.255Z"
   },
   {
+    "id": "fuji-drift-3d",
+    "cardImage": "/games/fuji-drift-card.webp",
+    "webPlayUrl": "https://fuji-drift.diffusion-0070.chatgpt.site/",
+    "releaseDate": "2026-12-25",
+    "icon": "/games/fuji-drift-card.webp",
+    "rating": 4.8,
+    "description": "# Fuji Drift: North Shore – Free 3D Mountain Circuit Drift Game\n\nSlide a retro Japanese sports coupe through scenic cedar switchbacks and cherry-blossom lakeside bends on a **3.56 km Mount Fuji circuit** in **Fuji Drift: North Shore**!\n\n## Key Features\n- **3.56 km Loop Track:** High-speed touge hairpins, gravel shoulders, and Mount Fuji lakeside views.\n- **Tuned Drift Physics & Nitro:** Feather throttle, kick the handbrake, and fire nitro boosts out of tight exits.\n- **Live Leaderboard:** Set your fastest lap time right inside your desktop browser with zero installs.\n\n**Desktop Keyboard Controls:**\n- `W` / `↑`: Accelerate | `S` / `↓`: Brake / Reverse\n- `A` / `D` or `←` / `→`: Steer\n- `Space`: Handbrake | `Shift`: Nitro | `Z + W`: 70% Throttle | `R`: Reset Car\n\n**Creator Credit:** Developed by **Diffusion Studio** — open-source project at [github.com/diffusionstudio/fuji-drift](https://github.com/diffusionstudio/fuji-drift).",
+    "hiddenFromHome": true,
+    "mobileOrientation": "landscape",
+    "ratingCount": 1,
+    "title": "Fuji Drift: North Shore – Play Free 3D Drift Game Online",
+    "screenshots": [
+      "/games/fuji-drift-cover.webp"
+    ],
+    "systemRequirements": {
+      "memory": "4 GB RAM",
+      "os": "Desktop Chrome / Edge / Firefox",
+      "graphics": "WebGL 2.0 GPU",
+      "storage": "0 MB (No Download)",
+      "processor": "Dual Core+ CPU"
+    },
+    "fileSize": "Instant Browser Play (Desktop)",
+    "price": "Free",
+    "coverImage": "/games/fuji-drift-cover.webp",
+    "genre": "3D Mountain Drift Racing",
+    "developer": "Diffusion Studio (github.com/diffusionstudio/fuji-drift)",
+    "downloadCount": 0,
+    "openInNewTab": false,
+    "createdAt": "2026-12-25T11:19:19.059Z",
+    "platform": "Web",
+    "updatedAt": "2026-12-25T11:19:19.059Z"
+  },
+  {
+    "id": "fall-line-3d",
+    "cardImage": "/games/fall-line-card.webp",
+    "webPlayUrl": "https://play-fall-line.vercel.app/",
+    "releaseDate": "2026-12-25",
+    "icon": "/games/fall-line-card.webp",
+    "rating": 4.9,
+    "description": "# Fall Line – Free 3D Ski & Snowboard Racing Game Online\n\nCarve fresh tracks down **Tsering Ri (6,230 m)** in **Fall Line**, a breathtaking Three.js WebGL alpine ski and snowboard racing game playable directly in your browser with zero downloads!\n\n## Key Features\n- **Skis or Snowboard:** Switch instantly between skis and snowboard modes before dropping in down the Himalayan ridge.\n- **47-Gate Slalom & Free Ride:** Attack technical slalom gates against the clock or carve freely down powdery slopes.\n- **Ghost Run Racing:** Compete against the shimmering blue ghost of your best run to shave seconds off your line.\n- **Desktop & Mobile Ready:** Smooth touch controls on mobile and responsive keyboard carving on PC.\n\n**Controls:** `W` / Arrow Keys to Drop In & Carve, `B` to swap Skis/Snowboard, `T` Gate Race, `G` Ghost Race, `Esc` Controls.\n\n**Creator Credit:** Built by the independent creator of [play-fall-line.vercel.app](https://play-fall-line.vercel.app/).",
+    "hiddenFromHome": true,
+    "mobileOrientation": "landscape",
+    "ratingCount": 1,
+    "title": "Fall Line – Play Free 3D Ski & Snowboard Racing Online",
+    "platform": "Web",
+    "screenshots": [
+      "/games/fall-line-cover.webp"
+    ],
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Windows / macOS / Android / iOS Browser",
+      "graphics": "WebGL 2.0",
+      "storage": "0 MB (No Download)",
+      "processor": "Any modern CPU"
+    },
+    "fileSize": "Instant Browser Play",
+    "price": "Free",
+    "coverImage": "/games/fall-line-cover.webp",
+    "genre": "3D Alpine Ski & Snowboard Racing",
+    "developer": "Fall Line Indie Dev (play-fall-line.vercel.app)",
+    "downloadCount": 0,
+    "openInNewTab": false,
+    "createdAt": "2026-12-25T11:19:19.059Z",
+    "updatedAt": "2026-12-25T11:19:19.059Z"
+  },
+  {
     "id": "UN2VHBBnuBwJuYMvryqQ",
     "title": "Delivery Kalesh",
     "description": "Play Delivery Kalesh online free in your browser with zero downloads! Hop onto a scooter in chaotic Bengaluru traffic and battle rival delivery riders in Road Rash-style 3D combat racing across Race and Deathmatch modes—solo against bots or in online multiplayer rooms.\n\nGrab parcels, knock rivals off their scooters, unleash hilarious desi powerups, and make the drop before anyone else right inside AvatarPlay.in.\n\n## Game Features\n- Fast 3D Bengaluru scooter combat racing with Day/Night and Traffic toggles\n- Race & Deathmatch modes supporting both solo Bot chaos and Online Multiplayer room codes\n- 9 chaotic desi powerups including Garam Chai, Hawai Chappal, Sutli Bomb, Nimbu Mirchi, Diwali ki Rocket, and more\n- Auto-detected mobile touch controls (Buttons or Joystick steering) and adaptive mobile FPS optimization\n\n## How to Play\n- **Desktop:** Use Arrow Keys or WASD to ride and steer, **Space** to punch rivals, and powerup keys to attack\n- **Mobile (Landscape Best):** Choose Buttons (`<` / `>`) or Joystick steering, use **BRAKE**, **PUNCH**, and **Powerup** buttons while steering through traffic\n\n## Credits\nCreated by **nlsbhh (@nlsbhh)**. Embedded from the official release at deliverykalesh.in.",
@@ -133,7 +199,7 @@
     "cardImage": "/media/cards/UN2VHBBnuBwJuYMvryqQ.webp",
     "coverImage": "/media/covers/UN2VHBBnuBwJuYMvryqQ.webp",
     "updatedAt": "2026-12-24T11:33:09.084Z",
-    "downloadCount": 882
+    "downloadCount": 15544
   },
   {
     "id": "hanakakusen-3d",
@@ -207,7 +273,7 @@
     "downloadLink": "",
     "developer": "Prithvi Bharadwaj (@PrithviBtw)",
     "openInNewTab": false,
-    "downloadCount": 1
+    "downloadCount": 12
   },
   {
     "id": "mudvolt-3d",
@@ -244,7 +310,7 @@
     "downloadLink": "",
     "developer": "Mudvolt Indie Studio",
     "openInNewTab": false,
-    "downloadCount": 9
+    "downloadCount": 35
   },
   {
     "id": "low-sun-3d",
@@ -281,7 +347,7 @@
     "downloadLink": "",
     "developer": "Low Sun Indie Dev",
     "openInNewTab": false,
-    "downloadCount": 15
+    "downloadCount": 27
   },
   {
     "id": "qx7dnxREad4uR7rv3oJc",
@@ -318,10 +384,10 @@
     "createdAt": "2026-12-23T04:47:14.163Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 221,
     "cardImage": "/media/cards/qx7dnxREad4uR7rv3oJc.webp",
     "coverImage": "/media/covers/qx7dnxREad4uR7rv3oJc.webp",
-    "updatedAt": "2026-12-24T11:33:10.475Z"
+    "updatedAt": "2026-12-24T11:33:10.475Z",
+    "downloadCount": 655
   },
   {
     "id": "game-gacha-3d-claw-machine",
@@ -358,7 +424,7 @@
     "updatedAt": "2026-12-22T14:42:20.559Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 1
+    "downloadCount": 8
   },
   {
     "id": "HaO0eEvQXKNuflaYyG2v",
@@ -395,10 +461,10 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 962,
     "cardImage": "/media/cards/HaO0eEvQXKNuflaYyG2v.webp",
     "coverImage": "/media/covers/HaO0eEvQXKNuflaYyG2v.webp",
-    "updatedAt": "2026-12-24T11:33:11.892Z"
+    "updatedAt": "2026-12-24T11:33:11.892Z",
+    "downloadCount": 1331
   },
   {
     "id": "JwufsbLqsWoQkume00YE",
@@ -435,10 +501,10 @@
     "ratingCount": 1,
     "developer": "Ricky (Ricky97)",
     "mobileOrientation": "landscape",
-    "downloadCount": 1186,
     "cardImage": "/media/cards/JwufsbLqsWoQkume00YE.webp",
     "coverImage": "/media/covers/JwufsbLqsWoQkume00YE.webp",
-    "updatedAt": "2026-12-24T11:33:13.316Z"
+    "updatedAt": "2026-12-24T11:33:13.316Z",
+    "downloadCount": 1438
   },
   {
     "id": "ruin-circuit-3d",
@@ -470,7 +536,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-20T09:13:42.522Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 18451
+    "downloadCount": 18494
   },
   {
     "id": "kitewake-gp-3d",
@@ -502,7 +568,7 @@
     "rating": 4.901666666666667,
     "ratingCount": 60,
     "mobileOrientation": "landscape",
-    "downloadCount": 15364
+    "downloadCount": 15445
   },
   {
     "id": "formula-racer-3d",
@@ -533,7 +599,7 @@
     "developer": "Mindblown Studio",
     "openInNewTab": true,
     "updatedAt": "2026-12-20T09:13:42.522Z",
-    "downloadCount": 24101
+    "downloadCount": 24102
   },
   {
     "id": "E54qlj9nPpj0gQB5XSCQ",
@@ -570,10 +636,10 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 4819,
     "cardImage": "/media/cards/E54qlj9nPpj0gQB5XSCQ.webp",
     "coverImage": "/media/covers/E54qlj9nPpj0gQB5XSCQ.webp",
-    "updatedAt": "2026-12-24T11:33:14.763Z"
+    "updatedAt": "2026-12-24T11:33:14.763Z",
+    "downloadCount": 5699
   },
   {
     "id": "hZYrC0hPPgQn37v8aFof",
@@ -610,10 +676,10 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 530,
     "cardImage": "/media/cards/hZYrC0hPPgQn37v8aFof.webp",
     "coverImage": "/media/covers/hZYrC0hPPgQn37v8aFof.webp",
-    "updatedAt": "2026-12-24T11:33:16.181Z"
+    "updatedAt": "2026-12-24T11:33:16.181Z",
+    "downloadCount": 683
   },
   {
     "id": "aegis-3d",
@@ -645,7 +711,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-19T07:17:52.764Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 21596
+    "downloadCount": 21626
   },
   {
     "id": "summit-rumble-3d",
@@ -774,10 +840,10 @@
     "webPlayUrl": "https://mankiraat.com/",
     "webPlayUrlAlternate": "",
     "openInNewTab": true,
-    "downloadCount": 4812,
     "cardImage": "/media/cards/fmuNyDOxgIIuRUxwnu2g.webp",
     "coverImage": "/media/covers/fmuNyDOxgIIuRUxwnu2g.webp",
-    "updatedAt": "2026-12-24T11:33:17.593Z"
+    "updatedAt": "2026-12-24T11:33:17.593Z",
+    "downloadCount": 5767
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -814,10 +880,10 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 1723,
     "cardImage": "/media/cards/B5jVnWstVQzs6KiQJp11.webp",
     "coverImage": "/media/covers/B5jVnWstVQzs6KiQJp11.webp",
-    "updatedAt": "2026-12-24T11:33:19.070Z"
+    "updatedAt": "2026-12-24T11:33:19.070Z",
+    "downloadCount": 2131
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -853,10 +919,10 @@
     "createdAt": "2026-12-17T07:44:26.515Z",
     "rating": 5,
     "ratingCount": 1,
-    "downloadCount": 204,
     "cardImage": "/media/cards/94SBd2U4JYEJVLaZRSuj.webp",
     "coverImage": "/media/covers/94SBd2U4JYEJVLaZRSuj.webp",
-    "updatedAt": "2026-12-24T11:33:20.556Z"
+    "updatedAt": "2026-12-24T11:33:20.556Z",
+    "downloadCount": 247
   },
   {
     "id": "UOMftvLObo1GuTDiMfHo",
@@ -893,10 +959,10 @@
     "ratingCount": 1,
     "openInNewTab": false,
     "mobileOrientation": "landscape",
-    "downloadCount": 1991,
     "cardImage": "/media/cards/UOMftvLObo1GuTDiMfHo.webp",
     "coverImage": "/media/covers/UOMftvLObo1GuTDiMfHo.webp",
-    "updatedAt": "2026-12-24T11:33:22.016Z"
+    "updatedAt": "2026-12-24T11:33:22.016Z",
+    "downloadCount": 2160
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -932,10 +998,10 @@
     "rating": 4.5,
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 6595,
     "cardImage": "/media/cards/EvHSENESyfYIWjlPY08v.webp",
     "coverImage": "/media/covers/EvHSENESyfYIWjlPY08v.webp",
-    "updatedAt": "2026-12-24T11:33:24.082Z"
+    "updatedAt": "2026-12-24T11:33:24.082Z",
+    "downloadCount": 7065
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -971,10 +1037,10 @@
     "description": "Swingverse (formerly Swing City & 2.5D) lets you swing between city towers, race the clock, and explore free online!\n\nPlay Swingverse online for free on AvatarPlay. Built by @earthtojake (swingverse.app), this thrilling 3D/2.5D aerial parkour and grapple-swinging browser game drops you into a painted sunset metropolis full of skyscrapers, river bridges, and rooftop lines.\n\nWhether you searched for Swingverse game, Swingverse app, Swing City, or 2.5D City Swing, you can launch and play directly in your browser with zero downloads or installs required.\n\nKey Features of Swingverse (2.5D City Swing):\n- Official Swingverse Experience: Explore the painted sunset city or challenge yourself in race-the-clock time trials.\n- Smooth Grapple & Swing Physics: Chain high-speed line swings between towers and glide across the skyline.\n- Zero Downloads Needed: Play Swingverse online instantly on desktop or mobile browsers.\n- Free Roam & Speedruns: Discover hidden rooftop routes and set personal best lap records.\n\nHow to Play Swingverse Online:\n1. Click \"Launch in New Tab\" to open Swingverse (swingverse.app) in full-screen browser mode.\n2. Desktop Controls: Use WASD to move, Shift to sprint, Space to jump, and hold E (or click) to grapple & swing.\n3. Mobile Controls: Use the on-screen touch controls to steer, jump, and swing across buildings.\n\nPlay Swingverse (Swing City / 2.5D City Swing) free online on AvatarPlay.in!",
     "developer": "EarthToJake (Swingverse)",
     "title": "Swingverse (2.5D City Swing)",
-    "downloadCount": 1645,
     "cardImage": "/media/cards/7LKg2ml1XavPRdfC2KFl.webp",
     "coverImage": "/media/covers/7LKg2ml1XavPRdfC2KFl.webp",
-    "updatedAt": "2026-12-24T11:33:25.531Z"
+    "updatedAt": "2026-12-24T11:33:25.531Z",
+    "downloadCount": 1741
   },
   {
     "id": "browser-gp-3d",
@@ -1006,7 +1072,7 @@
     "rating": 4.900719424460432,
     "ratingCount": 139,
     "mobileOrientation": "landscape",
-    "downloadCount": 32183
+    "downloadCount": 32218
   },
   {
     "id": "venge-io",
@@ -1038,7 +1104,7 @@
     "rating": 4.900473933649289,
     "ratingCount": 211,
     "mobileOrientation": "landscape",
-    "downloadCount": 26470
+    "downloadCount": 26476
   },
   {
     "id": "metro-city-crime-3d",
@@ -1136,10 +1202,10 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "portrait",
-    "downloadCount": 1422,
     "cardImage": "/media/cards/pfwTG4AXZeXta5S9nvBz.webp",
     "coverImage": "/media/covers/pfwTG4AXZeXta5S9nvBz.webp",
-    "updatedAt": "2026-12-24T11:33:31.951Z"
+    "updatedAt": "2026-12-24T11:33:31.951Z",
+    "downloadCount": 1705
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -1264,7 +1330,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 49321
+    "downloadCount": 49331
   },
   {
     "id": "storm-race-3d",
@@ -1328,7 +1394,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 95480
+    "downloadCount": 95498
   },
   {
     "id": "shopify-skate-3d",
@@ -1392,7 +1458,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 54274
+    "downloadCount": 54291
   },
   {
     "id": "outpost-horizon-3d",
@@ -1424,7 +1490,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 44186
+    "downloadCount": 44188
   },
   {
     "id": "grandprem-io",
@@ -1456,7 +1522,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 68450
+    "downloadCount": 68463
   },
   {
     "id": "dirtbound-3d",
@@ -1555,10 +1621,10 @@
     "rating": 4,
     "ratingCount": 1,
     "mobileOrientation": "portrait",
-    "downloadCount": 1462,
     "cardImage": "/media/cards/P1Om9hepxzXO7QOXBkpV.webp",
     "coverImage": "/media/covers/P1Om9hepxzXO7QOXBkpV.webp",
-    "updatedAt": "2026-12-24T11:33:31.231Z"
+    "updatedAt": "2026-12-24T11:33:31.231Z",
+    "downloadCount": 1683
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -1593,13 +1659,13 @@
     "rating": 3,
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 4363,
     "cardImage": "/media/cards/oknEptGv2ee4u1xv1h9y.webp",
     "coverImage": "/media/covers/oknEptGv2ee4u1xv1h9y.webp",
     "screenshots": [
       "/media/screenshots/oknEptGv2ee4u1xv1h9y_1.webp"
     ],
-    "updatedAt": "2026-12-24T11:33:26.945Z"
+    "updatedAt": "2026-12-24T11:33:26.945Z",
+    "downloadCount": 5048
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1635,10 +1701,10 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 1509,
     "cardImage": "/media/cards/nbWIq2EqjCH6e7ow7g8L.webp",
     "coverImage": "/media/covers/nbWIq2EqjCH6e7ow7g8L.webp",
-    "updatedAt": "2026-12-24T11:33:28.351Z"
+    "updatedAt": "2026-12-24T11:33:28.351Z",
+    "downloadCount": 1554
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -1674,10 +1740,10 @@
     "rating": 0,
     "ratingCount": 0,
     "mobileOrientation": "landscape",
-    "downloadCount": 1734,
     "cardImage": "/media/cards/x6U2Q0XgzU7yNIX5CeHS.webp",
     "coverImage": "/media/covers/x6U2Q0XgzU7yNIX5CeHS.webp",
-    "updatedAt": "2026-12-24T11:33:29.792Z"
+    "updatedAt": "2026-12-24T11:33:29.792Z",
+    "downloadCount": 1975
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1745,10 +1811,10 @@
     "gameplayVideo": "https://www.instagram.com/reel/DgXZ1MUhuzH/?utm_source=ig_web_copy_link",
     "ratingCount": 2,
     "mobileOrientation": "landscape",
-    "downloadCount": 601,
     "cardImage": "/media/cards/ocoPWLq4tQMWnWMJNFcn.webp",
     "coverImage": "/media/covers/ocoPWLq4tQMWnWMJNFcn.webp",
-    "updatedAt": "2026-12-24T11:33:30.521Z"
+    "updatedAt": "2026-12-24T11:33:30.521Z",
+    "downloadCount": 736
   },
   {
     "id": "urban-syndicate-3d",
@@ -1816,10 +1882,10 @@
     "rating": 5,
     "ratingCount": 1,
     "mobileOrientation": "landscape",
-    "downloadCount": 1161,
     "cardImage": "/media/cards/gpfgei86yVVsKgMMQ8z2.webp",
     "coverImage": "/media/covers/gpfgei86yVVsKgMMQ8z2.webp",
-    "updatedAt": "2026-12-24T11:33:32.642Z"
+    "updatedAt": "2026-12-24T11:33:32.642Z",
+    "downloadCount": 1423
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -1855,10 +1921,10 @@
     "webPlayUrl": "https://www.sankibytes.com/games/hit-machar/",
     "webPlayUrlAlternate": "https://www.sankibytes.com/games/hit-machar/",
     "mobileOrientation": "portrait",
-    "downloadCount": 36860,
     "cardImage": "/media/cards/kVOpCNPq4GZGR2Ge59bI.webp",
     "coverImage": "/media/covers/kVOpCNPq4GZGR2Ge59bI.webp",
-    "updatedAt": "2026-12-24T11:33:33.358Z"
+    "updatedAt": "2026-12-24T11:33:33.358Z",
+    "downloadCount": 38621
   },
   {
     "id": "crt-city-80s-open-world",
@@ -1890,7 +1956,7 @@
     "hiddenFromHome": true,
     "updatedAt": "2026-11-27T17:35:00.319Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 829
+    "downloadCount": 842
   },
   {
     "id": "CyMWSp2jGoOqqDiCTXL6",
@@ -1928,7 +1994,7 @@
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
     "mobileOrientation": "landscape",
-    "downloadCount": 2215
+    "downloadCount": 2445
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -1967,7 +2033,7 @@
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
     "mobileOrientation": "portrait",
-    "downloadCount": 346
+    "downloadCount": 400
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -2006,7 +2072,7 @@
     "coverImage": "/media/zlftgemokcxpceoe5zhp.webp",
     "icon": "/media/gjus6oicy42zmz0yrslh.webp",
     "mobileOrientation": "portrait",
-    "downloadCount": 142
+    "downloadCount": 151
   },
   {
     "id": "1uNUytvSOSHekmB88aGp",
@@ -2048,7 +2114,7 @@
       "/media/zzc2zdyiq28ryqocr9yl.webp",
       "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
-    "downloadCount": 1820
+    "downloadCount": 1847
   },
   {
     "id": "BjFDTUCHIOppFD87xcqb",
@@ -2090,7 +2156,7 @@
     },
     "updatedAt": "2026-11-05T17:00:17.615Z",
     "cardImage": "/media/vbczddccowjakorbywno.webp",
-    "downloadCount": 186
+    "downloadCount": 189
   },
   {
     "id": "YotyCfjOlFnJf3qqbylV",
@@ -2133,7 +2199,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 7642
+    "downloadCount": 8625
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -2172,7 +2238,7 @@
       "/media/kmeoa7ddnd6i2slttedl.webp",
       "/media/gql2mmhlu4lgdsnkkpr4.webp"
     ],
-    "downloadCount": 129
+    "downloadCount": 131
   },
   {
     "id": "Bfxpkwzo4bteIXM5JVpv",
@@ -2211,7 +2277,7 @@
       "/media/hiqxrjssvrvwyukdowhb.webp",
       "/media/re3wbxnnimksldbj99p3.webp"
     ],
-    "downloadCount": 2931
+    "downloadCount": 2944
   },
   {
     "id": "tRRr9gRx9nXLvmVTE1lK",
@@ -2288,7 +2354,7 @@
     "cardImage": "/media/brvzrihgoref6tfv6mnj.webp",
     "coverImage": "/media/h8fhktovoej5lclowx3y.webp",
     "icon": "/media/zyjhoz4dlwquf3uwz8ip.webp",
-    "downloadCount": 2782
+    "downloadCount": 2789
   },
   {
     "id": "GCpsTTv5MGjCpMw00zKD",
@@ -2324,7 +2390,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11848
+    "downloadCount": 11938
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -2360,7 +2426,7 @@
     "cardImage": "/media/iwz7hsfd0zv7s7vssunv.webp",
     "coverImage": "/media/zra7ijufic8wwr4tygk8.webp",
     "icon": "/media/mnd94osicpzhy4gxnzot.webp",
-    "downloadCount": 827
+    "downloadCount": 829
   },
   {
     "id": "1Ki48bfEqATM0hoFBeWI",
@@ -2396,7 +2462,7 @@
     "cardImage": "/media/qjvdewwznfwgl4fn42yo.webp",
     "coverImage": "/media/v2zzn2nla9ffsvcvrv94.webp",
     "icon": "/media/gvwdkmex2yfmpss0ncyt.webp",
-    "downloadCount": 358
+    "downloadCount": 380
   },
   {
     "id": "dNVow4cY9rOo8T1Mdzij",
@@ -2470,7 +2536,7 @@
     "cardImage": "/media/grpisduxymc8uh6v0du3.webp",
     "coverImage": "/media/ykwg236spu42u5dwcyyk.webp",
     "icon": "/media/ni6lexka3ne0mdma0fv4.webp",
-    "downloadCount": 965
+    "downloadCount": 1001
   },
   {
     "id": "v0iLnYnxGTNhALMb1kvY",
@@ -2505,7 +2571,7 @@
     "updatedAt": "2026-07-16T05:26:43.112Z",
     "coverImage": "/media/blhzt5amoekqbcsjjane.webp",
     "icon": "/media/jwtxxiiuclbrbcq8kmk7.webp",
-    "downloadCount": 684
+    "downloadCount": 708
   },
   {
     "id": "4afYRLkLvG6DmmktCg3Q",
@@ -2543,7 +2609,7 @@
       "/media/wvxjwtncdiywc1fxtje0.webp",
       "/media/g4guywww2nqcamq9pvcx.webp"
     ],
-    "downloadCount": 1160
+    "downloadCount": 1203
   },
   {
     "id": "YPa6yiIhGAFoT73KzVKF",
@@ -2583,7 +2649,7 @@
       "/media/toszxg5ldkyqvsw0cjmp.webp",
       "/media/odduittm0fvvfbwua8uv.webp"
     ],
-    "downloadCount": 5428
+    "downloadCount": 5447
   },
   {
     "id": "nTbxEaazWzjtdOrXTtL5",
@@ -2658,7 +2724,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 19000
+    "downloadCount": 19172
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
@@ -2697,7 +2763,7 @@
       "/media/fe57u31rneq3dejla0lj.webp",
       "/media/sjhws6cnxwothjqh7jvn.webp"
     ],
-    "downloadCount": 505
+    "downloadCount": 516
   },
   {
     "id": "uAsn0rDV1GPJGElQMOeD",
@@ -2732,7 +2798,7 @@
     "ratingCount": 5,
     "coverImage": "/media/hdf3fvkbz9qm99tqfxtw.webp",
     "icon": "/media/gvp5qbqqzbknoav425yb.webp",
-    "downloadCount": 951
+    "downloadCount": 953
   },
   {
     "id": "9hGOLHCGUVwBzlfoqfIp",
@@ -2767,7 +2833,7 @@
     "updatedAt": "2026-07-16T05:24:41.277Z",
     "coverImage": "/media/zt1upzjdlie4huz9a7gf.webp",
     "icon": "/media/fju1fohfpgwr3bb6tlgn.webp",
-    "downloadCount": 2384
+    "downloadCount": 2395
   },
   {
     "id": "GyebY17hD7xyv9EpWZOo",
@@ -2804,6 +2870,6 @@
     "screenshots": [
       "/media/rxf66jem143xqull2tyy.webp"
     ],
-    "downloadCount": 1451
+    "downloadCount": 1456
   }
 ]
