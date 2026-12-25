@@ -260,6 +260,7 @@ const STANDALONE_3D_ACTION_IDS = new Set([
     "hanakakusen-3d",
     "fall-line-3d",
     "fuji-drift-3d",
+    "karachi-rush-3d",
 ]);
 
 const EMPTY_SYS_REQ = {

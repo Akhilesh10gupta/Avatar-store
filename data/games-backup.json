@@ -96,6 +96,45 @@
     "updatedAt": "2026-12-20T09:24:41.255Z"
   },
   {
+    "id": "karachi-rush-3d",
+    "cardImage": "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@main/cards/1798198990755_b224b5b290.webp",
+    "submittedByEmail": "muhammadyousuf7465@gmail.com",
+    "webPlayUrl": "https://karachirush.netlify.app/",
+    "icon": "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@main/icons/1798198992754_438dc25959.webp",
+    "rating": 4.8,
+    "description": "# Karachi Rush – Free 3D Scooter Racing & Street Action Online\n\nTear through bustling **Karachi** streets from **Saddar to Sea View** in **Karachi Rush**, a fast-paced 3D WebGL scooter racing and street brawl game playable instantly in your browser with zero downloads!\n\n## Key Features\n- **Two Action Modes:** Race against the clock in **Delivery Race** or cause chaos in **Street Brawl** along real Karachi city route corridors.\n- **Dodges, Boosts & Chappal Throws:** Blast turbo boosts past buses and colorful auto-rickshaws, honk through traffic, and launch hilarious chappal attacks mid-ride.\n- **City Route Selector:** Preview and ride authentic Karachi routes right from the in-game map before dropping into traffic.\n- **Desktop & Mobile Touch Ready:** Full keyboard support on PC alongside responsive on-screen Brake, Boost, and Chappal buttons on mobile phones.\n\n**Controls:** `A` / `D` to Steer, `S` to Brake, `Shift` for Boost, `Space` to Throw Chappal, `H` for Horn (plus on-screen touch controls on mobile).\n\n**Creator Credit:** Built and published by **Muhammad Yousuf** ([karachirush.netlify.app](https://karachirush.netlify.app/)).",
+    "moderationStatus": "approved",
+    "mobileOrientation": "auto",
+    "title": "Karachi Rush – Play Free 3D Scooter Racing Online",
+    "platform": "Web",
+    "screenshots": [
+      "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@main/covers/1798198988543_edf62d111a.webp"
+    ],
+    "createdAt": "2026-12-25T17:20:03.170Z",
+    "systemRequirements": {
+      "memory": "2 GB RAM",
+      "os": "Windows / macOS / Android / iOS Browser",
+      "graphics": "WebGL 2.0",
+      "storage": "0 MB (No Download)",
+      "processor": "Any modern CPU"
+    },
+    "price": "Free",
+    "coverImage": "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@main/covers/1798198988543_edf62d111a.webp",
+    "genre": "3D Scooter Racing & Action",
+    "updatedAt": "2026-12-25T17:20:03.170Z",
+    "releaseDate": "2026-12-25",
+    "hiddenFromHome": true,
+    "ratingCount": 1,
+    "fileSize": "Instant Browser Play",
+    "developer": "Muhammad Yousuf (karachirush.netlify.app)",
+    "moderatedAt": {
+      "_seconds": 1798219203,
+      "_nanoseconds": 170000000
+    },
+    "downloadCount": 0,
+    "openInNewTab": false
+  },
+  {
     "id": "fuji-drift-3d",
     "cardImage": "/games/fuji-drift-card.webp",
     "webPlayUrl": "https://fuji-drift.diffusion-0070.chatgpt.site/",
@@ -199,7 +238,7 @@
     "cardImage": "/media/cards/UN2VHBBnuBwJuYMvryqQ.webp",
     "coverImage": "/media/covers/UN2VHBBnuBwJuYMvryqQ.webp",
     "updatedAt": "2026-12-24T11:33:09.084Z",
-    "downloadCount": 17144
+    "downloadCount": 17284
   },
   {
     "id": "hanakakusen-3d",
@@ -843,7 +882,7 @@
     "cardImage": "/media/cards/fmuNyDOxgIIuRUxwnu2g.webp",
     "coverImage": "/media/covers/fmuNyDOxgIIuRUxwnu2g.webp",
     "updatedAt": "2026-12-24T11:33:17.593Z",
-    "downloadCount": 6067
+    "downloadCount": 6087
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -883,7 +922,7 @@
     "cardImage": "/media/cards/B5jVnWstVQzs6KiQJp11.webp",
     "coverImage": "/media/covers/B5jVnWstVQzs6KiQJp11.webp",
     "updatedAt": "2026-12-24T11:33:19.070Z",
-    "downloadCount": 2241
+    "downloadCount": 2271
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -1072,7 +1111,7 @@
     "rating": 4.900719424460432,
     "ratingCount": 139,
     "mobileOrientation": "landscape",
-    "downloadCount": 32238
+    "downloadCount": 32248
   },
   {
     "id": "venge-io",
@@ -1665,7 +1704,7 @@
       "/media/screenshots/oknEptGv2ee4u1xv1h9y_1.webp"
     ],
     "updatedAt": "2026-12-24T11:33:26.945Z",
-    "downloadCount": 5188
+    "downloadCount": 5198
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1814,7 +1853,7 @@
     "cardImage": "/media/cards/ocoPWLq4tQMWnWMJNFcn.webp",
     "coverImage": "/media/covers/ocoPWLq4tQMWnWMJNFcn.webp",
     "updatedAt": "2026-12-24T11:33:30.521Z",
-    "downloadCount": 786
+    "downloadCount": 796
   },
   {
     "id": "urban-syndicate-3d",

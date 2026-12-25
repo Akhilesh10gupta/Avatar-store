@@ -572,4 +572,19 @@ export const ACTION_GAMES: ActionGameCard[] = [
       'Push a retro Japanese drift coupe sideways through cedar switchbacks and lakeside bends along a 3.56 km Mount Fuji circuit with nitro boosts & leaderboards. (Desktop Only)',
     features: ['3.56 km Loop', 'Nitro & Handbrake', 'Desktop Only'],
   },
+  {
+    id: 'karachi-rush-3d',
+    title: 'Karachi Rush',
+    tagline: '3D scooter street racing & delivery brawl from Saddar to Sea View',
+    genre: '3D Scooter Racing & Action',
+    category: 'Racing & Drift',
+    rating: 4.8,
+    plays: '1K',
+    badge: 'SCOOTER 3D',
+    badgeColor: 'bg-emerald-600',
+    cardImage: 'https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@main/cards/1798198990755_b224b5b290.webp',
+    description:
+      'Weave through bustling Karachi traffic from Saddar to Sea View on a scooter! Trigger turbo boosts, dodge buses and auto-rickshaws, throw chappals, and play Delivery Race or Street Brawl on desktop and mobile.',
+    features: ['Saddar to Sea View', 'Boost & Chappal', 'Desktop & Mobile'],
+  },
 ];

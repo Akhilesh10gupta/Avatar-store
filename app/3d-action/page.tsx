@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     'Kitewake GP Iron Skies',
     'Fall Line 3D ski snowboard game',
     'Fuji Drift browser game',
+    'Karachi Rush 3D scooter game',
     'free online games India',
     'AvatarPlay',
   ],
