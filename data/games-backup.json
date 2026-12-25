@@ -104,7 +104,6 @@
     "rating": 4.9,
     "description": "# Stick Skate Riot: Ink Streets – Free Open-World 3D Skateboarding Game\n\nDrop into a hand-drawn 3D city in **Stick Skate Riot: Ink Streets**! Grind across moving city buses, overhead power lines, rooftops, and trains while chaining flips, darkslides, and massive street combos right in your browser with zero downloads, accounts, or ads.\n\n## Key Features\n- **Open-World Ink City:** Skate freely through streets, rooftops, power lines, moving buses, and elevated train tracks.\n- **Technical Trick & Combo System:** Chain kickflips, darkslides, manuals, and long rail grinds for huge combo multipliers.\n- **Instant Desktop & Mobile Play:** Click **DROP IN** and play using PC keyboard/mouse or responsive mobile touch controls.\n- **No Download or Account Needed:** Embedded arcade build runs directly in WebGL across modern desktop and mobile browsers.\n\n**Creator Credit & Official Release:** Created by **Forrest Powell / DeathWish Games** — official release on [deathwish-games.itch.io/stick-skate-riot-ink-streets](https://deathwish-games.itch.io/stick-skate-riot-ink-streets). Embedded via credited, nonexclusive arcade permission; DeathWish Games retains all rights.",
     "moderationStatus": "approved",
-    "mobileOrientation": "auto",
     "title": "Stick Skate Riot: Ink Streets – Play Free 3D Skateboarding Online",
     "platform": "Web",
     "screenshots": [
@@ -121,15 +120,16 @@
     "price": "Free",
     "coverImage": "https://stick-skate-riot-arcade.scholarlylark5.chatgpt.site/promo/Gameplay-bus.jpg",
     "genre": "3D Open-World Skateboarding & Action",
-    "updatedAt": "2026-12-25T17:48:25.320Z",
     "releaseDate": "2026-12-25",
     "hiddenFromHome": true,
     "ratingCount": 1,
     "fileSize": "Instant Browser Play",
     "developer": "DeathWish Games (Forrest Powell)",
     "moderatedAt": "2026-12-25T17:48:25.320Z",
-    "downloadCount": 0,
-    "openInNewTab": false
+    "openInNewTab": false,
+    "downloadCount": 10,
+    "mobileOrientation": "landscape",
+    "updatedAt": "2026-12-25T18:15:18.948Z"
   },
   {
     "id": "karachi-rush-3d",
@@ -140,7 +140,6 @@
     "rating": 4.8,
     "description": "# Karachi Rush – Free 3D Scooter Racing & Street Action Online\n\nTear through bustling **Karachi** streets from **Saddar to Sea View** in **Karachi Rush**, a fast-paced 3D WebGL scooter racing and street brawl game playable instantly in your browser with zero downloads!\n\n## Key Features\n- **Two Action Modes:** Race against the clock in **Delivery Race** or cause chaos in **Street Brawl** along real Karachi city route corridors.\n- **Dodges, Boosts & Chappal Throws:** Blast turbo boosts past buses and colorful auto-rickshaws, honk through traffic, and launch hilarious chappal attacks mid-ride.\n- **City Route Selector:** Preview and ride authentic Karachi routes right from the in-game map before dropping into traffic.\n- **Desktop & Mobile Touch Ready:** Full keyboard support on PC alongside responsive on-screen Brake, Boost, and Chappal buttons on mobile phones.\n\n**Controls:** `A` / `D` to Steer, `S` to Brake, `Shift` for Boost, `Space` to Throw Chappal, `H` for Horn (plus on-screen touch controls on mobile).\n\n**Creator Credit:** Built and published by **Muhammad Yousuf** ([karachirush.netlify.app](https://karachirush.netlify.app/)).",
     "moderationStatus": "approved",
-    "mobileOrientation": "auto",
     "title": "Karachi Rush – Play Free 3D Scooter Racing Online",
     "platform": "Web",
     "screenshots": [
@@ -157,7 +156,6 @@
     "price": "Free",
     "coverImage": "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@main/covers/1798198988543_edf62d111a.webp",
     "genre": "3D Scooter Racing & Action",
-    "updatedAt": "2026-12-25T17:20:03.170Z",
     "releaseDate": "2026-12-25",
     "hiddenFromHome": true,
     "ratingCount": 1,
@@ -165,7 +163,9 @@
     "developer": "Muhammad Yousuf (karachirush.netlify.app)",
     "moderatedAt": "2026-12-25T17:20:03.170Z",
     "openInNewTab": false,
-    "downloadCount": 10
+    "downloadCount": 10,
+    "mobileOrientation": "landscape",
+    "updatedAt": "2026-12-25T18:15:18.948Z"
   },
   {
     "id": "fuji-drift-3d",
@@ -271,7 +271,7 @@
     "cardImage": "/media/cards/UN2VHBBnuBwJuYMvryqQ.webp",
     "coverImage": "/media/covers/UN2VHBBnuBwJuYMvryqQ.webp",
     "updatedAt": "2026-12-24T11:33:09.084Z",
-    "downloadCount": 17384
+    "downloadCount": 17484
   },
   {
     "id": "hanakakusen-3d",
@@ -459,7 +459,7 @@
     "cardImage": "/media/cards/qx7dnxREad4uR7rv3oJc.webp",
     "coverImage": "/media/covers/qx7dnxREad4uR7rv3oJc.webp",
     "updatedAt": "2026-12-24T11:33:10.475Z",
-    "downloadCount": 785
+    "downloadCount": 795
   },
   {
     "id": "game-gacha-3d-claw-machine",
@@ -536,7 +536,7 @@
     "cardImage": "/media/cards/HaO0eEvQXKNuflaYyG2v.webp",
     "coverImage": "/media/covers/HaO0eEvQXKNuflaYyG2v.webp",
     "updatedAt": "2026-12-24T11:33:11.892Z",
-    "downloadCount": 1481
+    "downloadCount": 1501
   },
   {
     "id": "JwufsbLqsWoQkume00YE",
@@ -576,7 +576,7 @@
     "cardImage": "/media/cards/JwufsbLqsWoQkume00YE.webp",
     "coverImage": "/media/covers/JwufsbLqsWoQkume00YE.webp",
     "updatedAt": "2026-12-24T11:33:13.316Z",
-    "downloadCount": 1538
+    "downloadCount": 1548
   },
   {
     "id": "ruin-circuit-3d",
@@ -711,7 +711,7 @@
     "cardImage": "/media/cards/E54qlj9nPpj0gQB5XSCQ.webp",
     "coverImage": "/media/covers/E54qlj9nPpj0gQB5XSCQ.webp",
     "updatedAt": "2026-12-24T11:33:14.763Z",
-    "downloadCount": 5949
+    "downloadCount": 5979
   },
   {
     "id": "hZYrC0hPPgQn37v8aFof",
@@ -955,7 +955,7 @@
     "cardImage": "/media/cards/B5jVnWstVQzs6KiQJp11.webp",
     "coverImage": "/media/covers/B5jVnWstVQzs6KiQJp11.webp",
     "updatedAt": "2026-12-24T11:33:19.070Z",
-    "downloadCount": 2271
+    "downloadCount": 2291
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -1073,7 +1073,7 @@
     "cardImage": "/media/cards/EvHSENESyfYIWjlPY08v.webp",
     "coverImage": "/media/covers/EvHSENESyfYIWjlPY08v.webp",
     "updatedAt": "2026-12-24T11:33:24.082Z",
-    "downloadCount": 7205
+    "downloadCount": 7225
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -1277,7 +1277,7 @@
     "cardImage": "/media/cards/pfwTG4AXZeXta5S9nvBz.webp",
     "coverImage": "/media/covers/pfwTG4AXZeXta5S9nvBz.webp",
     "updatedAt": "2026-12-24T11:33:31.951Z",
-    "downloadCount": 1815
+    "downloadCount": 1825
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -1886,7 +1886,7 @@
     "cardImage": "/media/cards/ocoPWLq4tQMWnWMJNFcn.webp",
     "coverImage": "/media/covers/ocoPWLq4tQMWnWMJNFcn.webp",
     "updatedAt": "2026-12-24T11:33:30.521Z",
-    "downloadCount": 796
+    "downloadCount": 806
   },
   {
     "id": "urban-syndicate-3d",
@@ -1957,7 +1957,7 @@
     "cardImage": "/media/cards/gpfgei86yVVsKgMMQ8z2.webp",
     "coverImage": "/media/covers/gpfgei86yVVsKgMMQ8z2.webp",
     "updatedAt": "2026-12-24T11:33:32.642Z",
-    "downloadCount": 1483
+    "downloadCount": 1493
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -1996,7 +1996,7 @@
     "cardImage": "/media/cards/kVOpCNPq4GZGR2Ge59bI.webp",
     "coverImage": "/media/covers/kVOpCNPq4GZGR2Ge59bI.webp",
     "updatedAt": "2026-12-24T11:33:33.358Z",
-    "downloadCount": 39031
+    "downloadCount": 39101
   },
   {
     "id": "crt-city-80s-open-world",
@@ -2271,7 +2271,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 8775
+    "downloadCount": 8805
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -2462,7 +2462,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11968
+    "downloadCount": 11978
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -2681,7 +2681,7 @@
       "/media/wvxjwtncdiywc1fxtje0.webp",
       "/media/g4guywww2nqcamq9pvcx.webp"
     ],
-    "downloadCount": 1203
+    "downloadCount": 1213
   },
   {
     "id": "YPa6yiIhGAFoT73KzVKF",
@@ -2796,7 +2796,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 19222
+    "downloadCount": 19242
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
