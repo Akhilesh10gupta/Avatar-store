@@ -559,7 +559,6 @@ export const ACTION_GAMES: ActionGameCard[] = [
     description:
       'Carve deep powder down Himalayan peak Tsering Ri at 6,230m on skis or a snowboard, clear 47 slalom gates, and race your own ghost run on desktop or mobile.',
     features: ['Ski & Snowboard', '47 Slalom Gates', 'Desktop & Mobile'],
-    isNew: true,
   },
   {
     id: 'fuji-drift-3d',
@@ -637,13 +636,42 @@ function formatCompactPlays(count?: number): string {
 }
 
 /**
+ * Syncs static ACTION_GAMES entries with Firestore Super Admin edits (markAsNew3d, actionCategory, showIn3dAction).
+ */
+export function syncStaticActionGamesWithCatalog(
+  staticGames: ActionGameCard[],
+  catalogGames: Game[]
+): ActionGameCard[] {
+  const catalogById = new Map<string, Game>();
+  for (const game of catalogGames) {
+    if (game?.id) catalogById.set(game.id, game);
+  }
+
+  return staticGames
+    .filter((staticGame) => {
+      const dbGame = catalogById.get(staticGame.id);
+      return dbGame?.showIn3dAction !== false;
+    })
+    .map((staticGame) => {
+      const dbGame = catalogById.get(staticGame.id);
+      if (!dbGame) return staticGame;
+      return {
+        ...staticGame,
+        category: dbGame.actionCategory || staticGame.category,
+        isNew: dbGame.markAsNew3d !== undefined ? Boolean(dbGame.markAsNew3d) : staticGame.isNew,
+      };
+    });
+}
+
+/**
  * Merges static curated 3D games with approved Firestore games marked `showIn3dAction: true`
- * so Super Admin approvals appear on /3d-action without requiring code edits.
+ * so Super Admin edits and approvals reflect on /3d-action without requiring code edits.
  */
 export function mergeActionGamesWithCatalog(
   staticGames: ActionGameCard[],
   catalogGames: Game[]
 ): ActionGameCard[] {
+  const syncedStatic = syncStaticActionGamesWithCatalog(staticGames, catalogGames);
   const staticIds = new Set(staticGames.map((g) => g.id));
   const dynamicEntries: ActionGameCard[] = [];
 
@@ -678,5 +706,5 @@ export function mergeActionGamesWithCatalog(
   }
 
   // Catalog comes newest-first; reversing appends newest dynamic entries at end so spotlight .reverse() shows newest #1
-  return [...staticGames, ...dynamicEntries.reverse()];
+  return [...syncedStatic, ...dynamicEntries.reverse()];
 }

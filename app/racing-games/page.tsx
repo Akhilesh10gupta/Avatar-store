@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Flag, Flame, Gamepad2, Globe, Sparkles, Zap } fr
 import AdsterraBanner from '@/components/AdsterraBanner';
 import GameCard from '@/components/GameCard';
 import ThreeDActionArcade from '@/components/ThreeDActionArcade';
-import { ACTION_GAMES } from '@/lib/action-games';
+import { ACTION_GAMES, syncStaticActionGamesWithCatalog } from '@/lib/action-games';
 import { getGamesAdmin, toCatalogCardGames } from '@/lib/firestore-admin';
 import type { Game } from '@/lib/firestore';
 import { isRacingGame } from '@/lib/game-filters';
@@ -56,15 +56,18 @@ const RACING_FAQS = [
 ];
 
 export default async function RacingGamesPage() {
+  let allGames: Game[] = [];
   let catalogRacers: Game[] = [];
   try {
-    const allGames = await getGamesAdmin();
+    allGames = await getGamesAdmin();
     catalogRacers = toCatalogCardGames(allGames).filter(isRacingGame);
   } catch {
     catalogRacers = [];
   }
 
-  const arcadeRacers = ACTION_GAMES.filter((g) => g.category === 'Racing & Drift');
+  const arcadeRacers = syncStaticActionGamesWithCatalog(ACTION_GAMES, allGames).filter(
+    (g) => g.category === 'Racing & Drift'
+  );
   const totalCount = catalogRacers.length + arcadeRacers.length;
 
   const jsonLd = {

@@ -96,6 +96,53 @@
     "updatedAt": "2026-12-20T09:24:41.255Z"
   },
   {
+    "id": "dustup-3d-train-heist-5v5-shooter-online",
+    "title": "DUSTUP – 3D Train Heist & 5v5 Shooter Online",
+    "description": "# DUSTUP – Free 3D Train Heist & 5v5 Hero Shooter Online\n\nRob the speeding express train, defend the energy Dynamo, or jump straight into fast-paced **5v5 Deathmatch** in **DUSTUP** — a stylized 3D WebGL shooter playable instantly in your browser on desktop and mobile!\n\n## Key Features\n- **3 Action-Packed Modes:** Play **The Great Train Robbery** (Jobs with AI teammates Nia, Ollie & Vera), **Defend the Dynamo**, or **5v5 Deathmatch** with bots.\n- **Unique Classes & Weapons:** Switch between rapid-fire **Skipjack** rifles and heavy spin-up **Bruiser** cannons across destructible canyon train cars.\n- **Desktop & Mobile Touch Ready:** Full keyboard & mouse controls on PC plus dedicated twin-thumb touch controls with aim assist on mobile.\n\n**Controls:** `WASD` Move, `Mouse` Aim & Shoot, `Space` Jump (or on-screen thumb controls + Tap Fire on mobile).\n\n**Creator Credit:** Built by **Svante** ([dustup.svante.chatgpt.site](https://dustup.svante.chatgpt.site/)). All rights belong to the original creator.",
+    "genre": "3D Action Shooter",
+    "developer": "Svante",
+    "releaseDate": "2026",
+    "platform": "Web",
+    "downloadLinkPC": "",
+    "downloadLinkAndroid": "",
+    "webPlayUrl": "https://dustup.svante.chatgpt.site/",
+    "webPlayUrlAlternate": "https://dustup.svante.chatgpt.site/",
+    "openInNewTab": false,
+    "mobileOrientation": "landscape",
+    "coverImage": "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@b8e1bfc623cf6ba1add079e31b8c76427b2f4c77/covers/1798266351804_57f5a03b3a.webp",
+    "cardImage": "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@9edf4359fd3cb79a70633208237424d7b4f4466e/cards/1798266353897_b762e5762e.webp",
+    "icon": "",
+    "gameplayVideo": "",
+    "screenshots": [],
+    "systemRequirements": {
+      "os": "Windows 10",
+      "processor": "",
+      "memory": "",
+      "graphics": "",
+      "storage": ""
+    },
+    "systemRequirementsAndroid": {
+      "os": "",
+      "processor": "",
+      "memory": "",
+      "storage": ""
+    },
+    "downloadLink": "",
+    "hiddenFromHome": false,
+    "showIn3dAction": false,
+    "markAsNew3d": false,
+    "actionCategory": "Action & Sports",
+    "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
+    "submittedByEmail": "gakhilesh946@gmail.com",
+    "moderationStatus": "approved",
+    "moderationReason": "",
+    "moderatedAt": "2026-12-26T06:25:55.440Z",
+    "createdAt": "2026-12-26T06:25:55.440Z",
+    "rating": 0,
+    "ratingCount": 0,
+    "downloadCount": 10
+  },
+  {
     "id": "fOC2UCPcxqtpKFu3MMa0",
     "title": "ARRAKEEN – 3D Sandworm Riding & Desert Action",
     "description": "# ARRAKEEN – Free 3D Open-World Sandworm Riding & Desert Combat Online\n\nRide colossal segmented sandworms across sweeping golden desert dunes or take to the skies as an aerial pilot in **ARRAKEEN**, a fast-paced multiplayer 3D browser action game playable instantly with zero downloads!\n\n## Key Features\n- **Sandworm Riding (Riders Mode):** Latch onto massive desert worms, carve deep trails across endless dunes, and use **Dive**, **Drift**, and **Surge** maneuvers to dominate the live leaderboard.\n- **Aerial Pilots & Sword Combat:** Soar over the desert wasteland, switch between flight and melee duels with **Guard**, **Parry**, and **Strike** mechanics, or spar inside **Private Rooms**.\n- **Multiplayer Live Arena:** Compete against live online riders and pilots in real time with dynamic **Cinematic View**, music, and sound effects.\n- **Instant Browser Launch:** Launches directly in Chrome, Edge, or Safari with zero account or installation required.\n\n## Controls\n- **Sandworm Riding:** `W A S D` Move / Steer, `S` Dive, `Shift` Drift, `Space` Surge, `C` Cinematic View\n- **Pilot / Combat:** `W A S D` Fly / Move, `Mouse` / `Arrow Keys` Look & Guard, `Left Click` / `J` Strike, `Space` Dodge\n\n**Source:** Hosted on [sandwake.apps.grok.bot](https://sandwake.apps.grok.bot/).",
@@ -212,7 +259,7 @@
     "openInNewTab": false,
     "mobileOrientation": "landscape",
     "updatedAt": "2026-12-25T18:15:18.948Z",
-    "downloadCount": 20
+    "downloadCount": 30
   },
   {
     "id": "fuji-drift-3d",
@@ -277,8 +324,26 @@
     "developer": "Fall Line Indie Dev (play-fall-line.vercel.app)",
     "openInNewTab": false,
     "createdAt": "2026-12-25T11:19:19.059Z",
-    "updatedAt": "2026-12-25T11:19:19.059Z",
-    "downloadCount": 10
+    "downloadCount": 10,
+    "gameplayVideo": "",
+    "showIn3dAction": true,
+    "moderationReason": "",
+    "moderationStatus": "approved",
+    "webPlayUrlAlternate": "",
+    "actionCategory": "Racing & Drift",
+    "downloadLinkPC": "",
+    "markAsNew3d": false,
+    "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
+    "downloadLinkAndroid": "",
+    "systemRequirementsAndroid": {
+      "os": "",
+      "processor": "",
+      "memory": "",
+      "storage": ""
+    },
+    "downloadLink": "",
+    "moderatedAt": "2026-12-26T05:32:12.076Z",
+    "updatedAt": "2026-12-26T05:32:12.076Z"
   },
   {
     "id": "UN2VHBBnuBwJuYMvryqQ",
@@ -318,7 +383,7 @@
     "cardImage": "/media/cards/UN2VHBBnuBwJuYMvryqQ.webp",
     "coverImage": "/media/covers/UN2VHBBnuBwJuYMvryqQ.webp",
     "updatedAt": "2026-12-24T11:33:09.084Z",
-    "downloadCount": 17974
+    "downloadCount": 18094
   },
   {
     "id": "hanakakusen-3d",
@@ -506,7 +571,7 @@
     "cardImage": "/media/cards/qx7dnxREad4uR7rv3oJc.webp",
     "coverImage": "/media/covers/qx7dnxREad4uR7rv3oJc.webp",
     "updatedAt": "2026-12-24T11:33:10.475Z",
-    "downloadCount": 855
+    "downloadCount": 865
   },
   {
     "id": "game-gacha-3d-claw-machine",
@@ -623,7 +688,7 @@
     "cardImage": "/media/cards/JwufsbLqsWoQkume00YE.webp",
     "coverImage": "/media/covers/JwufsbLqsWoQkume00YE.webp",
     "updatedAt": "2026-12-24T11:33:13.316Z",
-    "downloadCount": 1568
+    "downloadCount": 1588
   },
   {
     "id": "ruin-circuit-3d",
@@ -758,7 +823,7 @@
     "cardImage": "/media/cards/E54qlj9nPpj0gQB5XSCQ.webp",
     "coverImage": "/media/covers/E54qlj9nPpj0gQB5XSCQ.webp",
     "updatedAt": "2026-12-24T11:33:14.763Z",
-    "downloadCount": 6089
+    "downloadCount": 6099
   },
   {
     "id": "hZYrC0hPPgQn37v8aFof",
@@ -962,7 +1027,7 @@
     "cardImage": "/media/cards/fmuNyDOxgIIuRUxwnu2g.webp",
     "coverImage": "/media/covers/fmuNyDOxgIIuRUxwnu2g.webp",
     "updatedAt": "2026-12-24T11:33:17.593Z",
-    "downloadCount": 6267
+    "downloadCount": 6277
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -1002,7 +1067,7 @@
     "cardImage": "/media/cards/B5jVnWstVQzs6KiQJp11.webp",
     "coverImage": "/media/covers/B5jVnWstVQzs6KiQJp11.webp",
     "updatedAt": "2026-12-24T11:33:19.070Z",
-    "downloadCount": 2351
+    "downloadCount": 2371
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -1324,7 +1389,7 @@
     "cardImage": "/media/cards/pfwTG4AXZeXta5S9nvBz.webp",
     "coverImage": "/media/covers/pfwTG4AXZeXta5S9nvBz.webp",
     "updatedAt": "2026-12-24T11:33:31.951Z",
-    "downloadCount": 1855
+    "downloadCount": 1865
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -1743,7 +1808,7 @@
     "cardImage": "/media/cards/P1Om9hepxzXO7QOXBkpV.webp",
     "coverImage": "/media/covers/P1Om9hepxzXO7QOXBkpV.webp",
     "updatedAt": "2026-12-24T11:33:31.231Z",
-    "downloadCount": 1793
+    "downloadCount": 1803
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -2043,7 +2108,7 @@
     "cardImage": "/media/cards/kVOpCNPq4GZGR2Ge59bI.webp",
     "coverImage": "/media/covers/kVOpCNPq4GZGR2Ge59bI.webp",
     "updatedAt": "2026-12-24T11:33:33.358Z",
-    "downloadCount": 39361
+    "downloadCount": 39371
   },
   {
     "id": "crt-city-80s-open-world",
@@ -2233,7 +2298,7 @@
       "/media/zzc2zdyiq28ryqocr9yl.webp",
       "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
-    "downloadCount": 1857
+    "downloadCount": 1867
   },
   {
     "id": "BjFDTUCHIOppFD87xcqb",
@@ -2318,7 +2383,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 8885
+    "downloadCount": 8895
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -2396,7 +2461,7 @@
       "/media/hiqxrjssvrvwyukdowhb.webp",
       "/media/re3wbxnnimksldbj99p3.webp"
     ],
-    "downloadCount": 2964
+    "downloadCount": 2984
   },
   {
     "id": "tRRr9gRx9nXLvmVTE1lK",
@@ -2882,7 +2947,7 @@
       "/media/fe57u31rneq3dejla0lj.webp",
       "/media/sjhws6cnxwothjqh7jvn.webp"
     ],
-    "downloadCount": 536
+    "downloadCount": 546
   },
   {
     "id": "uAsn0rDV1GPJGElQMOeD",
