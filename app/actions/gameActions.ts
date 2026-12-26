@@ -202,6 +202,59 @@ function stripProtectedGameFields(gameData: any, isAdmin: boolean) {
     return safeData;
 }
 
+function buildGameSlug(rawTitle: unknown): string {
+    const normalized = String(rawTitle || '')
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+
+    if (!normalized) {
+        return `game-${Date.now().toString(36)}`;
+    }
+
+    const words = normalized.split(/\s+/);
+    let slug = '';
+    for (const word of words) {
+        const next = slug ? `${slug}-${word}` : word;
+        if (next.length > 50) break;
+        slug = next;
+    }
+
+    return slug || words[0].slice(0, 50) || `game-${Date.now().toString(36)}`;
+}
+
+async function createGameWithUniqueSlug(adminDb: any, title: unknown, payload: Record<string, any>): Promise<string> {
+    const baseSlug = buildGameSlug(title);
+    const candidates = [
+        baseSlug,
+        `${baseSlug}-2`,
+        `${baseSlug}-3`,
+        `${baseSlug}-4`,
+        `${baseSlug}-${Date.now().toString(36)}`,
+    ];
+
+    for (const candidateId of candidates) {
+        try {
+            // .create() atomically fails with ALREADY_EXISTS (6), guaranteeing zero accidental overwrites
+            await adminDb.collection('games').doc(candidateId).create(payload);
+            return candidateId;
+        } catch (err: any) {
+            const isAlreadyExists =
+                err?.code === 6 ||
+                err?.code === 'already-exists' ||
+                /already exists/i.test(String(err?.message || ''));
+            if (!isAlreadyExists) {
+                throw err;
+            }
+        }
+    }
+
+    const docRef = await adminDb.collection('games').add(payload);
+    return docRef.id;
+}
+
 export async function addGameAction(gameData: any, idToken: string) {
     try {
         const { verifyFirebaseIdToken, isSuperAdminEmail, adminDb } = await import('@/lib/firebase-admin');
@@ -228,7 +281,7 @@ export async function addGameAction(gameData: any, idToken: string) {
         const moderationStatus: 'approved' | 'pending' = isAdmin ? 'approved' : 'pending';
         const now = new Date();
 
-        const docRef = await adminDb.collection('games').add({
+        const createdId = await createGameWithUniqueSlug(adminDb, safeGameData?.title, {
             ...safeGameData,
             userId: decoded.uid,
             submittedByEmail: decoded.email || '',
@@ -244,10 +297,10 @@ export async function addGameAction(gameData: any, idToken: string) {
         // Only refresh public catalog/ISR/backup when Super Admin publishes directly (zero load on pending uploads)
         if (isAdmin) {
             clearGamesCache();
-            await afterGameCatalogChanged(docRef.id);
+            await afterGameCatalogChanged(createdId);
         }
 
-        return { id: docRef.id, moderationStatus };
+        return { id: createdId, moderationStatus };
     } catch (error: any) {
         console.error("Error adding game:", error);
         throw new Error(error?.message || "Failed to add game");

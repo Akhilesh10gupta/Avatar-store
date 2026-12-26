@@ -96,6 +96,53 @@
     "updatedAt": "2026-12-20T09:24:41.255Z"
   },
   {
+    "id": "fOC2UCPcxqtpKFu3MMa0",
+    "title": "ARRAKEEN – 3D Sandworm Riding & Desert Action",
+    "description": "# ARRAKEEN – Free 3D Open-World Sandworm Riding & Desert Combat Online\n\nRide colossal segmented sandworms across sweeping golden desert dunes or take to the skies as an aerial pilot in **ARRAKEEN**, a fast-paced multiplayer 3D browser action game playable instantly with zero downloads!\n\n## Key Features\n- **Sandworm Riding (Riders Mode):** Latch onto massive desert worms, carve deep trails across endless dunes, and use **Dive**, **Drift**, and **Surge** maneuvers to dominate the live leaderboard.\n- **Aerial Pilots & Sword Combat:** Soar over the desert wasteland, switch between flight and melee duels with **Guard**, **Parry**, and **Strike** mechanics, or spar inside **Private Rooms**.\n- **Multiplayer Live Arena:** Compete against live online riders and pilots in real time with dynamic **Cinematic View**, music, and sound effects.\n- **Instant Browser Launch:** Launches directly in Chrome, Edge, or Safari with zero account or installation required.\n\n## Controls\n- **Sandworm Riding:** `W A S D` Move / Steer, `S` Dive, `Shift` Drift, `Space` Surge, `C` Cinematic View\n- **Pilot / Combat:** `W A S D` Fly / Move, `Mouse` / `Arrow Keys` Look & Guard, `Left Click` / `J` Strike, `Space` Dodge\n\n**Source:** Hosted on [sandwake.apps.grok.bot](https://sandwake.apps.grok.bot/).",
+    "genre": "3D Open-World Action",
+    "developer": "Grok Apps ",
+    "releaseDate": "2026",
+    "platform": "Web",
+    "downloadLinkPC": "",
+    "downloadLinkAndroid": "",
+    "webPlayUrl": "https://sandwake.apps.grok.bot/",
+    "webPlayUrlAlternate": "",
+    "openInNewTab": true,
+    "mobileOrientation": "auto",
+    "coverImage": "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@b6cde48f8bafe8988cd329c861a725fdd432398e/covers/1798261161289_d82b063467.webp",
+    "cardImage": "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@2602584fb9705f63c041265ac9716fe9ac11699b/cards/1798261163205_3524db51ae.webp",
+    "icon": "",
+    "gameplayVideo": "",
+    "screenshots": [],
+    "systemRequirements": {
+      "os": "Windows 10",
+      "processor": "",
+      "memory": "",
+      "graphics": "",
+      "storage": ""
+    },
+    "systemRequirementsAndroid": {
+      "os": "",
+      "processor": "",
+      "memory": "",
+      "storage": ""
+    },
+    "downloadLink": "",
+    "hiddenFromHome": true,
+    "showIn3dAction": true,
+    "markAsNew3d": true,
+    "actionCategory": "Open World",
+    "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
+    "submittedByEmail": "gakhilesh946@gmail.com",
+    "moderationStatus": "approved",
+    "moderationReason": "",
+    "moderatedAt": "2026-12-26T04:59:24.560Z",
+    "createdAt": "2026-12-26T04:59:24.560Z",
+    "rating": 0,
+    "ratingCount": 0,
+    "downloadCount": 0
+  },
+  {
     "id": "stick-skate-riot-3d",
     "cardImage": "https://stick-skate-riot-arcade.scholarlylark5.chatgpt.site/promo/Gameplay-bus.jpg",
     "submittedByEmail": "kuggsgame@gmail.com",
@@ -163,9 +210,9 @@
     "developer": "Muhammad Yousuf (karachirush.netlify.app)",
     "moderatedAt": "2026-12-25T17:20:03.170Z",
     "openInNewTab": false,
-    "downloadCount": 10,
     "mobileOrientation": "landscape",
-    "updatedAt": "2026-12-25T18:15:18.948Z"
+    "updatedAt": "2026-12-25T18:15:18.948Z",
+    "downloadCount": 20
   },
   {
     "id": "fuji-drift-3d",
@@ -198,7 +245,7 @@
     "updatedAt": "2026-12-25T11:19:19.059Z",
     "rating": 4.9,
     "ratingCount": 2,
-    "downloadCount": 10
+    "downloadCount": 20
   },
   {
     "id": "fall-line-3d",
@@ -228,10 +275,10 @@
     "coverImage": "/games/fall-line-cover.webp",
     "genre": "3D Alpine Ski & Snowboard Racing",
     "developer": "Fall Line Indie Dev (play-fall-line.vercel.app)",
-    "downloadCount": 0,
     "openInNewTab": false,
     "createdAt": "2026-12-25T11:19:19.059Z",
-    "updatedAt": "2026-12-25T11:19:19.059Z"
+    "updatedAt": "2026-12-25T11:19:19.059Z",
+    "downloadCount": 10
   },
   {
     "id": "UN2VHBBnuBwJuYMvryqQ",
@@ -271,7 +318,7 @@
     "cardImage": "/media/cards/UN2VHBBnuBwJuYMvryqQ.webp",
     "coverImage": "/media/covers/UN2VHBBnuBwJuYMvryqQ.webp",
     "updatedAt": "2026-12-24T11:33:09.084Z",
-    "downloadCount": 17534
+    "downloadCount": 17914
   },
   {
     "id": "hanakakusen-3d",
@@ -459,7 +506,7 @@
     "cardImage": "/media/cards/qx7dnxREad4uR7rv3oJc.webp",
     "coverImage": "/media/covers/qx7dnxREad4uR7rv3oJc.webp",
     "updatedAt": "2026-12-24T11:33:10.475Z",
-    "downloadCount": 805
+    "downloadCount": 855
   },
   {
     "id": "game-gacha-3d-claw-machine",
@@ -536,7 +583,7 @@
     "cardImage": "/media/cards/HaO0eEvQXKNuflaYyG2v.webp",
     "coverImage": "/media/covers/HaO0eEvQXKNuflaYyG2v.webp",
     "updatedAt": "2026-12-24T11:33:11.892Z",
-    "downloadCount": 1501
+    "downloadCount": 1521
   },
   {
     "id": "JwufsbLqsWoQkume00YE",
@@ -576,7 +623,7 @@
     "cardImage": "/media/cards/JwufsbLqsWoQkume00YE.webp",
     "coverImage": "/media/covers/JwufsbLqsWoQkume00YE.webp",
     "updatedAt": "2026-12-24T11:33:13.316Z",
-    "downloadCount": 1548
+    "downloadCount": 1568
   },
   {
     "id": "ruin-circuit-3d",
@@ -608,7 +655,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-20T09:13:42.522Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 18494
+    "downloadCount": 18504
   },
   {
     "id": "kitewake-gp-3d",
@@ -711,7 +758,7 @@
     "cardImage": "/media/cards/E54qlj9nPpj0gQB5XSCQ.webp",
     "coverImage": "/media/covers/E54qlj9nPpj0gQB5XSCQ.webp",
     "updatedAt": "2026-12-24T11:33:14.763Z",
-    "downloadCount": 5999
+    "downloadCount": 6079
   },
   {
     "id": "hZYrC0hPPgQn37v8aFof",
@@ -751,7 +798,7 @@
     "cardImage": "/media/cards/hZYrC0hPPgQn37v8aFof.webp",
     "coverImage": "/media/covers/hZYrC0hPPgQn37v8aFof.webp",
     "updatedAt": "2026-12-24T11:33:16.181Z",
-    "downloadCount": 723
+    "downloadCount": 743
   },
   {
     "id": "aegis-3d",
@@ -915,7 +962,7 @@
     "cardImage": "/media/cards/fmuNyDOxgIIuRUxwnu2g.webp",
     "coverImage": "/media/covers/fmuNyDOxgIIuRUxwnu2g.webp",
     "updatedAt": "2026-12-24T11:33:17.593Z",
-    "downloadCount": 6137
+    "downloadCount": 6267
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -955,7 +1002,7 @@
     "cardImage": "/media/cards/B5jVnWstVQzs6KiQJp11.webp",
     "coverImage": "/media/covers/B5jVnWstVQzs6KiQJp11.webp",
     "updatedAt": "2026-12-24T11:33:19.070Z",
-    "downloadCount": 2291
+    "downloadCount": 2341
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -1034,7 +1081,7 @@
     "cardImage": "/media/cards/UOMftvLObo1GuTDiMfHo.webp",
     "coverImage": "/media/covers/UOMftvLObo1GuTDiMfHo.webp",
     "updatedAt": "2026-12-24T11:33:22.016Z",
-    "downloadCount": 2200
+    "downloadCount": 2210
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -1073,7 +1120,7 @@
     "cardImage": "/media/cards/EvHSENESyfYIWjlPY08v.webp",
     "coverImage": "/media/covers/EvHSENESyfYIWjlPY08v.webp",
     "updatedAt": "2026-12-24T11:33:24.082Z",
-    "downloadCount": 7235
+    "downloadCount": 7275
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -1112,7 +1159,7 @@
     "cardImage": "/media/cards/7LKg2ml1XavPRdfC2KFl.webp",
     "coverImage": "/media/covers/7LKg2ml1XavPRdfC2KFl.webp",
     "updatedAt": "2026-12-24T11:33:25.531Z",
-    "downloadCount": 1801
+    "downloadCount": 1821
   },
   {
     "id": "browser-gp-3d",
@@ -1277,7 +1324,7 @@
     "cardImage": "/media/cards/pfwTG4AXZeXta5S9nvBz.webp",
     "coverImage": "/media/covers/pfwTG4AXZeXta5S9nvBz.webp",
     "updatedAt": "2026-12-24T11:33:31.951Z",
-    "downloadCount": 1825
+    "downloadCount": 1855
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -1696,7 +1743,7 @@
     "cardImage": "/media/cards/P1Om9hepxzXO7QOXBkpV.webp",
     "coverImage": "/media/covers/P1Om9hepxzXO7QOXBkpV.webp",
     "updatedAt": "2026-12-24T11:33:31.231Z",
-    "downloadCount": 1783
+    "downloadCount": 1793
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -1737,7 +1784,7 @@
       "/media/screenshots/oknEptGv2ee4u1xv1h9y_1.webp"
     ],
     "updatedAt": "2026-12-24T11:33:26.945Z",
-    "downloadCount": 5248
+    "downloadCount": 5328
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1776,7 +1823,7 @@
     "cardImage": "/media/cards/nbWIq2EqjCH6e7ow7g8L.webp",
     "coverImage": "/media/covers/nbWIq2EqjCH6e7ow7g8L.webp",
     "updatedAt": "2026-12-24T11:33:28.351Z",
-    "downloadCount": 1554
+    "downloadCount": 1564
   },
   {
     "id": "x6U2Q0XgzU7yNIX5CeHS",
@@ -1815,7 +1862,7 @@
     "cardImage": "/media/cards/x6U2Q0XgzU7yNIX5CeHS.webp",
     "coverImage": "/media/covers/x6U2Q0XgzU7yNIX5CeHS.webp",
     "updatedAt": "2026-12-24T11:33:29.792Z",
-    "downloadCount": 2085
+    "downloadCount": 2115
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1996,7 +2043,7 @@
     "cardImage": "/media/cards/kVOpCNPq4GZGR2Ge59bI.webp",
     "coverImage": "/media/covers/kVOpCNPq4GZGR2Ge59bI.webp",
     "updatedAt": "2026-12-24T11:33:33.358Z",
-    "downloadCount": 39151
+    "downloadCount": 39321
   },
   {
     "id": "crt-city-80s-open-world",
@@ -2066,7 +2113,7 @@
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
     "mobileOrientation": "landscape",
-    "downloadCount": 2495
+    "downloadCount": 2535
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -2144,7 +2191,7 @@
     "coverImage": "/media/zlftgemokcxpceoe5zhp.webp",
     "icon": "/media/gjus6oicy42zmz0yrslh.webp",
     "mobileOrientation": "portrait",
-    "downloadCount": 161
+    "downloadCount": 171
   },
   {
     "id": "1uNUytvSOSHekmB88aGp",
@@ -2186,7 +2233,7 @@
       "/media/zzc2zdyiq28ryqocr9yl.webp",
       "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
-    "downloadCount": 1847
+    "downloadCount": 1857
   },
   {
     "id": "BjFDTUCHIOppFD87xcqb",
@@ -2271,7 +2318,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 8805
+    "downloadCount": 8885
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -2681,7 +2728,7 @@
       "/media/wvxjwtncdiywc1fxtje0.webp",
       "/media/g4guywww2nqcamq9pvcx.webp"
     ],
-    "downloadCount": 1213
+    "downloadCount": 1223
   },
   {
     "id": "YPa6yiIhGAFoT73KzVKF",
@@ -2721,7 +2768,7 @@
       "/media/toszxg5ldkyqvsw0cjmp.webp",
       "/media/odduittm0fvvfbwua8uv.webp"
     ],
-    "downloadCount": 5457
+    "downloadCount": 5467
   },
   {
     "id": "nTbxEaazWzjtdOrXTtL5",
@@ -2796,7 +2843,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 19242
+    "downloadCount": 19252
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",
