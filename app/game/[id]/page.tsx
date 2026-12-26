@@ -76,11 +76,15 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         keywords = [game.title, `${game.title} pc download`, `${game.title} windows`, `${game.title} setup`, `${game.genre} pc`, 'Avatar Play'];
     }
 
-    const coverUrl = game.cardImage
-        ? getAICardImage(game.cardImage, 1200, 1600)
-        : game.coverImage
-            ? getAICardImage(game.coverImage, 1200, 1600)
+    // Social share previews (WhatsApp, Telegram, X, Discord) require landscape 1200x630 coverImage for full-width banner cards
+    const hasWideCover = Boolean(game.coverImage);
+    const ogImageUrl = game.coverImage
+        ? getAICardImage(game.coverImage, 1200, 630)
+        : game.cardImage
+            ? getAICardImage(game.cardImage, 1200, 1600)
             : 'https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=2070&auto=format&fit=crop';
+    const ogWidth = hasWideCover ? 1200 : 1200;
+    const ogHeight = hasWideCover ? 630 : 1600;
 
     return {
         title,
@@ -96,9 +100,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
             url: `https://avatarplay.in/game/${id}`,
             images: [
                 {
-                    url: coverUrl,
-                    width: 1200,
-                    height: 1600,
+                    url: ogImageUrl,
+                    width: ogWidth,
+                    height: ogHeight,
                     alt: `${game.title} cover image`,
                 }
             ],
@@ -107,7 +111,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
             card: "summary_large_image",
             title,
             description,
-            images: [coverUrl],
+            images: [ogImageUrl],
         }
     };
 }
