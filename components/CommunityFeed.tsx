@@ -122,6 +122,7 @@ export default function CommunityFeed({ initialPosts = [] }: CommunityFeedProps)
 
             const finalImageUrls = [...imageUrls, ...uploadedUrls];
 
+            const idToken = await user.getIdToken();
             await addPostAction({
                 userId: user.uid,
                 userName: user.displayName || 'Anonymous',
@@ -130,7 +131,7 @@ export default function CommunityFeed({ initialPosts = [] }: CommunityFeedProps)
                 imageUrls: finalImageUrls.length > 0 ? finalImageUrls : undefined,
                 imageUrl: finalImageUrls[0], // Backward compatibility
                 createdAt: new Date().toISOString()
-            });
+            }, idToken);
 
             // Award XP
             const { addUserXPAction } = await import('@/app/actions/userActions');
@@ -166,9 +167,12 @@ export default function CommunityFeed({ initialPosts = [] }: CommunityFeedProps)
         );
     }
 
+    const isSuperAdmin = user?.email === 'gakhilesh946@gmail.com';
+
     return (
         <div className="max-w-2xl mx-auto space-y-4">
-            {/* Create Post Widget */}
+            {/* Create Post Widget (Super Admin only — prevents spam media uploads) */}
+            {isSuperAdmin && (
             <div className="bg-[#121212] border border-white/5 rounded-2xl p-4 md:p-6 shadow-xl">
                 {user ? (
                     <form onSubmit={handleCreatePost} className="space-y-4">
@@ -282,6 +286,7 @@ export default function CommunityFeed({ initialPosts = [] }: CommunityFeedProps)
                     </div>
                 )}
             </div>
+            )}
 
             {/* Feed */}
             <div className="space-y-6">

@@ -113,7 +113,6 @@ const Navbar = () => {
                                 { label: 'Browse Games', href: '/browse' },
                                 { label: '🕹️ 3D Action', href: '/3d-action' },
                                 { label: 'Blog', href: '/blog' },
-                                { label: 'Community', href: '/community' },
                                 { label: 'About Us', href: '/about' },
                             ].map((link, idx) => (
                                 <Link

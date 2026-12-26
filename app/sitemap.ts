@@ -22,7 +22,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { route: '/top-rated', priority: 0.8, freq: 'weekly' as const },
         { route: '/new-arrivals', priority: 0.8, freq: 'weekly' as const },
         { route: '/blog', priority: 0.8, freq: 'daily' as const },
-        { route: '/community', priority: 0.7, freq: 'daily' as const },
         { route: '/about', priority: 0.5, freq: 'monthly' as const },
         { route: '/contact', priority: 0.5, freq: 'monthly' as const },
         { route: '/developer', priority: 0.5, freq: 'monthly' as const },

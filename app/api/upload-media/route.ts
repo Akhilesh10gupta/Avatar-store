@@ -103,7 +103,7 @@ export async function POST(request: Request) {
         if (!ALLOWED_FOLDERS.has(folder)) {
             return NextResponse.json({ error: 'Invalid upload folder' }, { status: 400 });
         }
-        if (folder === 'blog_covers' && !isSuperAdminEmail(decodedToken.email)) {
+        if ((folder === 'blog_covers' || folder === 'community_posts') && !isSuperAdminEmail(decodedToken.email)) {
             return NextResponse.json({ error: 'Forbidden: Admin folder only' }, { status: 403 });
         }
 

@@ -115,7 +115,6 @@ export default function Footer() {
                         <ul className="space-y-4 text-sm text-muted-foreground">
                             {[
                                 { label: 'Submit Your Game', href: '/submit-game' },
-                                { label: 'Community Feed', href: '/community' },
                                 { label: 'Meet the Developer', href: '/developer' },
                                 { label: 'Help Center', href: '/help-center' },
                                 { label: 'Terms of Service', href: '/legal/terms' },

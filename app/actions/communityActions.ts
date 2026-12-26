@@ -43,8 +43,10 @@ export async function getPostsAction(page: number = 1, limit: number = 10) {
     }
 }
 
-export async function addPostAction(post: any) {
+export async function addPostAction(post: any, idToken?: string) {
     try {
+        const { verifySuperAdminToken } = await import("@/lib/firebase-admin");
+        await verifySuperAdminToken(idToken);
         const docRef = await adminDb.collection("posts").add({
             ...post,
             likes: [],
@@ -56,7 +58,7 @@ export async function addPostAction(post: any) {
         return docRef.id;
     } catch (error) {
         console.error("Error adding post:", error);
-        throw new Error("Failed to add post");
+        throw new Error("Unauthorized or failed to add post");
     }
 }
 

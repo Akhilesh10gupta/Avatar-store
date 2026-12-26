@@ -30,13 +30,15 @@ export default function AdminDashboard() {
     const [confirmName, setConfirmName] = useState('');
     const [isReauthenticating, setIsReauthenticating] = useState(false);
 
+    const isSuperAdmin = user?.email === 'gakhilesh946@gmail.com';
+
     useEffect(() => {
         const loadUserData = async () => {
             if (user) {
                 try {
                     const [userGames, userPosts] = await Promise.all([
                         getUserGamesAction(user.uid),
-                        getUserPostsAction(user.uid)
+                        isSuperAdmin ? getUserPostsAction(user.uid) : Promise.resolve([])
                     ]);
                     setGames(userGames);
                     setPosts(userPosts);
@@ -54,7 +56,7 @@ export default function AdminDashboard() {
         if (!authLoading) {
             loadUserData();
         }
-    }, [user, authLoading]);
+    }, [user, authLoading, isSuperAdmin]);
 
     const handleDelete = async (id: string, title: string) => {
         setGameToDelete({ id, title });
@@ -176,11 +178,15 @@ export default function AdminDashboard() {
                                 <span className="text-xl md:text-2xl font-bold text-white group-hover/stat:text-primary transition-colors">{games.length}</span>
                                 <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Games</span>
                             </div>
-                            <div className="w-px h-10 bg-white/10 hidden md:block" />
-                            <div className="flex flex-col items-center justify-center min-w-[80px] md:min-w-[100px] p-2 md:p-3 rounded-2xl bg-white/5 border border-white/10 hover:border-pink-500/50 hover:bg-white/10 transition-all group/stat">
-                                <span className="text-xl md:text-2xl font-bold text-white group-hover/stat:text-pink-500 transition-colors">{posts.length}</span>
-                                <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Posts</span>
-                            </div>
+                            {isSuperAdmin && (
+                                <>
+                                    <div className="w-px h-10 bg-white/10 hidden md:block" />
+                                    <div className="flex flex-col items-center justify-center min-w-[80px] md:min-w-[100px] p-2 md:p-3 rounded-2xl bg-white/5 border border-white/10 hover:border-pink-500/50 hover:bg-white/10 transition-all group/stat">
+                                        <span className="text-xl md:text-2xl font-bold text-white group-hover/stat:text-pink-500 transition-colors">{posts.length}</span>
+                                        <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Posts</span>
+                                    </div>
+                                </>
+                            )}
                         </div>
 
                         {/* Action Buttons */}
@@ -231,16 +237,18 @@ export default function AdminDashboard() {
                         <Gamepad2 className="w-4 h-4" />
                         <span>Games</span>
                     </button>
-                    <button
-                        onClick={() => setActiveTab('posts')}
-                        className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest transition-all ${activeTab === 'posts'
-                            ? 'bg-primary text-white shadow-[0_0_20px_rgba(var(--primary-rgb),0.4)] scale-105'
-                            : 'text-muted-foreground hover:text-white hover:bg-white/10'
-                            }`}
-                    >
-                        <Grid className="w-4 h-4" />
-                        <span>Posts</span>
-                    </button>
+                    {isSuperAdmin && (
+                        <button
+                            onClick={() => setActiveTab('posts')}
+                            className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest transition-all ${activeTab === 'posts'
+                                ? 'bg-primary text-white shadow-[0_0_20px_rgba(var(--primary-rgb),0.4)] scale-105'
+                                : 'text-muted-foreground hover:text-white hover:bg-white/10'
+                                }`}
+                        >
+                            <Grid className="w-4 h-4" />
+                            <span>Posts</span>
+                        </button>
+                    )}
                 </div>
             </div>
 
@@ -414,8 +422,8 @@ export default function AdminDashboard() {
             )}
 
 
-            {/* TAB: POSTS */}
-            {activeTab === 'posts' && (
+            {/* TAB: POSTS (Super Admin only) */}
+            {isSuperAdmin && activeTab === 'posts' && (
                 <div className="mt-8 animate-in fade-in slide-in-from-bottom-2">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                         <div className="text-sm text-muted-foreground text-center md:text-left hidden md:block">Your shared moments with the community.</div>
