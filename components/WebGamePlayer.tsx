@@ -472,7 +472,7 @@ export default function WebGamePlayer({ game, autoPlay = false, className = '' }
                             title={`${game.title} - Online Play`}
                             onLoad={() => setIsLoading(false)}
                             className="w-full h-full border-0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen; gamepad; xr-spatial-tracking"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen; gamepad; xr-spatial-tracking; screen-wake-lock"
                             allowFullScreen
                             loading="eager"
                         />
