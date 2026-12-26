@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/Input';
 import { Loader2, Upload, X, Image as ImageIcon, Monitor, Smartphone, Layers, Sparkles, Globe, Play, ExternalLink, ShieldAlert } from 'lucide-react';
 import Image from 'next/image';
 import { useAuth } from '@/components/AuthProvider';
+import { ACTION_GAMES } from '@/lib/action-games';
 
 interface GameFormProps {
     initialData?: Game;
@@ -22,6 +23,9 @@ export default function GameForm({ initialData }: GameFormProps) {
     const isSuperAdmin = currentUser?.email === 'gakhilesh946@gmail.com';
     const [loading, setLoading] = useState(false);
     const [prefilledFromInbox, setPrefilledFromInbox] = useState(false);
+    const staticActionEntry = initialData?.id
+        ? ACTION_GAMES.find((g) => g.id === initialData.id)
+        : undefined;
     const [formData, setFormData] = useState<Partial<Game>>({
         title: initialData?.title || '',
         description: initialData?.description || '',
@@ -35,10 +39,10 @@ export default function GameForm({ initialData }: GameFormProps) {
         webPlayUrlAlternate: initialData?.webPlayUrlAlternate || '',
         openInNewTab: Boolean(initialData?.openInNewTab),
         mobileOrientation: initialData?.mobileOrientation || 'auto',
-        hiddenFromHome: Boolean(initialData?.hiddenFromHome),
-        showIn3dAction: Boolean(initialData?.showIn3dAction),
-        markAsNew3d: Boolean(initialData?.markAsNew3d),
-        actionCategory: initialData?.actionCategory || 'Action & Sports',
+        hiddenFromHome: Boolean(initialData?.hiddenFromHome ?? staticActionEntry),
+        showIn3dAction: Boolean(initialData?.showIn3dAction ?? (staticActionEntry || initialData?.hiddenFromHome)),
+        markAsNew3d: Boolean(initialData?.markAsNew3d ?? staticActionEntry?.isNew),
+        actionCategory: initialData?.actionCategory || staticActionEntry?.category || 'Action & Sports',
         coverImage: initialData?.coverImage || '',
         cardImage: initialData?.cardImage || '',
         icon: initialData?.icon || '',

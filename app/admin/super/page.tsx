@@ -17,6 +17,7 @@ import {
 import { deleteGameAction } from '@/app/actions/gameActions';
 import { deletePostAction, getPostsAction } from '@/app/actions/communityActions';
 import { Game, ContactMessage, UserProfile, Post } from '@/lib/firestore';
+import { ACTION_GAMES } from '@/lib/action-games';
 import { useRouter } from 'next/navigation';
 import { Monitor, Smartphone, Download, Star, Users, ArrowUpRight, ShieldAlert, Mail, User, Trash2, Pencil, BookOpen, Loader2, RefreshCw, Check, X, Clock, Flame, Copy, FilePlus2 } from 'lucide-react';
 import Image from 'next/image';
@@ -680,18 +681,21 @@ export default function SuperAdminPage() {
                                     <tbody className="divide-y divide-white/5">
                                         {getPaginatedData(filteredGames).map((game) => {
                                             const status = game.moderationStatus || 'approved';
+                                            const isIn3dAction = Boolean(
+                                                game.showIn3dAction || ACTION_GAMES.some((a) => a.id === game.id)
+                                            );
                                             return (
                                             <tr key={game.id} className="hover:bg-white/5">
                                                 <td className="p-4">
                                                     <div className="font-semibold">{game.title}</div>
                                                     <div className="flex flex-wrap items-center gap-1.5 mt-1">
-                                                        {game.showIn3dAction ? (
+                                                        {isIn3dAction ? (
                                                             <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
                                                                 {game.hiddenFromHome ? '3D Action Only' : 'Home + 3D Action'}
                                                             </span>
                                                         ) : game.hiddenFromHome ? (
                                                             <span className="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-slate-300 border border-white/15">
-                                                                Hidden from Home
+                                                                3D Action / Hidden
                                                             </span>
                                                         ) : null}
                                                         {game.submittedByEmail && status !== 'approved' && (
