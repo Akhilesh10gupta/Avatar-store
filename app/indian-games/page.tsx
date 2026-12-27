@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Flame, Gamepad2, Globe, Sparkles } from 'lucide-
 import AdsterraBanner from '@/components/AdsterraBanner';
 import GameCard from '@/components/GameCard';
 import { ACTION_GAMES } from '@/lib/action-games';
-import { getGamesAdmin, toCatalogCardGames } from '@/lib/firestore-admin';
+import { getGamesAdmin, isCatalogVisibleGame, stripCatalogCardGame, toCatalogCardGames } from '@/lib/firestore-admin';
 import type { Game } from '@/lib/firestore';
 import { isIndianViralGame } from '@/lib/game-filters';
 
@@ -61,7 +61,9 @@ export default async function IndianGamesPage() {
   try {
     const allGames = await getGamesAdmin();
     const visible = toCatalogCardGames(allGames);
-    const matched = visible.filter(isIndianViralGame);
+    const matched = allGames
+      .filter((g) => isIndianViralGame(g) && (isCatalogVisibleGame(g) || Boolean(g.showInIndianGames)))
+      .map(stripCatalogCardGame);
     indianGames = matched.length > 0 ? matched : visible;
   } catch {
     indianGames = [];

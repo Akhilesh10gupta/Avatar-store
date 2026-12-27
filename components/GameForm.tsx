@@ -41,6 +41,7 @@ export default function GameForm({ initialData }: GameFormProps) {
         mobileOrientation: initialData?.mobileOrientation || 'auto',
         hiddenFromHome: Boolean(initialData?.hiddenFromHome ?? staticActionEntry),
         showIn3dAction: Boolean(initialData?.showIn3dAction ?? (staticActionEntry || initialData?.hiddenFromHome)),
+        showInIndianGames: Boolean(initialData?.showInIndianGames),
         markAsNew3d: Boolean(initialData?.markAsNew3d ?? staticActionEntry?.isNew),
         actionCategory: initialData?.actionCategory || staticActionEntry?.category || 'Action & Sports',
         coverImage: initialData?.coverImage || '',
@@ -239,6 +240,7 @@ export default function GameForm({ initialData }: GameFormProps) {
                     ? {
                           hiddenFromHome: Boolean(formData.hiddenFromHome),
                           showIn3dAction: Boolean(formData.showIn3dAction),
+                          showInIndianGames: Boolean(formData.showInIndianGames),
                           markAsNew3d: Boolean(formData.markAsNew3d),
                           actionCategory: formData.actionCategory || 'Action & Sports',
                       }
@@ -751,6 +753,21 @@ export default function GameForm({ initialData }: GameFormProps) {
                             <p className="text-xs text-muted-foreground">
                                 Choose &ldquo;3D Action Page Only&rdquo; to keep the Home Page clean while featuring the game on /3d-action.
                             </p>
+
+                            <label className="flex items-center gap-2 pt-1 text-xs text-amber-300 cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    checked={Boolean(formData.showInIndianGames)}
+                                    onChange={(e) =>
+                                        setFormData((prev) => ({
+                                            ...prev,
+                                            showInIndianGames: e.target.checked,
+                                        }))
+                                    }
+                                    className="h-4 w-4 rounded accent-amber-500"
+                                />
+                                <span>Show on Indian Games page (/indian-games)</span>
+                            </label>
                         </div>
 
                         {formData.showIn3dAction && (

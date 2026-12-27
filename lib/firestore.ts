@@ -138,6 +138,7 @@ export interface Game {
     featured?: boolean;
     hiddenFromHome?: boolean; // When true, excluded from Homepage hero/featured/popular grids
     showIn3dAction?: boolean; // When true, featured on /3d-action arcade page
+    showInIndianGames?: boolean; // When true, featured on /indian-games regardless of title/genre keywords
     markAsNew3d?: boolean; // When true, spotlighted in /3d-action Newly Added strip
     actionCategory?: 'Racing & Drift' | 'Open World' | 'Action & Sports';
     createdAt?: string;

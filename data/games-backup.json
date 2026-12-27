@@ -96,6 +96,108 @@
     "updatedAt": "2026-12-20T09:24:41.255Z"
   },
   {
+    "id": "lafda-hub",
+    "title": "Lafda Hub",
+    "description": "# Lafda Hub – Play as Your Favourite Indian Creator | 3D Browser Fighting Game\n\nStep into the arena as your favourite Indian creator and settle the beef with hilarious meme ultimates in **Lafda Hub**! Play free directly in your browser with zero downloads — battle the CPU or challenge friends and random rivals online with full **PC & Mobile crossplay**.\n\n## Key Features\n- **Indian Creator Parody Roster:** Pick stylized parody fighters and unleash signature meme ultimate moves in colorful Indian street arenas.\n- **Online Multiplayer & Solo AI:** Fight CPU bots offline, match against random players online, or battle friends cross-platform.\n- **PC & Mobile Crossplay:** Smooth 3D arena controls for both desktop keyboards and mobile touchscreens, plus a Low Graphics setting for budget devices.\n\n**Creator Credit:** Built by **@itisaang** — [lafdahub.in](https://lafdahub.in/). *Fan-made parody, not affiliated with featured creators.*",
+    "genre": "Indian 3D Fighting Game",
+    "developer": "@itisaang",
+    "releaseDate": "2026",
+    "platform": "Web",
+    "downloadLinkPC": "",
+    "downloadLinkAndroid": "",
+    "webPlayUrl": "https://lafdahub.in/",
+    "webPlayUrlAlternate": "https://lafdahub.in/",
+    "openInNewTab": true,
+    "mobileOrientation": "auto",
+    "coverImage": "https://lafdahub.in/share.jpg",
+    "cardImage": "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@7478624d198242462f92caa5220a634b4c28ff30/cards/1798360134811_ca25d97f20.webp",
+    "icon": "",
+    "gameplayVideo": "",
+    "screenshots": [],
+    "systemRequirements": {
+      "os": "Windows 10",
+      "processor": "",
+      "memory": "",
+      "graphics": "",
+      "storage": ""
+    },
+    "systemRequirementsAndroid": {
+      "os": "",
+      "processor": "",
+      "memory": "",
+      "storage": ""
+    },
+    "downloadLink": "",
+    "hiddenFromHome": false,
+    "showIn3dAction": false,
+    "markAsNew3d": false,
+    "actionCategory": "Action & Sports",
+    "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
+    "submittedByEmail": "gakhilesh946@gmail.com",
+    "moderationStatus": "approved",
+    "moderationReason": "",
+    "moderatedAt": "2026-12-27T08:28:56.514Z",
+    "createdAt": "2026-12-27T08:28:56.514Z",
+    "downloadCount": 0,
+    "rating": 5,
+    "ratingCount": 1
+  },
+  {
+    "id": "safar",
+    "title": "Safar",
+    "genre": "3D Road Racing",
+    "releaseDate": "2026",
+    "platform": "Web",
+    "downloadLinkPC": "",
+    "downloadLinkAndroid": "",
+    "openInNewTab": false,
+    "coverImage": "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@78f448fa9feca89a5850503eb850ba163cf83744/covers/1798281529380_1404ed200c.webp",
+    "cardImage": "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@8a06492950d0fb7bf85901f36f487d5cbb776f7a/cards/1798281531416_3e342cfd9e.webp",
+    "icon": "",
+    "gameplayVideo": "",
+    "screenshots": [
+      "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@ff5eba6e7e40dc60542c1018554b62afc5de5c44/screenshots/1798281533535_650dbd45c1.webp",
+      "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@1d87ee6e9149ead5af82e112259941f8179383e0/screenshots/1798281535558_95863a91c7.webp",
+      "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@e245e06b58e1a89765eabd9b4f9bb03758659178/screenshots/1798281537720_4fb157f0e8.webp",
+      "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@2cc9a26a7d5b213276613686a3230d4b7f9b81f9/screenshots/1798281541116_ff9d58ac31.webp",
+      "https://cdn.jsdelivr.net/gh/Akhilesh10gupta/avatarplay-media@05b5cc069ded26ac6efa3684721674b6d65515bf/screenshots/1798281543258_b8c0923f04.webp"
+    ],
+    "systemRequirements": {
+      "os": "Windows 10",
+      "processor": "",
+      "memory": "",
+      "graphics": "",
+      "storage": ""
+    },
+    "systemRequirementsAndroid": {
+      "os": "",
+      "processor": "",
+      "memory": "",
+      "storage": ""
+    },
+    "downloadLink": "",
+    "hiddenFromHome": false,
+    "showIn3dAction": false,
+    "markAsNew3d": false,
+    "actionCategory": "Action & Sports",
+    "userId": "snMmKMDFGSP9EnEkzdk43R2DQTj2",
+    "submittedByEmail": "gakhilesh946@gmail.com",
+    "moderationStatus": "approved",
+    "moderationReason": "",
+    "createdAt": "2026-12-26T10:39:04.852Z",
+    "rating": 5,
+    "ratingCount": 1,
+    "mobileOrientation": "landscape",
+    "webPlayUrl": "https://playsafar.in/",
+    "developer": "Ankur ",
+    "description": "# Safar – Endless Indian Road Trip in Your Browser\n\nDrive through seven iconic Indian landscapes — from misty tea hills and gleaming salt deserts to sweeping sand dunes, mountain passes, and a bustling old city, complete with chai stops, a self-composing radio, and surprise roadside weddings!\n\n## Key Features\n- **Seven Landscapes, One Endless Road:** Experience India's diverse highways with changing cars, roads, and skies.\n- **Chai Stops & Radio:** Cruise freely, stop for chai along the way, or toggle **Auto** drive to relax and enjoy the scenery.\n- **Cross-Device Ready:** Play directly inside your browser on Laptop/PC, Android (auto-landscape fullscreen), or via quick mobile launch on iPhone.\n\n**Controls:** Slide / Drag or use Arrow Keys (`Left` / `Right`) to steer, `Go` to accelerate, `Brake` to stop or reverse, and tap `Auto` for hands-free cruising.\n\n**Creator Credit & Official Site:** Created by **Ankur** — https://playsafar.in/",
+    "webPlayUrlAlternate": "https://playsafar.in/",
+    "moderatedAt": "2026-12-26T18:42:58.199Z",
+    "downloadCount": 1240,
+    "showInIndianGames": true,
+    "updatedAt": "2026-12-27T08:38:58.191Z"
+  },
+  {
     "id": "dustup-3d-train-heist-5v5-shooter-online",
     "title": "DUSTUP – 3D Train Heist & 5v5 Shooter Online",
     "description": "# DUSTUP – Free 3D Train Heist & 5v5 Hero Shooter Online\n\nRob the speeding express train, defend the energy Dynamo, or jump straight into fast-paced **5v5 Deathmatch** in **DUSTUP** — a stylized 3D WebGL shooter playable instantly in your browser on desktop and mobile!\n\n## Key Features\n- **3 Action-Packed Modes:** Play **The Great Train Robbery** (Jobs with AI teammates Nia, Ollie & Vera), **Defend the Dynamo**, or **5v5 Deathmatch** with bots.\n- **Unique Classes & Weapons:** Switch between rapid-fire **Skipjack** rifles and heavy spin-up **Bruiser** cannons across destructible canyon train cars.\n- **Desktop & Mobile Touch Ready:** Full keyboard & mouse controls on PC plus dedicated twin-thumb touch controls with aim assist on mobile.\n\n**Controls:** `WASD` Move, `Mouse` Aim & Shoot, `Space` Jump (or on-screen thumb controls + Tap Fire on mobile).\n\n**Creator Credit:** Built by **Svante** ([dustup.svante.chatgpt.site](https://dustup.svante.chatgpt.site/)). All rights belong to the original creator.",
@@ -138,9 +240,9 @@
     "moderationReason": "",
     "moderatedAt": "2026-12-26T06:25:55.440Z",
     "createdAt": "2026-12-26T06:25:55.440Z",
-    "rating": 0,
-    "ratingCount": 0,
-    "downloadCount": 10
+    "rating": 5,
+    "ratingCount": 1,
+    "downloadCount": 290
   },
   {
     "id": "fOC2UCPcxqtpKFu3MMa0",
@@ -259,7 +361,7 @@
     "openInNewTab": false,
     "mobileOrientation": "landscape",
     "updatedAt": "2026-12-25T18:15:18.948Z",
-    "downloadCount": 30
+    "downloadCount": 40
   },
   {
     "id": "fuji-drift-3d",
@@ -292,7 +394,7 @@
     "updatedAt": "2026-12-25T11:19:19.059Z",
     "rating": 4.9,
     "ratingCount": 2,
-    "downloadCount": 20
+    "downloadCount": 60
   },
   {
     "id": "fall-line-3d",
@@ -383,7 +485,7 @@
     "cardImage": "/media/cards/UN2VHBBnuBwJuYMvryqQ.webp",
     "coverImage": "/media/covers/UN2VHBBnuBwJuYMvryqQ.webp",
     "updatedAt": "2026-12-24T11:33:09.084Z",
-    "downloadCount": 18094
+    "downloadCount": 19294
   },
   {
     "id": "hanakakusen-3d",
@@ -531,7 +633,7 @@
     "downloadLink": "",
     "developer": "Low Sun Indie Dev",
     "openInNewTab": false,
-    "downloadCount": 37
+    "downloadCount": 57
   },
   {
     "id": "qx7dnxREad4uR7rv3oJc",
@@ -571,7 +673,7 @@
     "cardImage": "/media/cards/qx7dnxREad4uR7rv3oJc.webp",
     "coverImage": "/media/covers/qx7dnxREad4uR7rv3oJc.webp",
     "updatedAt": "2026-12-24T11:33:10.475Z",
-    "downloadCount": 865
+    "downloadCount": 965
   },
   {
     "id": "game-gacha-3d-claw-machine",
@@ -648,7 +750,7 @@
     "cardImage": "/media/cards/HaO0eEvQXKNuflaYyG2v.webp",
     "coverImage": "/media/covers/HaO0eEvQXKNuflaYyG2v.webp",
     "updatedAt": "2026-12-24T11:33:11.892Z",
-    "downloadCount": 1521
+    "downloadCount": 1661
   },
   {
     "id": "JwufsbLqsWoQkume00YE",
@@ -688,7 +790,7 @@
     "cardImage": "/media/cards/JwufsbLqsWoQkume00YE.webp",
     "coverImage": "/media/covers/JwufsbLqsWoQkume00YE.webp",
     "updatedAt": "2026-12-24T11:33:13.316Z",
-    "downloadCount": 1588
+    "downloadCount": 1868
   },
   {
     "id": "ruin-circuit-3d",
@@ -823,7 +925,7 @@
     "cardImage": "/media/cards/E54qlj9nPpj0gQB5XSCQ.webp",
     "coverImage": "/media/covers/E54qlj9nPpj0gQB5XSCQ.webp",
     "updatedAt": "2026-12-24T11:33:14.763Z",
-    "downloadCount": 6099
+    "downloadCount": 6349
   },
   {
     "id": "hZYrC0hPPgQn37v8aFof",
@@ -863,7 +965,7 @@
     "cardImage": "/media/cards/hZYrC0hPPgQn37v8aFof.webp",
     "coverImage": "/media/covers/hZYrC0hPPgQn37v8aFof.webp",
     "updatedAt": "2026-12-24T11:33:16.181Z",
-    "downloadCount": 743
+    "downloadCount": 783
   },
   {
     "id": "aegis-3d",
@@ -895,7 +997,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-19T07:17:52.764Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 21636
+    "downloadCount": 21666
   },
   {
     "id": "summit-rumble-3d",
@@ -1027,7 +1129,7 @@
     "cardImage": "/media/cards/fmuNyDOxgIIuRUxwnu2g.webp",
     "coverImage": "/media/covers/fmuNyDOxgIIuRUxwnu2g.webp",
     "updatedAt": "2026-12-24T11:33:17.593Z",
-    "downloadCount": 6277
+    "downloadCount": 6667
   },
   {
     "id": "B5jVnWstVQzs6KiQJp11",
@@ -1067,7 +1169,7 @@
     "cardImage": "/media/cards/B5jVnWstVQzs6KiQJp11.webp",
     "coverImage": "/media/covers/B5jVnWstVQzs6KiQJp11.webp",
     "updatedAt": "2026-12-24T11:33:19.070Z",
-    "downloadCount": 2371
+    "downloadCount": 2491
   },
   {
     "id": "94SBd2U4JYEJVLaZRSuj",
@@ -1106,7 +1208,7 @@
     "cardImage": "/media/cards/94SBd2U4JYEJVLaZRSuj.webp",
     "coverImage": "/media/covers/94SBd2U4JYEJVLaZRSuj.webp",
     "updatedAt": "2026-12-24T11:33:20.556Z",
-    "downloadCount": 277
+    "downloadCount": 317
   },
   {
     "id": "UOMftvLObo1GuTDiMfHo",
@@ -1146,7 +1248,7 @@
     "cardImage": "/media/cards/UOMftvLObo1GuTDiMfHo.webp",
     "coverImage": "/media/covers/UOMftvLObo1GuTDiMfHo.webp",
     "updatedAt": "2026-12-24T11:33:22.016Z",
-    "downloadCount": 2230
+    "downloadCount": 2280
   },
   {
     "id": "EvHSENESyfYIWjlPY08v",
@@ -1185,7 +1287,7 @@
     "cardImage": "/media/cards/EvHSENESyfYIWjlPY08v.webp",
     "coverImage": "/media/covers/EvHSENESyfYIWjlPY08v.webp",
     "updatedAt": "2026-12-24T11:33:24.082Z",
-    "downloadCount": 7275
+    "downloadCount": 7475
   },
   {
     "id": "7LKg2ml1XavPRdfC2KFl",
@@ -1224,7 +1326,7 @@
     "cardImage": "/media/cards/7LKg2ml1XavPRdfC2KFl.webp",
     "coverImage": "/media/covers/7LKg2ml1XavPRdfC2KFl.webp",
     "updatedAt": "2026-12-24T11:33:25.531Z",
-    "downloadCount": 1821
+    "downloadCount": 1871
   },
   {
     "id": "browser-gp-3d",
@@ -1256,7 +1358,7 @@
     "rating": 4.900719424460432,
     "ratingCount": 139,
     "mobileOrientation": "landscape",
-    "downloadCount": 32258
+    "downloadCount": 32278
   },
   {
     "id": "venge-io",
@@ -1288,7 +1390,7 @@
     "rating": 4.900473933649289,
     "ratingCount": 211,
     "mobileOrientation": "landscape",
-    "downloadCount": 26476
+    "downloadCount": 26486
   },
   {
     "id": "metro-city-crime-3d",
@@ -1389,7 +1491,7 @@
     "cardImage": "/media/cards/pfwTG4AXZeXta5S9nvBz.webp",
     "coverImage": "/media/covers/pfwTG4AXZeXta5S9nvBz.webp",
     "updatedAt": "2026-12-24T11:33:31.951Z",
-    "downloadCount": 1865
+    "downloadCount": 2005
   },
   {
     "id": "turbo-rc-racer-3d",
@@ -1578,7 +1680,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 95508
+    "downloadCount": 95518
   },
   {
     "id": "shopify-skate-3d",
@@ -1642,7 +1744,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 54311
+    "downloadCount": 54321
   },
   {
     "id": "outpost-horizon-3d",
@@ -1706,7 +1808,7 @@
     "openInNewTab": false,
     "updatedAt": "2026-12-11T10:50:46.779Z",
     "mobileOrientation": "landscape",
-    "downloadCount": 68463
+    "downloadCount": 68473
   },
   {
     "id": "dirtbound-3d",
@@ -1808,7 +1910,7 @@
     "cardImage": "/media/cards/P1Om9hepxzXO7QOXBkpV.webp",
     "coverImage": "/media/covers/P1Om9hepxzXO7QOXBkpV.webp",
     "updatedAt": "2026-12-24T11:33:31.231Z",
-    "downloadCount": 1803
+    "downloadCount": 1953
   },
   {
     "id": "oknEptGv2ee4u1xv1h9y",
@@ -1849,7 +1951,7 @@
       "/media/screenshots/oknEptGv2ee4u1xv1h9y_1.webp"
     ],
     "updatedAt": "2026-12-24T11:33:26.945Z",
-    "downloadCount": 5328
+    "downloadCount": 5628
   },
   {
     "id": "nbWIq2EqjCH6e7ow7g8L",
@@ -1927,7 +2029,7 @@
     "cardImage": "/media/cards/x6U2Q0XgzU7yNIX5CeHS.webp",
     "coverImage": "/media/covers/x6U2Q0XgzU7yNIX5CeHS.webp",
     "updatedAt": "2026-12-24T11:33:29.792Z",
-    "downloadCount": 2115
+    "downloadCount": 2215
   },
   {
     "id": "librecorsa-3d-sim",
@@ -1998,7 +2100,7 @@
     "cardImage": "/media/cards/ocoPWLq4tQMWnWMJNFcn.webp",
     "coverImage": "/media/covers/ocoPWLq4tQMWnWMJNFcn.webp",
     "updatedAt": "2026-12-24T11:33:30.521Z",
-    "downloadCount": 806
+    "downloadCount": 876
   },
   {
     "id": "urban-syndicate-3d",
@@ -2069,7 +2171,7 @@
     "cardImage": "/media/cards/gpfgei86yVVsKgMMQ8z2.webp",
     "coverImage": "/media/covers/gpfgei86yVVsKgMMQ8z2.webp",
     "updatedAt": "2026-12-24T11:33:32.642Z",
-    "downloadCount": 1503
+    "downloadCount": 1563
   },
   {
     "id": "kVOpCNPq4GZGR2Ge59bI",
@@ -2108,7 +2210,7 @@
     "cardImage": "/media/cards/kVOpCNPq4GZGR2Ge59bI.webp",
     "coverImage": "/media/covers/kVOpCNPq4GZGR2Ge59bI.webp",
     "updatedAt": "2026-12-24T11:33:33.358Z",
-    "downloadCount": 39371
+    "downloadCount": 40241
   },
   {
     "id": "crt-city-80s-open-world",
@@ -2178,7 +2280,7 @@
     "cardImage": "/media/qkuk61oyzl1wcklrbjh4.webp",
     "coverImage": "/media/unhaeuoigefwnedd7kjw.webp",
     "mobileOrientation": "landscape",
-    "downloadCount": 2535
+    "downloadCount": 2575
   },
   {
     "id": "lNPq2pBqwYZf2oD1fbIv",
@@ -2217,7 +2319,7 @@
     "cardImage": "/media/gvy5akqdbuabz0egi6h6.webp",
     "coverImage": "/media/tkl8tsnzqj4reccvppjm.webp",
     "mobileOrientation": "portrait",
-    "downloadCount": 410
+    "downloadCount": 420
   },
   {
     "id": "Eyx7SyCwpZCmQFIxITmn",
@@ -2256,7 +2358,7 @@
     "coverImage": "/media/zlftgemokcxpceoe5zhp.webp",
     "icon": "/media/gjus6oicy42zmz0yrslh.webp",
     "mobileOrientation": "portrait",
-    "downloadCount": 171
+    "downloadCount": 191
   },
   {
     "id": "1uNUytvSOSHekmB88aGp",
@@ -2298,7 +2400,7 @@
       "/media/zzc2zdyiq28ryqocr9yl.webp",
       "/media/cuq8ktwlzc36kqw7qhun.webp"
     ],
-    "downloadCount": 1867
+    "downloadCount": 1877
   },
   {
     "id": "BjFDTUCHIOppFD87xcqb",
@@ -2383,7 +2485,7 @@
     ],
     "openInNewTab": true,
     "updatedAt": "2026-12-17T09:35:43.762Z",
-    "downloadCount": 8895
+    "downloadCount": 9135
   },
   {
     "id": "eEhrDdJ9uRIVDr3QWQww",
@@ -2422,7 +2524,7 @@
       "/media/kmeoa7ddnd6i2slttedl.webp",
       "/media/gql2mmhlu4lgdsnkkpr4.webp"
     ],
-    "downloadCount": 131
+    "downloadCount": 141
   },
   {
     "id": "Bfxpkwzo4bteIXM5JVpv",
@@ -2574,7 +2676,7 @@
     "cardImage": "/media/swzxpmxebtc969kv2dcn.webp",
     "coverImage": "/media/ueyqzwmbndfhwmiwyi2u.webp",
     "icon": "/media/rxvguegsymwe7toxnank.webp",
-    "downloadCount": 11988
+    "downloadCount": 12008
   },
   {
     "id": "2jlIrmFNDoraiuVuLiSO",
@@ -2684,7 +2786,7 @@
     "screenshots": [
       "/media/rp4cybim1k095bdabxx8.webp"
     ],
-    "downloadCount": 286
+    "downloadCount": 296
   },
   {
     "id": "V4mLWxzaQFGqtUwLanXi",
@@ -2720,7 +2822,7 @@
     "cardImage": "/media/grpisduxymc8uh6v0du3.webp",
     "coverImage": "/media/ykwg236spu42u5dwcyyk.webp",
     "icon": "/media/ni6lexka3ne0mdma0fv4.webp",
-    "downloadCount": 1001
+    "downloadCount": 1021
   },
   {
     "id": "v0iLnYnxGTNhALMb1kvY",
@@ -2793,7 +2895,7 @@
       "/media/wvxjwtncdiywc1fxtje0.webp",
       "/media/g4guywww2nqcamq9pvcx.webp"
     ],
-    "downloadCount": 1223
+    "downloadCount": 1243
   },
   {
     "id": "YPa6yiIhGAFoT73KzVKF",
@@ -2833,7 +2935,7 @@
       "/media/toszxg5ldkyqvsw0cjmp.webp",
       "/media/odduittm0fvvfbwua8uv.webp"
     ],
-    "downloadCount": 5467
+    "downloadCount": 5487
   },
   {
     "id": "nTbxEaazWzjtdOrXTtL5",
@@ -2908,7 +3010,7 @@
       "/media/jpyi4wdjaapiegaavbf2.webp",
       "/media/p41eo7kmxzttaxofczkb.webp"
     ],
-    "downloadCount": 19252
+    "downloadCount": 19282
   },
   {
     "id": "tgsyEP8LEaJAklAP2TdO",

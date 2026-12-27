@@ -183,17 +183,19 @@ function stripProtectedGameFields(gameData: any, isAdmin: boolean) {
         downloadCount: _downloadCount,
         hiddenFromHome: rawHiddenFromHome,
         showIn3dAction: rawShowIn3dAction,
+        showInIndianGames: rawShowInIndianGames,
         markAsNew3d: rawMarkAsNew3d,
         actionCategory: rawActionCategory,
         ...safeData
     } = gameData || {};
 
-    // Placement toggles (Home vs /3d-action) are strictly restricted to Super Admin
+    // Placement toggles (Home vs /3d-action vs /indian-games) are strictly restricted to Super Admin
     if (isAdmin) {
         return {
             ...safeData,
             ...(rawHiddenFromHome !== undefined ? { hiddenFromHome: Boolean(rawHiddenFromHome) } : {}),
             ...(rawShowIn3dAction !== undefined ? { showIn3dAction: Boolean(rawShowIn3dAction) } : {}),
+            ...(rawShowInIndianGames !== undefined ? { showInIndianGames: Boolean(rawShowInIndianGames) } : {}),
             ...(rawMarkAsNew3d !== undefined ? { markAsNew3d: Boolean(rawMarkAsNew3d) } : {}),
             ...(rawActionCategory !== undefined ? { actionCategory: rawActionCategory } : {}),
         };

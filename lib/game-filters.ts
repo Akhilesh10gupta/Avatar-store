@@ -11,7 +11,7 @@ const RACING_REGEX =
   /racing|drift|drive|driving|road|bike|auto|scooter|kart|rally|formula|gp|highway/i;
 
 const INDIAN_VIRAL_REGEX =
-  /indian|desi|bengaluru|benglooru|awadh|modi|gali|machar|auto|cid|thaxnay|hanuman|ramayana|sheru|chudail|vichhu|big b|thala|dholakpur|patel|dadi|daddi|tatya|buna|halku|langra|grout|fightkaro|latent|hindi|bharat|chuड़ैल/i;
+  /indian|desi|safar|lafda|bengaluru|benglooru|awadh|modi|gali|machar|auto|cid|thaxnay|hanuman|ramayana|sheru|chudail|vichhu|big b|thala|dholakpur|patel|dadi|daddi|tatya|buna|halku|langra|grout|fightkaro|latent|hindi|bharat|chuड़ैल/i;
 
 const ACTION_HORROR_REGEX =
   /horror|survival|shoot|shooting|fight|fighting|action|crime|stealth|chase|swing/i;
@@ -23,8 +23,8 @@ export function isRacingGame(game: Pick<Game, 'title' | 'genre'>): boolean {
   return RACING_REGEX.test(`${game.genre || ''} ${game.title || ''}`);
 }
 
-export function isIndianViralGame(game: Pick<Game, 'title' | 'genre'>): boolean {
-  return INDIAN_VIRAL_REGEX.test(`${game.title || ''} ${game.genre || ''}`);
+export function isIndianViralGame(game: Pick<Game, 'title' | 'genre' | 'showInIndianGames'>): boolean {
+  return Boolean(game.showInIndianGames) || INDIAN_VIRAL_REGEX.test(`${game.title || ''} ${game.genre || ''}`);
 }
 
 export function isHorrorGame(game: Pick<Game, 'title' | 'genre'>): boolean {

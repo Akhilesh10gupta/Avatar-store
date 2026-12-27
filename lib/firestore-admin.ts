@@ -294,6 +294,7 @@ export const stripCatalogCardGame = (g: Game): Game => ({
     platform: g.platform,
     ...(g.webPlayUrl ? { webPlayUrl: g.webPlayUrl } : {}),
     ...(g.openInNewTab !== undefined ? { openInNewTab: g.openInNewTab } : {}),
+    ...(g.showInIndianGames ? { showInIndianGames: true } : {}),
     icon: "",
     systemRequirements: EMPTY_SYS_REQ,
     ...(g.updatedAt ? { updatedAt: g.updatedAt } : {}),
