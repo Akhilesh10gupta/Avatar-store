@@ -42,7 +42,7 @@ export default function ThreeDActionArcade({ games }: ThreeDActionArcadeProps) {
   }, [games]);
 
   const newlyAddedGames = useMemo(() => {
-    return games.filter((game) => game.isNew).reverse();
+    return games.filter((game) => game.isNew).reverse().slice(0, 4);
   }, [games]);
 
   const handleTrackPlay = (game: ActionGameCard) => {

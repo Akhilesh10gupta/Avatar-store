@@ -691,7 +691,7 @@ export function mergeActionGamesWithCatalog(
       category: inferActionCategory(game),
       rating: typeof game.rating === 'number' && game.rating > 0 ? game.rating : 4.8,
       plays: formatCompactPlays(game.downloadCount),
-      badge: game.openInNewTab ? 'NEW TAB' : 'WEBGL 3D',
+      badge: game.openInNewTab ? '3D ARCADE' : 'WEBGL 3D',
       badgeColor: game.openInNewTab ? 'bg-amber-600' : 'bg-cyan-600',
       cardImage: game.cardImage || game.coverImage || '/logo.png',
       description: cleanSnippet.slice(0, 220) || game.genre || 'Play free online in browser.',
